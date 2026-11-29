@@ -19,12 +19,14 @@ import { fetchStockChart, fetchAiDiagnosis, createChatGptConsultUrl } from '../s
 import { StockMiniChart } from './StockMiniChart';
 import { ErrorBoundary } from './ErrorBoundary';
 import { calculateMetricRanks, getStockMetricStyle, MetricKey } from '../utils/heatmap';
+import { splitTextBySearchQuery } from '../utils/search';
 
 interface StockDetailModalProps {
   stock: StockItem | null;
   criteria: ScreeningCriteria;
   stocks?: StockItem[];
   metricRanks?: Record<MetricKey, Map<string, number>>;
+  searchQuery?: string;
   onClose: () => void;
 }
 
@@ -33,6 +35,7 @@ export const StockDetailModal: React.FC<StockDetailModalProps> = ({
   criteria,
   stocks,
   metricRanks: propMetricRanks,
+  searchQuery,
   onClose,
 }) => {
   const [chartData, setChartData] = useState<StockChartData | null>(null);
@@ -103,6 +106,26 @@ export const StockDetailModal: React.FC<StockDetailModalProps> = ({
 
   // ChatGPTに相談するURLを生成（AI診断サマリーは省き、財務指標中心のシンプルな依頼文）
   const chatGptUrl = createChatGptConsultUrl(stock);
+
+  const renderHighlightedText = (text?: string | null) => {
+    if (!text) return null;
+    const segments = splitTextBySearchQuery(text, searchQuery);
+    if (segments.length <= 1 && !segments[0]?.matched) {
+      return text;
+    }
+    return segments.map((seg, idx) =>
+      seg.matched ? (
+        <mark
+          key={idx}
+          className="bg-[#365314] text-[#fef08a] rounded px-0.5 font-semibold"
+        >
+          {seg.text}
+        </mark>
+      ) : (
+        <React.Fragment key={idx}>{seg.text}</React.Fragment>
+      )
+    );
+  };
 
   return (
     <div
@@ -462,7 +485,7 @@ export const StockDetailModal: React.FC<StockDetailModalProps> = ({
                     <span>事業特色</span>
                   </div>
                   <p className="text-[#f0f7f2] font-medium text-[13px] sm:text-sm leading-relaxed">
-                    {aiData.diagnosis.business_summary}
+                    {renderHighlightedText(aiData.diagnosis.business_summary)}
                   </p>
                 </div>
 
@@ -473,7 +496,7 @@ export const StockDetailModal: React.FC<StockDetailModalProps> = ({
                     <span>なぜ今安く放置されているのか</span>
                   </div>
                   <p className="text-[#e2eee7] text-[13px] sm:text-sm leading-relaxed">
-                    {aiData.diagnosis.undervalued_reason || aiData.diagnosis.valuation_appeal}
+                    {renderHighlightedText(aiData.diagnosis.undervalued_reason || aiData.diagnosis.valuation_appeal)}
                   </p>
                 </div>
 
@@ -484,7 +507,7 @@ export const StockDetailModal: React.FC<StockDetailModalProps> = ({
                     <span>配当・利益の継続性チェック</span>
                   </div>
                   <p className="text-[#e2eee7] text-[13px] sm:text-sm leading-relaxed">
-                    {aiData.diagnosis.dividend_sustainability || aiData.diagnosis.contrarian_appeal}
+                    {renderHighlightedText(aiData.diagnosis.dividend_sustainability || aiData.diagnosis.contrarian_appeal)}
                   </p>
                 </div>
 
@@ -495,7 +518,7 @@ export const StockDetailModal: React.FC<StockDetailModalProps> = ({
                     <span>再評価シナリオ</span>
                   </div>
                   <p className="text-[#e2eee7] text-[13px] sm:text-sm leading-relaxed">
-                    {aiData.diagnosis.revaluation_scenario || aiData.diagnosis.catalyst}
+                    {renderHighlightedText(aiData.diagnosis.revaluation_scenario || aiData.diagnosis.catalyst)}
                   </p>
                 </div>
 
@@ -506,7 +529,7 @@ export const StockDetailModal: React.FC<StockDetailModalProps> = ({
                     <span>最大リスク</span>
                   </div>
                   <p className="text-[#fce7e7] text-[13px] sm:text-sm leading-relaxed">
-                    {aiData.diagnosis.max_risk || aiData.diagnosis.risks}
+                    {renderHighlightedText(aiData.diagnosis.max_risk || aiData.diagnosis.risks)}
                   </p>
                 </div>
 
