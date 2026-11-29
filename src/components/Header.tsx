@@ -1,5 +1,5 @@
-import React from 'react';
-import { RefreshCw, Download, SlidersHorizontal, Table, LayoutGrid } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { RefreshCw, Download, SlidersHorizontal, Table, LayoutGrid, Search, X, Sparkles } from 'lucide-react';
 import { StockItem, AlumniCategory } from '../types';
 import { exportStocksToCsv } from '../utils/exportCsv';
 
@@ -19,6 +19,13 @@ interface HeaderProps {
   viewMode: 'table' | 'cards';
   setViewMode: (mode: 'table' | 'cards') => void;
   isDefaultCriteria: boolean;
+  searchQuery: string;
+  setSearchQuery: (q: string) => void;
+  isSearchOpen: boolean;
+  setIsSearchOpen: (open: boolean) => void;
+  searchInDiagnosis: boolean;
+  setSearchInDiagnosis: (val: boolean) => void;
+  totalMatchedCount: number;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -35,7 +42,51 @@ export const Header: React.FC<HeaderProps> = ({
   viewMode,
   setViewMode,
   isDefaultCriteria,
+  searchQuery,
+  setSearchQuery,
+  isSearchOpen,
+  setIsSearchOpen,
+  searchInDiagnosis,
+  setSearchInDiagnosis,
+  totalMatchedCount,
 }) => {
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const showSearchBar = isSearchOpen || searchQuery.trim().length > 0;
+  const hasActiveSearch = searchQuery.trim().length > 0;
+
+  useEffect(() => {
+    if (isSearchOpen) {
+      // 次フレームで確実にフォーカスを当てる
+      requestAnimationFrame(() => {
+        searchInputRef.current?.focus();
+      });
+    }
+  }, [isSearchOpen]);
+
+  // '/' または Ctrl/Cmd+K で検索バーを開く
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isInputFocused =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable);
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen(true);
+        requestAnimationFrame(() => searchInputRef.current?.focus());
+      } else if (!isInputFocused && e.key === '/') {
+        e.preventDefault();
+        setIsSearchOpen(true);
+        requestAnimationFrame(() => searchInputRef.current?.focus());
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [setIsSearchOpen]);
+
   return (
     <header className="bg-[#16221c] border-b-2 border-[#2b3d33] sticky top-0 z-50 shadow-md">
       <div className="w-full px-3 sm:px-5 py-2">
@@ -144,7 +195,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          {/* Right: Controls (Search abolished as requested) */}
+          {/* Right: Controls */}
           <div className="flex items-center gap-2 self-end lg:self-center">
             {/* View Mode Toggle */}
             <div className="flex items-center bg-[#101813] p-0.5 rounded-lg border border-[#27382d] text-xs">
@@ -181,6 +232,34 @@ export const Header: React.FC<HeaderProps> = ({
                 <span>カード</span>
               </button>
             </div>
+
+            {/* Compact Search Toggle Button (省スペースのためアイコンのみ) */}
+            <button
+              type="button"
+              onClick={(e) => {
+                (e.currentTarget as HTMLElement).blur();
+                if (showSearchBar && !hasActiveSearch) {
+                  setIsSearchOpen(false);
+                } else {
+                  setIsSearchOpen(true);
+                  requestAnimationFrame(() => searchInputRef.current?.focus());
+                }
+              }}
+              className={`flex items-center justify-center p-1.5 rounded-lg border transition-colors relative outline-none focus:outline-none ${
+                hasActiveSearch
+                  ? 'bg-[#2a2c17] border-[#6b6727] text-[#fef08a]'
+                  : showSearchBar
+                  ? 'bg-[#203429] border-[#3d5c4a] text-[#86efac]'
+                  : 'bg-[#192720] border-[#2c4034] text-[#cfded5] hover:bg-[#203129]'
+              }`}
+              title="銘柄検索（コード・銘柄名・AI診断内容） [/]"
+              aria-label="銘柄検索"
+            >
+              <Search className="w-3.5 h-3.5" />
+              {hasActiveSearch && (
+                <span className="w-2 h-2 rounded-full bg-[#facc15] absolute -top-0.5 -right-0.5 shadow-sm"></span>
+              )}
+            </button>
 
             {/* Filter settings button */}
             <button
@@ -234,6 +313,83 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </div>
         </div>
+
+        {/* Expandable Slim Search Strip (開いた時・検索中のみ表示) */}
+        {showSearchBar && (
+          <div className="mt-2 pt-2 border-t border-[#223329] flex flex-wrap items-center gap-2">
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="w-3.5 h-3.5 text-[#6e8c7c] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    setSearchQuery('');
+                    setIsSearchOpen(false);
+                    searchInputRef.current?.blur();
+                  }
+                }}
+                placeholder={
+                  searchInDiagnosis
+                    ? 'コード・銘柄名・AI診断内容で検索（空白でAND検索）'
+                    : 'コード・銘柄名で検索（空白でAND検索）'
+                }
+                className="w-full pl-8 pr-7 py-1.5 rounded-lg bg-[#0f1712] border border-[#2b4034] focus:border-[#4ade80] text-xs text-[#f0f5f2] placeholder-[#5c7868] outline-none transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    searchInputRef.current?.focus();
+                  }}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#6e8c7c] hover:text-[#f0f5f2] p-0.5"
+                  aria-label="検索文字をクリア"
+                  title="クリア"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setSearchInDiagnosis(!searchInDiagnosis)}
+                className={`flex items-center gap-1 px-2 py-1.5 rounded-lg border text-[11px] font-medium transition-colors whitespace-nowrap ${
+                  searchInDiagnosis
+                    ? 'bg-[#193023] border-[#325e44] text-[#86efac]'
+                    : 'bg-[#111a15] border-[#25362c] text-[#759182] hover:text-[#c7d9ce]'
+                }`}
+                title="AIバリュースコープの診断テキストも検索対象に含める"
+              >
+                <Sparkles className="w-3 h-3" />
+                <span>AI診断も検索</span>
+              </button>
+
+              {hasActiveSearch && (
+                <span className="text-[11px] font-mono text-[#fef08a] px-2 py-1 rounded bg-[#232615] border border-[#4a4821] whitespace-nowrap">
+                  全組 {totalMatchedCount}件
+                </span>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setIsSearchOpen(false);
+                }}
+                className="p-1.5 rounded-lg bg-[#192720] border border-[#2c4034] text-[#8ea89b] hover:text-[#f0f5f2] hover:bg-[#203129] transition-colors"
+                title="検索を閉じる (Esc)"
+                aria-label="検索を閉じる"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );
