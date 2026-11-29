@@ -9,6 +9,12 @@ import { FilterModal } from './components/FilterModal';
 import { StockDetailModal } from './components/StockDetailModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { calculateMetricRanks } from './utils/heatmap';
+import { fetchAllAiDiagnoses } from './services/aiService';
+import {
+  buildDiagnosisSearchText,
+  matchesStockSearch,
+  tokenizeSearchQuery,
+} from './utils/search';
 
 export default function App() {
   // 1. Core State: 全母集団候補 (allCandidates) と現在のスクリーニング条件
@@ -22,6 +28,12 @@ export default function App() {
   const [viewMode, setViewMode] = useState<'table' | 'cards'>('table');
   const [selectedStock, setSelectedStock] = useState<StockItem | null>(null);
   const [isFilterModalOpen, setIsFilterModalOpen] = useState<boolean>(false);
+
+  // Search State
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
+  const [searchInDiagnosis, setSearchInDiagnosis] = useState<boolean>(true);
+  const [allDiagnoses, setAllDiagnoses] = useState<Record<string, any> | null>(null);
 
   // 2. Fetching & Status State
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -67,6 +79,10 @@ export default function App() {
   useEffect(() => {
     // Attempt live fetch on initial mount
     loadData(criteria);
+    // 検索用に静的AI診断データをバックグラウンドで事前ロード
+    fetchAllAiDiagnoses().then((map) => {
+      if (map) setAllDiagnoses(map);
+    });
   }, []);
 
   // Handle Sort Toggle
@@ -104,14 +120,33 @@ export default function App() {
     return 'wariyasu';
   };
 
-  // Category counts (スクリーニングされた銘柄群から算出)
+  // AI診断検索用の事前正規化インデックス
+  const diagnosisSearchIndex = useMemo(() => {
+    const map = new Map<string, string>();
+    if (!allDiagnoses) return map;
+    for (const [code, entry] of Object.entries(allDiagnoses)) {
+      map.set(code, buildDiagnosisSearchText(entry));
+    }
+    return map;
+  }, [allDiagnoses]);
+
+  // 検索クエリで絞り込み（コード・銘柄名・AI診断内容）
+  const searchMatchedStocks = useMemo(() => {
+    const tokens = tokenizeSearchQuery(searchQuery);
+    if (tokens.length === 0) return screenedStocks;
+    return screenedStocks.filter((s) =>
+      matchesStockSearch(s, tokens, diagnosisSearchIndex.get(s.code), searchInDiagnosis)
+    );
+  }, [screenedStocks, searchQuery, diagnosisSearchIndex, searchInDiagnosis]);
+
+  // Category counts (スクリーニング＋検索一致した銘柄群から算出)
   const categoryCounts = useMemo(() => {
     let wariyasuCount = 0;
     let shokakuCount = 0;
     let sotsugyoCount = 0;
     let datsurakuCount = 0;
 
-    for (const s of screenedStocks) {
+    for (const s of searchMatchedStocks) {
       const cat = getCategory(s);
       if (cat === 'wariyasu') wariyasuCount++;
       else if (cat === 'shokaku') shokakuCount++;
@@ -120,11 +155,11 @@ export default function App() {
     }
 
     return { wariyasuCount, shokakuCount, sotsugyoCount, datsurakuCount };
-  }, [screenedStocks]);
+  }, [searchMatchedStocks]);
 
   // Filter by Category and Sort
   const processedStocks = useMemo(() => {
-    let list = screenedStocks.filter((stock) => {
+    let list = searchMatchedStocks.filter((stock) => {
       return getCategory(stock) === activeCategory;
     });
 
@@ -159,7 +194,7 @@ export default function App() {
     });
 
     return list;
-  }, [screenedStocks, activeCategory, sortConfig]);
+  }, [searchMatchedStocks, activeCategory, sortConfig]);
 
   // 表示中銘柄群（現在のアクティブカテゴリー）に対する指標ランクマップ（テーブル・カード・詳細モーダルで完全一致させる）
   const metricRanks = useMemo(() => {
@@ -185,6 +220,13 @@ export default function App() {
         viewMode={viewMode}
         setViewMode={setViewMode}
         isDefaultCriteria={isDefaultCriteria}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        isSearchOpen={isSearchOpen}
+        setIsSearchOpen={setIsSearchOpen}
+        searchInDiagnosis={searchInDiagnosis}
+        setSearchInDiagnosis={setSearchInDiagnosis}
+        totalMatchedCount={searchMatchedStocks.length}
       />
 
       {/* 2. Main Content: Full-width expansive chalkboard table */}
@@ -238,6 +280,7 @@ export default function App() {
           criteria={criteria}
           stocks={processedStocks}
           metricRanks={metricRanks}
+          searchQuery={searchInDiagnosis ? searchQuery : undefined}
           onClose={() => setSelectedStock(null)}
         />
       </ErrorBoundary>
