@@ -363,12 +363,8 @@ JSON形式例:
                 business_summary: parsed.business_summary || '',
                 undervalued_reason: parsed.undervalued_reason || parsed.valuation_appeal || '',
                 dividend_sustainability: parsed.dividend_sustainability || parsed.contrarian_appeal || '',
-                contrarian_appeal: parsed.dividend_sustainability || parsed.contrarian_appeal || '',
                 revaluation_scenario: parsed.revaluation_scenario || parsed.catalyst || '',
                 max_risk: parsed.max_risk || parsed.risks || '',
-                valuation_appeal: parsed.undervalued_reason || parsed.valuation_appeal || '',
-                catalyst: parsed.revaluation_scenario || parsed.catalyst || '',
-                risks: parsed.max_risk || parsed.risks || '',
               },
             };
             console.log(`✅ AI Diagnosis completed for [${s.code}] ${s.name}`);
