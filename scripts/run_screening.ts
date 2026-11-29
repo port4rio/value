@@ -251,7 +251,7 @@ async function generateAiDiagnosis(
     return;
   }
 
-  const ai: any = new GoogleGenAI();
+  const ai = new GoogleGenAI({ apiKey });
   const diagnosisMap: Record<string, any> = {};
 
   if (fs.existsSync(AI_FILE)) {
@@ -271,7 +271,11 @@ async function generateAiDiagnosis(
     if (forceAi) return true;
     if (newlyAddedCodes.has(s.code)) return true;
     const existing = diagnosisMap[s.code];
-    const hasValidDiagnosis = !!(existing && existing.diagnosis?.business_summary);
+    const hasValidDiagnosis = !!(
+      existing &&
+      existing.diagnosis?.business_summary &&
+      existing.diagnosis?.dividend_sustainability
+    );
     if (!hasValidDiagnosis) return true;
 
     if (isSaturday && existing.diagnosisDate) {
@@ -322,27 +326,39 @@ JSON形式例:
 
     try {
       let response: any;
-      try {
-        response = await ai.models.generateContent({
-          model: 'gemini-3.5-flash-lite',
-          contents: prompt,
-          config: {
-            responseMimeType: 'application/json',
-            temperature: 0.3,
-          },
-        });
-      } catch {
-        response = await ai.models.generateContent({
-          model: 'gemini-3.1-flash-lite',
-          contents: prompt,
-          config: {
-            responseMimeType: 'application/json',
-            temperature: 0.3,
-          },
-        });
+      const maxRetries = 2;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          response = await ai.models.generateContent({
+            model: 'gemini-3.1-flash-lite',
+            contents: prompt,
+            config: {
+              responseMimeType: 'application/json',
+            },
+          });
+          break;
+        } catch (primaryErr: any) {
+          const msg = String(primaryErr?.message || primaryErr);
+          const isRetryable = msg.includes('429') || msg.includes('503') || msg.includes('RESOURCE_EXHAUSTED');
+          if (isRetryable && attempt < maxRetries) {
+            const waitMs = 3000 * (attempt + 1);
+            console.warn(`⏳ Rate limit/transient error for ${s.code}, retrying in ${waitMs}ms...`);
+            await new Promise((r) => setTimeout(r, waitMs));
+            continue;
+          }
+          // Fallback to gemini-4-hydrogen
+          response = await ai.models.generateContent({
+            model: 'gemini-4-hydrogen',
+            contents: prompt,
+            config: {
+              responseMimeType: 'application/json',
+            },
+          });
+          break;
+        }
       }
 
-      const text = response.text?.trim() || '';
+      const text = response?.text?.trim() || '';
       if (text) {
         try {
           let parsed: any;
@@ -377,7 +393,7 @@ JSON形式例:
       console.warn(`AI diagnosis error for ${s.code}:`, err.message || err);
     }
 
-    await new Promise((r) => setTimeout(r, 600));
+    await new Promise((r) => setTimeout(r, 1000));
   }
 
   fs.writeFileSync(AI_FILE, JSON.stringify(diagnosisMap, null, 2), 'utf-8');
