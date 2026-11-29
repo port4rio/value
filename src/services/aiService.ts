@@ -185,67 +185,84 @@ export function getDiagnosisDateMeta(dateStr?: string) {
   return { diagnosedDateLabel, nextDiagnosisLabel };
 }
 
+// 全銘柄AI診断データのインメモリキャッシュ
+let cachedAllDiagnoses: Record<string, any> | null = null;
+let allDiagnosesPromise: Promise<Record<string, any> | null> | null = null;
+
+/**
+ * 全銘柄の静的AI診断データ (public/data/ai_diagnosis.json) を一括取得
+ */
+export async function fetchAllAiDiagnoses(bustCache = false): Promise<Record<string, any> | null> {
+  if (!bustCache && cachedAllDiagnoses) return cachedAllDiagnoses;
+  if (!bustCache && allDiagnosesPromise) return allDiagnosesPromise;
+
+  const loader = (async () => {
+    const baseUrl = (import.meta as any).env?.BASE_URL || '/';
+    const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+    const t = bustCache ? `?_t=${Date.now()}` : '';
+    const candidatePaths = [
+      `${cleanBase}data/ai_diagnosis.json${t}`,
+      `./data/ai_diagnosis.json${t}`,
+      `data/ai_diagnosis.json${t}`,
+      `/data/ai_diagnosis.json${t}`,
+    ];
+
+    for (const path of candidatePaths) {
+      try {
+        const staticRes = await fetch(path, { cache: 'no-cache' });
+        if (staticRes.ok) {
+          const map = await staticRes.json();
+          if (map && typeof map === 'object') {
+            cachedAllDiagnoses = map as Record<string, any>;
+            return cachedAllDiagnoses;
+          }
+        }
+      } catch {
+        // try next
+      }
+    }
+    return null;
+  })();
+
+  if (!bustCache) {
+    allDiagnosesPromise = loader;
+  }
+  return loader;
+}
+
 /**
  * 静的JSON (public/data/ai_diagnosis.json) から診断データを取得
  */
 async function loadStaticDiagnosis(code: string, bustCache = false): Promise<StockAiDiagnosisResponse | null> {
-  const baseUrl = (import.meta as any).env?.BASE_URL || '/';
-  const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  const t = bustCache ? `?_t=${Date.now()}` : '';
-  const candidatePaths = [
-    `${cleanBase}data/ai_diagnosis.json${t}`,
-    `./data/ai_diagnosis.json${t}`,
-    `data/ai_diagnosis.json${t}`,
-    `/data/ai_diagnosis.json${t}`,
-  ];
+  const map = await fetchAllAiDiagnoses(bustCache);
+  if (map && map[code]) {
+    const item = map[code];
+    const rawDiag = item.diagnosis || {};
+    const normalizedDiagnosis: StockAiDiagnosisData = {
+      business_summary:
+        rawDiag.business_summary || rawDiag.businessSummary || '事業特色分析中',
+      undervalued_reason:
+        rawDiag.undervalued_reason || rawDiag.valuation_appeal || rawDiag.investmentAttractiveness || '放置要因分析中',
+      dividend_sustainability:
+        rawDiag.dividend_sustainability || rawDiag.dividendSustainability || rawDiag.contrarian_appeal || '配当・利益の継続性チェック中',
+      revaluation_scenario:
+        rawDiag.revaluation_scenario || rawDiag.catalyst || '再評価シナリオ分析中',
+      max_risk:
+        rawDiag.max_risk || rawDiag.risks || rawDiag.risk || '最大リスク分析中',
+    };
 
-  for (const path of candidatePaths) {
-    try {
-      const staticRes = await fetch(path, { cache: 'no-cache' });
-      if (staticRes.ok) {
-        const map = await staticRes.json();
-        if (map && map[code]) {
-          const item = map[code];
-          const rawDiag = item.diagnosis || {};
-          const normalizedDiagnosis: StockAiDiagnosisData = {
-            business_summary:
-              rawDiag.business_summary || rawDiag.businessSummary || '事業特色分析中',
-            undervalued_reason:
-              rawDiag.undervalued_reason || rawDiag.valuation_appeal || rawDiag.investmentAttractiveness || '放置要因分析中',
-            dividend_sustainability:
-              rawDiag.dividend_sustainability || rawDiag.dividendSustainability || rawDiag.contrarian_appeal || '配当・利益の継続性チェック中',
-            contrarian_appeal:
-              rawDiag.dividend_sustainability || rawDiag.dividendSustainability || rawDiag.contrarian_appeal || '配当・利益の継続性チェック中',
-            revaluation_scenario:
-              rawDiag.revaluation_scenario || rawDiag.catalyst || '再評価シナリオ分析中',
-            max_risk:
-              rawDiag.max_risk || rawDiag.risks || rawDiag.risk || '最大リスク分析中',
-            // 従来キー互換保持
-            valuation_appeal:
-              rawDiag.undervalued_reason || rawDiag.valuation_appeal || '',
-            catalyst:
-              rawDiag.revaluation_scenario || rawDiag.catalyst || '',
-            risks:
-              rawDiag.max_risk || rawDiag.risks || '',
-          };
-
-          const dateMeta = getDiagnosisDateMeta(item.diagnosisDate);
-          return {
-            success: true,
-            code,
-            name: item.name || code,
-            diagnosis: normalizedDiagnosis,
-            diagnosedDateLabel: dateMeta.diagnosedDateLabel,
-            nextDiagnosisLabel: dateMeta.nextDiagnosisLabel,
-            diagnosedAt: item.diagnosisDate || new Date().toISOString(),
-            model: 'gemini 3.5 Flash-Lite',
-            fromCache: true,
-          };
-        }
-      }
-    } catch {
-      // try next
-    }
+    const dateMeta = getDiagnosisDateMeta(item.diagnosisDate);
+    return {
+      success: true,
+      code,
+      name: item.name || code,
+      diagnosis: normalizedDiagnosis,
+      diagnosedDateLabel: dateMeta.diagnosedDateLabel,
+      nextDiagnosisLabel: dateMeta.nextDiagnosisLabel,
+      diagnosedAt: item.diagnosisDate || new Date().toISOString(),
+      model: 'gemini 3.5 Flash-Lite',
+      fromCache: true,
+    };
   }
   return null;
 }
