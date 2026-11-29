@@ -22,10 +22,10 @@ on:
 
   # 定期自動実行（GitHub ActionsのcronはUTC基準）
   schedule:
-    # 平日(月〜金) 10:07 JST (02:07 UTC)
-    - cron: '7 1 * * 1-5'
+    # 平日(月〜金) 09:07 JST (02:07 UTC)
+    - cron: '7 0 * * 1-5'
     # 毎週土曜日 07:13 JST (金曜 22:13 UTC)
-    - cron: '13 22 * * 5'
+    - cron: '13 21 * * 5'
 
 permissions:
   contents: write
@@ -58,7 +58,7 @@ jobs:
         env:
           TZ: 'Asia/Tokyo'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          SATURDAY_DIAGNOSIS: ${{ github.event_name == 'schedule' && github.event.schedule == '13 22 * * 5' }}
+          SATURDAY_DIAGNOSIS: ${{ github.event_name == 'schedule' && github.event.schedule == '13 21 * * 5' }}
           WITH_AI: ${{ inputs.with_ai }}
           FORCE_AI: ${{ inputs.force_ai }}
           FORCE_INCREMENT: ${{ inputs.force_increment }}
