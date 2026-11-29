@@ -24,7 +24,7 @@ on:
   schedule:
     # 平日(月〜金) 09:07 JST (02:07 UTC)
     - cron: '7 0 * * 1-5'
-    # 毎週土曜日 07:13 JST (金曜 22:13 UTC)
+    # 毎週土曜日 06:13 JST (金曜 22:13 UTC)
     - cron: '13 21 * * 5'
 
 permissions:
@@ -83,7 +83,11 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add public/data/stocks.json public/data/ai_diagnosis.json public/data/charts.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(data): auto-update screening data" && git push)
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "chore(data): auto-update screening data"
+            git pull --rebase origin main || (git rebase --abort && git pull --rebase -X theirs origin main)
+            git push
+          fi
 
       - name: Build static site with updated data
         run: npm run build:client
