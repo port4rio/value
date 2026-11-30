@@ -83,9 +83,12 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add public/data/stocks.json public/data/ai_diagnosis.json public/data/charts.json
-          if ! git diff --quiet || ! git diff --staged --quiet; then
+          if ! git diff --staged --quiet; then
             git commit -m "chore(data): auto-update screening data"
-            git pull --rebase origin main || (git rebase --abort && git pull --rebase -X theirs origin main)
+            if ! git pull --rebase --autostash origin main; then
+              git rebase --abort || true
+              git pull --rebase --autostash -X theirs origin main
+            fi
             git push
           fi
 
