@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026/12/02 18:47",
-  "lastIncrementDate": "2026-12-02",
+  "updatedAt": "2026/12/03 06:34",
+  "lastIncrementDate": "2026-12-03",
   "count": 161,
   "stocks": [
     {
@@ -20,10 +20,10 @@
       "current_ratio": 91.59,
       "equity_ratio": 57.45,
       "category": "wariyasu",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-10",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5713",
@@ -42,10 +42,10 @@
       "current_ratio": 165.01,
       "equity_ratio": 63.97,
       "category": "wariyasu",
-      "stayDays": 13,
+      "stayDays": 14,
       "entryDate": "2026-11-18",
       "groupEntryDate": "2026-11-18",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "8572",
@@ -64,10 +64,10 @@
       "current_ratio": 349.11,
       "equity_ratio": 48.7,
       "category": "wariyasu",
-      "stayDays": 24,
+      "stayDays": 25,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-06",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "641A",
@@ -86,10 +86,10 @@
       "current_ratio": 211.32,
       "equity_ratio": 69.82,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5110",
@@ -108,10 +108,10 @@
       "current_ratio": 167.16,
       "equity_ratio": 49.44,
       "category": "wariyasu",
-      "stayDays": 58,
+      "stayDays": 59,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4205",
@@ -130,10 +130,10 @@
       "current_ratio": 159.57,
       "equity_ratio": 67.14,
       "category": "wariyasu",
-      "stayDays": 13,
+      "stayDays": 14,
       "entryDate": "2026-11-18",
       "groupEntryDate": "2026-11-18",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4540",
@@ -152,10 +152,10 @@
       "current_ratio": 326.58,
       "equity_ratio": 60.21,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5451",
@@ -174,10 +174,10 @@
       "current_ratio": 604.08,
       "equity_ratio": 83.6,
       "category": "shokaku",
-      "stayDays": 7,
+      "stayDays": 8,
       "entryDate": "2026-11-14",
       "groupEntryDate": "2026-11-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4516",
@@ -196,10 +196,10 @@
       "current_ratio": 478.8,
       "equity_ratio": 86.56,
       "category": "wariyasu",
-      "stayDays": 6,
+      "stayDays": 7,
       "entryDate": "2026-11-26",
       "groupEntryDate": "2026-11-26",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4041",
@@ -218,10 +218,10 @@
       "current_ratio": 248.64,
       "equity_ratio": 67.73,
       "category": "wariyasu",
-      "stayDays": 58,
+      "stayDays": 59,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7296",
@@ -240,10 +240,10 @@
       "current_ratio": 341.9,
       "equity_ratio": 78.09,
       "category": "wariyasu",
-      "stayDays": 58,
+      "stayDays": 59,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7994",
@@ -262,10 +262,10 @@
       "current_ratio": 278.58,
       "equity_ratio": 70.5,
       "category": "shokaku",
-      "stayDays": 7,
+      "stayDays": 8,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7744",
@@ -284,10 +284,10 @@
       "current_ratio": 111.23,
       "equity_ratio": 62.24,
       "category": "wariyasu",
-      "stayDays": 13,
+      "stayDays": 14,
       "entryDate": "2026-11-18",
       "groupEntryDate": "2026-11-18",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1946",
@@ -306,10 +306,10 @@
       "current_ratio": 191.73,
       "equity_ratio": 55,
       "category": "shokaku",
-      "stayDays": 8,
+      "stayDays": 9,
       "entryDate": "2026-11-02",
       "groupEntryDate": "2026-11-24",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5975",
@@ -328,10 +328,10 @@
       "current_ratio": 191.42,
       "equity_ratio": 65.61,
       "category": "wariyasu",
-      "stayDays": 13,
+      "stayDays": 14,
       "entryDate": "2026-11-18",
       "groupEntryDate": "2026-11-18",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9025",
@@ -350,10 +350,10 @@
       "current_ratio": 198.08,
       "equity_ratio": 54.85,
       "category": "wariyasu",
-      "stayDays": 9,
+      "stayDays": 10,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9882",
@@ -372,10 +372,10 @@
       "current_ratio": 159.31,
       "equity_ratio": 60.02,
       "category": "shokaku",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5930",
@@ -394,10 +394,10 @@
       "current_ratio": 234.93,
       "equity_ratio": 58.72,
       "category": "shokaku",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9715",
@@ -416,10 +416,10 @@
       "current_ratio": 215.15,
       "equity_ratio": 63.95,
       "category": "wariyasu",
-      "stayDays": 11,
+      "stayDays": 12,
       "entryDate": "2026-11-02",
       "groupEntryDate": "2026-11-20",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7283",
@@ -438,10 +438,10 @@
       "current_ratio": 189.18,
       "equity_ratio": 48.94,
       "category": "wariyasu",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-11-14",
       "groupEntryDate": "2026-11-14",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9832",
@@ -460,10 +460,10 @@
       "current_ratio": 179.65,
       "equity_ratio": 55.97,
       "category": "wariyasu",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-10",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5192",
@@ -482,10 +482,10 @@
       "current_ratio": 373.03,
       "equity_ratio": 77.51,
       "category": "shokaku",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6737",
@@ -504,10 +504,10 @@
       "current_ratio": 416.87,
       "equity_ratio": 75.57,
       "category": "wariyasu",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-11-03",
       "groupEntryDate": "2026-11-03",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4633",
@@ -526,10 +526,10 @@
       "current_ratio": 176.93,
       "equity_ratio": 53.94,
       "category": "wariyasu",
-      "stayDays": 13,
+      "stayDays": 14,
       "entryDate": "2026-11-06",
       "groupEntryDate": "2026-11-18",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6804",
@@ -548,10 +548,10 @@
       "current_ratio": 339.9,
       "equity_ratio": 67.83,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4028",
@@ -570,10 +570,10 @@
       "current_ratio": 282.12,
       "equity_ratio": 53.64,
       "category": "wariyasu",
-      "stayDays": 59,
+      "stayDays": 60,
       "entryDate": "2026-09-24",
       "groupEntryDate": "2026-09-24",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7483",
@@ -592,10 +592,10 @@
       "current_ratio": 718.05,
       "equity_ratio": 87.85,
       "category": "shokaku",
-      "stayDays": 28,
+      "stayDays": 29,
       "entryDate": "2026-11-02",
       "groupEntryDate": "2026-11-02",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "8016",
@@ -614,10 +614,10 @@
       "current_ratio": 136.42,
       "equity_ratio": 52.53,
       "category": "shokaku",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5195",
@@ -636,10 +636,10 @@
       "current_ratio": 206.23,
       "equity_ratio": 70.73,
       "category": "wariyasu",
-      "stayDays": 13,
+      "stayDays": 14,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-18",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "2117",
@@ -658,10 +658,10 @@
       "current_ratio": 181.91,
       "equity_ratio": 74.67,
       "category": "shokaku",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5351",
@@ -680,10 +680,10 @@
       "current_ratio": 193.89,
       "equity_ratio": 50.96,
       "category": "wariyasu",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-11-14",
       "groupEntryDate": "2026-11-14",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4008",
@@ -702,10 +702,10 @@
       "current_ratio": 241.89,
       "equity_ratio": 66.55,
       "category": "wariyasu",
-      "stayDays": 58,
+      "stayDays": 59,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7246",
@@ -724,10 +724,10 @@
       "current_ratio": 174.81,
       "equity_ratio": 67.91,
       "category": "wariyasu",
-      "stayDays": 58,
+      "stayDays": 59,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6345",
@@ -746,10 +746,10 @@
       "current_ratio": 553.94,
       "equity_ratio": 87.45,
       "category": "shokaku",
-      "stayDays": 31,
+      "stayDays": 32,
       "entryDate": "2026-10-29",
       "groupEntryDate": "2026-10-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6458",
@@ -768,10 +768,10 @@
       "current_ratio": 363.59,
       "equity_ratio": 72.41,
       "category": "shokaku",
-      "stayDays": 15,
+      "stayDays": 16,
       "entryDate": "2026-11-17",
       "groupEntryDate": "2026-11-17",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7239",
@@ -790,10 +790,10 @@
       "current_ratio": 168.93,
       "equity_ratio": 56.63,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7279",
@@ -812,10 +812,10 @@
       "current_ratio": 206.23,
       "equity_ratio": 64.96,
       "category": "wariyasu",
-      "stayDays": 2,
+      "stayDays": 3,
       "entryDate": "2026-12-01",
       "groupEntryDate": "2026-12-01",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "575A",
@@ -834,10 +834,10 @@
       "current_ratio": 424.6,
       "equity_ratio": 80.23,
       "category": "wariyasu",
-      "stayDays": 11,
+      "stayDays": 12,
       "entryDate": "2026-11-20",
       "groupEntryDate": "2026-11-20",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1938",
@@ -856,10 +856,10 @@
       "current_ratio": 244.71,
       "equity_ratio": 69.41,
       "category": "shokaku",
-      "stayDays": 2,
+      "stayDays": 3,
       "entryDate": "2026-10-03",
       "groupEntryDate": "2026-12-01",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7231",
@@ -878,10 +878,10 @@
       "current_ratio": 179.12,
       "equity_ratio": 51.48,
       "category": "wariyasu",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-11-14",
       "groupEntryDate": "2026-11-14",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6413",
@@ -900,10 +900,10 @@
       "current_ratio": 189.58,
       "equity_ratio": 70,
       "category": "shokaku",
-      "stayDays": 20,
+      "stayDays": 21,
       "entryDate": "2026-11-11",
       "groupEntryDate": "2026-11-11",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4246",
@@ -922,10 +922,10 @@
       "current_ratio": 194.36,
       "equity_ratio": 56.54,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6517",
@@ -944,10 +944,10 @@
       "current_ratio": 521.88,
       "equity_ratio": 82.48,
       "category": "wariyasu",
-      "stayDays": 24,
+      "stayDays": 25,
       "entryDate": "2026-11-06",
       "groupEntryDate": "2026-11-06",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6809",
@@ -966,10 +966,10 @@
       "current_ratio": 622.75,
       "equity_ratio": 80.57,
       "category": "shokaku",
-      "stayDays": 8,
+      "stayDays": 9,
       "entryDate": "2026-11-05",
       "groupEntryDate": "2026-11-24",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9991",
@@ -988,10 +988,10 @@
       "current_ratio": 209.47,
       "equity_ratio": 62.89,
       "category": "wariyasu",
-      "stayDays": 39,
+      "stayDays": 40,
       "entryDate": "2026-10-20",
       "groupEntryDate": "2026-10-20",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "3176",
@@ -1010,10 +1010,10 @@
       "current_ratio": 237.23,
       "equity_ratio": 61.33,
       "category": "shokaku",
-      "stayDays": 16,
+      "stayDays": 17,
       "entryDate": "2026-11-16",
       "groupEntryDate": "2026-11-16",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7931",
@@ -1032,10 +1032,10 @@
       "current_ratio": 420.8,
       "equity_ratio": 81.18,
       "category": "wariyasu",
-      "stayDays": 24,
+      "stayDays": 25,
       "entryDate": "2026-10-31",
       "groupEntryDate": "2026-11-06",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1810",
@@ -1054,10 +1054,10 @@
       "current_ratio": 175.56,
       "equity_ratio": 60.95,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5288",
@@ -1076,10 +1076,10 @@
       "current_ratio": 177.94,
       "equity_ratio": 57.31,
       "category": "wariyasu",
-      "stayDays": 1,
+      "stayDays": 2,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-12-02",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "8935",
@@ -1098,10 +1098,10 @@
       "current_ratio": 527.22,
       "equity_ratio": 72.54,
       "category": "wariyasu",
-      "stayDays": 59,
+      "stayDays": 60,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5184",
@@ -1120,10 +1120,10 @@
       "current_ratio": 414.83,
       "equity_ratio": 78.35,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4362",
@@ -1142,10 +1142,10 @@
       "current_ratio": 404.82,
       "equity_ratio": 83.43,
       "category": "shokaku",
-      "stayDays": 1,
+      "stayDays": 2,
       "entryDate": "2026-10-31",
       "groupEntryDate": "2026-12-02",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4619",
@@ -1164,10 +1164,10 @@
       "current_ratio": 267.85,
       "equity_ratio": 78.66,
       "category": "wariyasu",
-      "stayDays": 58,
+      "stayDays": 59,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1898",
@@ -1186,10 +1186,10 @@
       "current_ratio": 177.61,
       "equity_ratio": 55,
       "category": "shokaku",
-      "stayDays": 13,
+      "stayDays": 14,
       "entryDate": "2026-11-18",
       "groupEntryDate": "2026-11-18",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9639",
@@ -1208,10 +1208,10 @@
       "current_ratio": 135.66,
       "equity_ratio": 75.4,
       "category": "wariyasu",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "8706",
@@ -1230,10 +1230,10 @@
       "current_ratio": 179.73,
       "equity_ratio": 60.26,
       "category": "wariyasu",
-      "stayDays": 30,
+      "stayDays": 31,
       "entryDate": "2026-10-30",
       "groupEntryDate": "2026-10-30",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7949",
@@ -1252,10 +1252,10 @@
       "current_ratio": 381.27,
       "equity_ratio": 81.91,
       "category": "shokaku",
-      "stayDays": 32,
+      "stayDays": 33,
       "entryDate": "2026-10-28",
       "groupEntryDate": "2026-10-28",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1888",
@@ -1274,10 +1274,10 @@
       "current_ratio": 196.88,
       "equity_ratio": 49.9,
       "category": "wariyasu",
-      "stayDays": 11,
+      "stayDays": 12,
       "entryDate": "2026-11-20",
       "groupEntryDate": "2026-11-20",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9028",
@@ -1296,10 +1296,10 @@
       "current_ratio": 187.66,
       "equity_ratio": 66.21,
       "category": "wariyasu",
-      "stayDays": 15,
+      "stayDays": 16,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-17",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1847",
@@ -1318,10 +1318,10 @@
       "current_ratio": 259.13,
       "equity_ratio": 60.66,
       "category": "shokaku",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-11-19",
       "groupEntryDate": "2026-11-27",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "8622",
@@ -1340,10 +1340,10 @@
       "current_ratio": 165.72,
       "equity_ratio": 48.52,
       "category": "wariyasu",
-      "stayDays": 13,
+      "stayDays": 14,
       "entryDate": "2026-10-30",
       "groupEntryDate": "2026-11-18",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4719",
@@ -1362,10 +1362,10 @@
       "current_ratio": 471.15,
       "equity_ratio": 86.71,
       "category": "wariyasu",
-      "stayDays": 39,
+      "stayDays": 40,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-10-20",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9368",
@@ -1384,10 +1384,10 @@
       "current_ratio": 208.07,
       "equity_ratio": 67.19,
       "category": "wariyasu",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6357",
@@ -1406,10 +1406,10 @@
       "current_ratio": 184.37,
       "equity_ratio": 52.18,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5013",
@@ -1428,10 +1428,10 @@
       "current_ratio": 231.89,
       "equity_ratio": 73.52,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7914",
@@ -1450,10 +1450,10 @@
       "current_ratio": 222.44,
       "equity_ratio": 54.45,
       "category": "wariyasu",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-10",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1813",
@@ -1472,10 +1472,10 @@
       "current_ratio": 185.71,
       "equity_ratio": 58.25,
       "category": "shokaku",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-10-01",
       "groupEntryDate": "2026-11-27",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4249",
@@ -1494,10 +1494,10 @@
       "current_ratio": 128.81,
       "equity_ratio": 49.19,
       "category": "wariyasu",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-11-14",
       "groupEntryDate": "2026-11-14",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "8150",
@@ -1516,10 +1516,10 @@
       "current_ratio": 220.08,
       "equity_ratio": 56.8,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6272",
@@ -1538,10 +1538,10 @@
       "current_ratio": 276.67,
       "equity_ratio": 77.03,
       "category": "wariyasu",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7971",
@@ -1560,10 +1560,10 @@
       "current_ratio": 165.77,
       "equity_ratio": 54.56,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6306",
@@ -1582,10 +1582,10 @@
       "current_ratio": 179.97,
       "equity_ratio": 56.67,
       "category": "shokaku",
-      "stayDays": 6,
+      "stayDays": 7,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-26",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9622",
@@ -1604,10 +1604,10 @@
       "current_ratio": 339.05,
       "equity_ratio": 78.51,
       "category": "shokaku",
-      "stayDays": 7,
+      "stayDays": 8,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-11-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9856",
@@ -1626,10 +1626,10 @@
       "current_ratio": 298.79,
       "equity_ratio": 71.77,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9739",
@@ -1648,10 +1648,10 @@
       "current_ratio": 482.67,
       "equity_ratio": 78.7,
       "category": "wariyasu",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-10",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "8103",
@@ -1670,10 +1670,10 @@
       "current_ratio": 159.07,
       "equity_ratio": 48.22,
       "category": "wariyasu",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-10",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7482",
@@ -1692,10 +1692,10 @@
       "current_ratio": 240.64,
       "equity_ratio": 77.43,
       "category": "wariyasu",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6223",
@@ -1714,10 +1714,10 @@
       "current_ratio": 218.51,
       "equity_ratio": 67.03,
       "category": "wariyasu",
-      "stayDays": 15,
+      "stayDays": 16,
       "entryDate": "2026-11-02",
       "groupEntryDate": "2026-11-17",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "2475",
@@ -1736,10 +1736,10 @@
       "current_ratio": 382.96,
       "equity_ratio": 80.97,
       "category": "wariyasu",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-10",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9845",
@@ -1758,10 +1758,10 @@
       "current_ratio": 303.48,
       "equity_ratio": 71.74,
       "category": "wariyasu",
-      "stayDays": 54,
+      "stayDays": 55,
       "entryDate": "2026-10-02",
       "groupEntryDate": "2026-10-02",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "2153",
@@ -1780,10 +1780,10 @@
       "current_ratio": 454.75,
       "equity_ratio": 73,
       "category": "wariyasu",
-      "stayDays": 3,
+      "stayDays": 4,
       "entryDate": "2026-11-30",
       "groupEntryDate": "2026-11-30",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9906",
@@ -1802,10 +1802,10 @@
       "current_ratio": 280.02,
       "equity_ratio": 68.41,
       "category": "wariyasu",
-      "stayDays": 54,
+      "stayDays": 55,
       "entryDate": "2026-10-02",
       "groupEntryDate": "2026-10-02",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9908",
@@ -1824,10 +1824,10 @@
       "current_ratio": 193.82,
       "equity_ratio": 50.66,
       "category": "wariyasu",
-      "stayDays": 20,
+      "stayDays": 21,
       "entryDate": "2026-11-11",
       "groupEntryDate": "2026-11-11",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "3355",
@@ -1846,10 +1846,10 @@
       "current_ratio": 252.59,
       "equity_ratio": 57.19,
       "category": "wariyasu",
-      "stayDays": 12,
+      "stayDays": 13,
       "entryDate": "2026-11-19",
       "groupEntryDate": "2026-11-19",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6915",
@@ -1868,10 +1868,10 @@
       "current_ratio": 428.49,
       "equity_ratio": 79.7,
       "category": "wariyasu",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-11-03",
       "groupEntryDate": "2026-11-03",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7525",
@@ -1890,10 +1890,10 @@
       "current_ratio": 227,
       "equity_ratio": 64.46,
       "category": "wariyasu",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-14",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1904",
@@ -1912,10 +1912,10 @@
       "current_ratio": 177.8,
       "equity_ratio": 63.74,
       "category": "wariyasu",
-      "stayDays": 16,
+      "stayDays": 17,
       "entryDate": "2026-11-16",
       "groupEntryDate": "2026-11-16",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1964",
@@ -1934,10 +1934,10 @@
       "current_ratio": 267.91,
       "equity_ratio": 63.33,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6505",
@@ -1956,10 +1956,10 @@
       "current_ratio": 272.31,
       "equity_ratio": 58.68,
       "category": "wariyasu",
-      "stayDays": 1,
+      "stayDays": 2,
       "entryDate": "2026-12-02",
       "groupEntryDate": "2026-12-02",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6648",
@@ -1978,10 +1978,10 @@
       "current_ratio": 368.97,
       "equity_ratio": 76.83,
       "category": "shokaku",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-10-20",
       "groupEntryDate": "2026-11-27",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4671",
@@ -2000,10 +2000,10 @@
       "current_ratio": 231.39,
       "equity_ratio": 69.63,
       "category": "shokaku",
-      "stayDays": 20,
+      "stayDays": 21,
       "entryDate": "2026-11-11",
       "groupEntryDate": "2026-11-11",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7463",
@@ -2022,10 +2022,10 @@
       "current_ratio": 336.35,
       "equity_ratio": 70.93,
       "category": "wariyasu",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-11-03",
       "groupEntryDate": "2026-11-03",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7893",
@@ -2044,10 +2044,10 @@
       "current_ratio": 189.74,
       "equity_ratio": 63.52,
       "category": "wariyasu",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-27",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1828",
@@ -2066,10 +2066,10 @@
       "current_ratio": 218.95,
       "equity_ratio": 62.68,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1972",
@@ -2088,10 +2088,10 @@
       "current_ratio": 381.21,
       "equity_ratio": 71.46,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5357",
@@ -2110,10 +2110,10 @@
       "current_ratio": 484.67,
       "equity_ratio": 79.46,
       "category": "wariyasu",
-      "stayDays": 58,
+      "stayDays": 59,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7417",
@@ -2132,10 +2132,10 @@
       "current_ratio": 182.74,
       "equity_ratio": 68.12,
       "category": "wariyasu",
-      "stayDays": 18,
+      "stayDays": 19,
       "entryDate": "2026-11-13",
       "groupEntryDate": "2026-11-13",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "3611",
@@ -2154,10 +2154,10 @@
       "current_ratio": 236.27,
       "equity_ratio": 55.04,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9332",
@@ -2176,10 +2176,10 @@
       "current_ratio": 152.33,
       "equity_ratio": 53.58,
       "category": "shokaku",
-      "stayDays": 2,
+      "stayDays": 3,
       "entryDate": "2026-12-01",
       "groupEntryDate": "2026-12-01",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1384",
@@ -2198,10 +2198,10 @@
       "current_ratio": 204.19,
       "equity_ratio": 77.71,
       "category": "shokaku",
-      "stayDays": 19,
+      "stayDays": 20,
       "entryDate": "2026-10-20",
       "groupEntryDate": "2026-11-12",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6678",
@@ -2220,10 +2220,10 @@
       "current_ratio": 675.01,
       "equity_ratio": 85.36,
       "category": "shokaku",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9233",
@@ -2242,10 +2242,10 @@
       "current_ratio": 194.38,
       "equity_ratio": 56.51,
       "category": "wariyasu",
-      "stayDays": 56,
+      "stayDays": 57,
       "entryDate": "2026-09-30",
       "groupEntryDate": "2026-09-30",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5698",
@@ -2264,10 +2264,10 @@
       "current_ratio": 170.94,
       "equity_ratio": 56.37,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6157",
@@ -2286,10 +2286,10 @@
       "current_ratio": 886.9,
       "equity_ratio": 90.92,
       "category": "wariyasu",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-11-14",
       "groupEntryDate": "2026-11-14",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "544A",
@@ -2308,10 +2308,10 @@
       "current_ratio": 173.89,
       "equity_ratio": 50.3,
       "category": "wariyasu",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-11-14",
       "groupEntryDate": "2026-11-14",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1867",
@@ -2330,10 +2330,10 @@
       "current_ratio": 193.5,
       "equity_ratio": 55.42,
       "category": "wariyasu",
-      "stayDays": 20,
+      "stayDays": 21,
       "entryDate": "2026-11-11",
       "groupEntryDate": "2026-11-11",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1381",
@@ -2352,10 +2352,10 @@
       "current_ratio": 551.21,
       "equity_ratio": 87.74,
       "category": "wariyasu",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-10",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7235",
@@ -2374,10 +2374,10 @@
       "current_ratio": 375.87,
       "equity_ratio": 79.36,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5941",
@@ -2396,10 +2396,10 @@
       "current_ratio": 191.26,
       "equity_ratio": 67.09,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9857",
@@ -2418,10 +2418,10 @@
       "current_ratio": 259.23,
       "equity_ratio": 66.96,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9765",
@@ -2440,10 +2440,10 @@
       "current_ratio": 300.84,
       "equity_ratio": 73.89,
       "category": "shokaku",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-11-27",
       "groupEntryDate": "2026-11-27",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "8908",
@@ -2462,10 +2462,10 @@
       "current_ratio": 369.77,
       "equity_ratio": 51.3,
       "category": "shokaku",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6927",
@@ -2484,10 +2484,10 @@
       "current_ratio": 480.24,
       "equity_ratio": 72.05,
       "category": "wariyasu",
-      "stayDays": 22,
+      "stayDays": 23,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-09",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6616",
@@ -2506,10 +2506,10 @@
       "current_ratio": 260.04,
       "equity_ratio": 55.56,
       "category": "wariyasu",
-      "stayDays": 24,
+      "stayDays": 25,
       "entryDate": "2026-11-06",
       "groupEntryDate": "2026-11-06",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7927",
@@ -2528,10 +2528,10 @@
       "current_ratio": 301.53,
       "equity_ratio": 69.92,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9799",
@@ -2550,10 +2550,10 @@
       "current_ratio": 322.06,
       "equity_ratio": 79.61,
       "category": "shokaku",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-11-27",
       "groupEntryDate": "2026-11-27",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7987",
@@ -2572,10 +2572,10 @@
       "current_ratio": 187.78,
       "equity_ratio": 60.17,
       "category": "wariyasu",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-10",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6291",
@@ -2594,10 +2594,10 @@
       "current_ratio": 394.05,
       "equity_ratio": 80.66,
       "category": "wariyasu",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-11-14",
       "groupEntryDate": "2026-11-14",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7670",
@@ -2616,10 +2616,10 @@
       "current_ratio": 159.51,
       "equity_ratio": 53.97,
       "category": "wariyasu",
-      "stayDays": 9,
+      "stayDays": 10,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7095",
@@ -2638,10 +2638,10 @@
       "current_ratio": 196.2,
       "equity_ratio": 52.42,
       "category": "wariyasu",
-      "stayDays": 15,
+      "stayDays": 16,
       "entryDate": "2026-11-03",
       "groupEntryDate": "2026-11-17",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5284",
@@ -2660,10 +2660,10 @@
       "current_ratio": 214.22,
       "equity_ratio": 66.28,
       "category": "wariyasu",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-09-24",
       "groupEntryDate": "2026-11-10",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5356",
@@ -2682,10 +2682,10 @@
       "current_ratio": 287.06,
       "equity_ratio": 71.48,
       "category": "wariyasu",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "3447",
@@ -2704,10 +2704,10 @@
       "current_ratio": 114.82,
       "equity_ratio": 53.3,
       "category": "wariyasu",
-      "stayDays": 39,
+      "stayDays": 40,
       "entryDate": "2026-10-20",
       "groupEntryDate": "2026-10-20",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "2112",
@@ -2726,10 +2726,10 @@
       "current_ratio": 123.03,
       "equity_ratio": 66.89,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "3640",
@@ -2748,10 +2748,10 @@
       "current_ratio": 317.49,
       "equity_ratio": 76.13,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4299",
@@ -2770,10 +2770,10 @@
       "current_ratio": 463.9,
       "equity_ratio": 80.31,
       "category": "shokaku",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-11-03",
       "groupEntryDate": "2026-11-03",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5282",
@@ -2792,10 +2792,10 @@
       "current_ratio": 264.53,
       "equity_ratio": 72.28,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "423A",
@@ -2814,10 +2814,10 @@
       "current_ratio": 233.89,
       "equity_ratio": 55.25,
       "category": "wariyasu",
-      "stayDays": 15,
+      "stayDays": 16,
       "entryDate": "2026-11-17",
       "groupEntryDate": "2026-11-17",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4644",
@@ -2836,10 +2836,10 @@
       "current_ratio": 1187.28,
       "equity_ratio": 92.2,
       "category": "wariyasu",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-11-03",
       "groupEntryDate": "2026-11-03",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7673",
@@ -2858,10 +2858,10 @@
       "current_ratio": 179.88,
       "equity_ratio": 53.63,
       "category": "shokaku",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-09-24",
       "groupEntryDate": "2026-11-27",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7175",
@@ -2880,10 +2880,10 @@
       "current_ratio": 172.99,
       "equity_ratio": 52.61,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7213",
@@ -2902,10 +2902,10 @@
       "current_ratio": 188.61,
       "equity_ratio": 56.13,
       "category": "wariyasu",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-11-14",
       "groupEntryDate": "2026-11-14",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6402",
@@ -2924,10 +2924,10 @@
       "current_ratio": 200.61,
       "equity_ratio": 62.76,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6033",
@@ -2946,10 +2946,10 @@
       "current_ratio": 260.88,
       "equity_ratio": 73.56,
       "category": "shokaku",
-      "stayDays": 16,
+      "stayDays": 17,
       "entryDate": "2026-11-16",
       "groupEntryDate": "2026-11-16",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "8700",
@@ -2968,10 +2968,10 @@
       "current_ratio": 162.87,
       "equity_ratio": 52.31,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4430",
@@ -2990,10 +2990,10 @@
       "current_ratio": 210.98,
       "equity_ratio": 66.21,
       "category": "shokaku",
-      "stayDays": 34,
+      "stayDays": 35,
       "entryDate": "2026-10-26",
       "groupEntryDate": "2026-10-26",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9193",
@@ -3012,10 +3012,10 @@
       "current_ratio": 313.37,
       "equity_ratio": 82.45,
       "category": "wariyasu",
-      "stayDays": 16,
+      "stayDays": 17,
       "entryDate": "2026-11-16",
       "groupEntryDate": "2026-11-16",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "1768",
@@ -3034,10 +3034,10 @@
       "current_ratio": 240.61,
       "equity_ratio": 64.77,
       "category": "wariyasu",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4752",
@@ -3056,10 +3056,10 @@
       "current_ratio": 682.09,
       "equity_ratio": 66.6,
       "category": "shokaku",
-      "stayDays": 39,
+      "stayDays": 40,
       "entryDate": "2026-10-20",
       "groupEntryDate": "2026-10-20",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5576",
@@ -3078,10 +3078,10 @@
       "current_ratio": 305.1,
       "equity_ratio": 75.8,
       "category": "shokaku",
-      "stayDays": 28,
+      "stayDays": 29,
       "entryDate": "2026-11-02",
       "groupEntryDate": "2026-11-02",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "2961",
@@ -3100,10 +3100,10 @@
       "current_ratio": 246.13,
       "equity_ratio": 60.79,
       "category": "wariyasu",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-11-03",
       "groupEntryDate": "2026-11-03",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7833",
@@ -3122,10 +3122,10 @@
       "current_ratio": 687.11,
       "equity_ratio": 84.49,
       "category": "shokaku",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7812",
@@ -3144,10 +3144,10 @@
       "current_ratio": 214.51,
       "equity_ratio": 53.13,
       "category": "wariyasu",
-      "stayDays": 58,
+      "stayDays": 59,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "2408",
@@ -3166,10 +3166,10 @@
       "current_ratio": 824.12,
       "equity_ratio": 86.41,
       "category": "wariyasu",
-      "stayDays": 45,
+      "stayDays": 46,
       "entryDate": "2026-09-28",
       "groupEntryDate": "2026-10-13",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5189",
@@ -3188,10 +3188,10 @@
       "current_ratio": 232.28,
       "equity_ratio": 54.9,
       "category": "wariyasu",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-10-21",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "339A",
@@ -3210,10 +3210,10 @@
       "current_ratio": 213.98,
       "equity_ratio": 54.66,
       "category": "wariyasu",
-      "stayDays": 28,
+      "stayDays": 29,
       "entryDate": "2026-10-31",
       "groupEntryDate": "2026-11-02",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9625",
@@ -3232,10 +3232,10 @@
       "current_ratio": 305.41,
       "equity_ratio": 75.69,
       "category": "wariyasu",
-      "stayDays": 59,
+      "stayDays": 60,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9127",
@@ -3254,10 +3254,10 @@
       "current_ratio": 306.45,
       "equity_ratio": 66.79,
       "category": "wariyasu",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-11-03",
       "groupEntryDate": "2026-11-03",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9904",
@@ -3276,10 +3276,10 @@
       "current_ratio": 184.78,
       "equity_ratio": 55.12,
       "category": "shokaku",
-      "stayDays": 12,
+      "stayDays": 13,
       "entryDate": "2026-11-19",
       "groupEntryDate": "2026-11-19",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "4172",
@@ -3298,10 +3298,10 @@
       "current_ratio": 496.9,
       "equity_ratio": 87.05,
       "category": "shokaku",
-      "stayDays": 57,
+      "stayDays": 58,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-09-29",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "3766",
@@ -3320,10 +3320,10 @@
       "current_ratio": 403.61,
       "equity_ratio": 72.48,
       "category": "wariyasu",
-      "stayDays": 9,
+      "stayDays": 10,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-23",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7847",
@@ -3342,10 +3342,10 @@
       "current_ratio": 583.09,
       "equity_ratio": 73.37,
       "category": "wariyasu",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-11-03",
       "groupEntryDate": "2026-11-03",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "2449",
@@ -3364,10 +3364,10 @@
       "current_ratio": 441.25,
       "equity_ratio": 79.05,
       "category": "wariyasu",
-      "stayDays": 18,
+      "stayDays": 19,
       "entryDate": "2026-11-13",
       "groupEntryDate": "2026-11-13",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "3352",
@@ -3386,10 +3386,10 @@
       "current_ratio": 362.68,
       "equity_ratio": 68.42,
       "category": "wariyasu",
-      "stayDays": 28,
+      "stayDays": 29,
       "entryDate": "2026-11-02",
       "groupEntryDate": "2026-11-02",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "7066",
@@ -3408,10 +3408,10 @@
       "current_ratio": 214.57,
       "equity_ratio": 65.74,
       "category": "shokaku",
-      "stayDays": 15,
+      "stayDays": 16,
       "entryDate": "2026-11-17",
       "groupEntryDate": "2026-11-17",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6307",
@@ -3430,10 +3430,10 @@
       "current_ratio": 410.51,
       "equity_ratio": 79.07,
       "category": "wariyasu",
-      "stayDays": 15,
+      "stayDays": 16,
       "entryDate": "2026-11-17",
       "groupEntryDate": "2026-11-17",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "3953",
@@ -3452,10 +3452,10 @@
       "current_ratio": 590.07,
       "equity_ratio": 83.91,
       "category": "wariyasu",
-      "stayDays": 49,
+      "stayDays": 50,
       "entryDate": "2026-10-08",
       "groupEntryDate": "2026-10-08",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "6623",
@@ -3474,10 +3474,10 @@
       "current_ratio": 198.09,
       "equity_ratio": 58.74,
       "category": "wariyasu",
-      "stayDays": 25,
+      "stayDays": 26,
       "entryDate": "2026-11-05",
       "groupEntryDate": "2026-11-05",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "2902",
@@ -3496,10 +3496,10 @@
       "current_ratio": 373.68,
       "equity_ratio": 82.08,
       "category": "wariyasu",
-      "stayDays": 25,
+      "stayDays": 26,
       "entryDate": "2026-11-05",
       "groupEntryDate": "2026-11-05",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "5579",
@@ -3518,10 +3518,10 @@
       "current_ratio": 247.35,
       "equity_ratio": 67.67,
       "category": "shokaku",
-      "stayDays": 1,
+      "stayDays": 2,
       "entryDate": "2026-10-20",
       "groupEntryDate": "2026-12-02",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "242A",
@@ -3540,10 +3540,10 @@
       "current_ratio": 418.84,
       "equity_ratio": 75.14,
       "category": "wariyasu",
-      "stayDays": 39,
+      "stayDays": 40,
       "entryDate": "2026-10-20",
       "groupEntryDate": "2026-10-20",
-      "lastIncrementDate": "2026-12-02"
+      "lastIncrementDate": "2026-12-03"
     },
     {
       "code": "9364",
@@ -3562,7 +3562,7 @@
       "current_ratio": 231.15,
       "equity_ratio": 75.31,
       "category": "sotsugyo",
-      "stayDays": 2,
+      "stayDays": 3,
       "entryDate": "2026-11-27",
       "groupEntryDate": "2026-12-01",
       "graduationDate": "2026-12-01",
@@ -3587,7 +3587,7 @@
       "current_ratio": 340.31,
       "equity_ratio": 73.04,
       "category": "sotsugyo",
-      "stayDays": 2,
+      "stayDays": 3,
       "entryDate": "2026-11-30",
       "groupEntryDate": "2026-12-01",
       "graduationDate": "2026-12-01",
@@ -3612,7 +3612,7 @@
       "current_ratio": 192.78,
       "equity_ratio": 65.26,
       "category": "sotsugyo",
-      "stayDays": 3,
+      "stayDays": 4,
       "entryDate": "2026-11-20",
       "groupEntryDate": "2026-11-30",
       "graduationDate": "2026-11-30",
@@ -3637,7 +3637,7 @@
       "current_ratio": 106.17,
       "equity_ratio": 48.31,
       "category": "sotsugyo",
-      "stayDays": 3,
+      "stayDays": 4,
       "entryDate": "2026-11-21",
       "groupEntryDate": "2026-11-30",
       "graduationDate": "2026-11-30",
@@ -3662,7 +3662,7 @@
       "current_ratio": 405.42,
       "equity_ratio": 80.87,
       "category": "sotsugyo",
-      "stayDays": 4,
+      "stayDays": 5,
       "entryDate": "2026-11-27",
       "groupEntryDate": "2026-11-28",
       "graduationDate": "2026-11-28",
@@ -3687,7 +3687,7 @@
       "current_ratio": 254.39,
       "equity_ratio": 63.51,
       "category": "sotsugyo",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-11-17",
       "groupEntryDate": "2026-11-27",
       "graduationDate": "2026-11-27",
@@ -3712,7 +3712,7 @@
       "current_ratio": 285.41,
       "equity_ratio": 67.79,
       "category": "sotsugyo",
-      "stayDays": 6,
+      "stayDays": 7,
       "entryDate": "2026-11-20",
       "groupEntryDate": "2026-11-26",
       "graduationDate": "2026-11-26",
@@ -3737,7 +3737,7 @@
       "current_ratio": 136.52,
       "equity_ratio": 59.42,
       "category": "sotsugyo",
-      "stayDays": 7,
+      "stayDays": 8,
       "entryDate": "2026-11-20",
       "groupEntryDate": "2026-11-25",
       "graduationDate": "2026-11-25",
@@ -3762,7 +3762,7 @@
       "current_ratio": 230.74,
       "equity_ratio": 57.23,
       "category": "sotsugyo",
-      "stayDays": 8,
+      "stayDays": 9,
       "entryDate": "2026-11-20",
       "groupEntryDate": "2026-11-24",
       "graduationDate": "2026-11-24",
@@ -3787,7 +3787,7 @@
       "current_ratio": 872.67,
       "equity_ratio": 93.67,
       "category": "sotsugyo",
-      "stayDays": 11,
+      "stayDays": 12,
       "entryDate": "2026-11-19",
       "groupEntryDate": "2026-11-20",
       "graduationDate": "2026-11-20",
@@ -3812,7 +3812,7 @@
       "current_ratio": 135.83,
       "equity_ratio": 49.24,
       "category": "sotsugyo",
-      "stayDays": 18,
+      "stayDays": 19,
       "entryDate": "2026-11-06",
       "groupEntryDate": "2026-11-13",
       "graduationDate": "2026-11-13",
@@ -3837,7 +3837,7 @@
       "current_ratio": 219.14,
       "equity_ratio": 60.76,
       "category": "sotsugyo",
-      "stayDays": 20,
+      "stayDays": 21,
       "entryDate": "2026-11-02",
       "groupEntryDate": "2026-11-11",
       "graduationDate": "2026-11-11",
@@ -3862,7 +3862,7 @@
       "current_ratio": 555.5,
       "equity_ratio": 85.37,
       "category": "sotsugyo",
-      "stayDays": 28,
+      "stayDays": 29,
       "entryDate": "2026-10-30",
       "groupEntryDate": "2026-11-02",
       "graduationDate": "2026-11-02",
@@ -3887,7 +3887,7 @@
       "current_ratio": 176.35,
       "equity_ratio": 79.93,
       "category": "sotsugyo",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-10-21",
       "graduationDate": "2026-10-21",
@@ -3912,7 +3912,7 @@
       "current_ratio": 314.91,
       "equity_ratio": 74.96,
       "category": "sotsugyo",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-10-21",
       "graduationDate": "2026-10-21",
@@ -3937,7 +3937,7 @@
       "current_ratio": 293.53,
       "equity_ratio": 72.98,
       "category": "sotsugyo",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-10-21",
       "graduationDate": "2026-10-21",
@@ -3962,7 +3962,7 @@
       "current_ratio": 208.07,
       "equity_ratio": 82.3,
       "category": "sotsugyo",
-      "stayDays": 45,
+      "stayDays": 46,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-10-13",
       "graduationDate": "2026-10-13",
@@ -3987,7 +3987,7 @@
       "current_ratio": 204.58,
       "equity_ratio": 59.78,
       "category": "sotsugyo",
-      "stayDays": 44,
+      "stayDays": 45,
       "entryDate": "2026-10-07",
       "groupEntryDate": "2026-10-14",
       "graduationDate": "2026-10-14",
@@ -4012,7 +4012,7 @@
       "current_ratio": 232.61,
       "equity_ratio": 61.72,
       "category": "sotsugyo",
-      "stayDays": 52,
+      "stayDays": 53,
       "entryDate": "2026-10-02",
       "groupEntryDate": "2026-10-05",
       "graduationDate": "2026-10-05",
@@ -4037,7 +4037,7 @@
       "current_ratio": 224.32,
       "equity_ratio": 63.4,
       "category": "sotsugyo",
-      "stayDays": 158,
+      "stayDays": 159,
       "entryDate": "2026-03-30",
       "groupEntryDate": "2026-03-31",
       "graduationDate": "2026-03-31",
@@ -4062,7 +4062,7 @@
       "current_ratio": 403.06,
       "equity_ratio": 67.81,
       "category": "sotsugyo",
-      "stayDays": 158,
+      "stayDays": 159,
       "entryDate": "2026-03-30",
       "groupEntryDate": "2026-03-31",
       "graduationDate": "2026-03-31",
@@ -4087,7 +4087,7 @@
       "current_ratio": 175.66,
       "equity_ratio": 47.06,
       "category": "sotsugyo",
-      "stayDays": 158,
+      "stayDays": 159,
       "entryDate": "2026-03-30",
       "groupEntryDate": "2026-03-31",
       "graduationDate": "2026-03-31",
@@ -4112,7 +4112,7 @@
       "current_ratio": 151.8,
       "equity_ratio": 36.4,
       "category": "sotsugyo",
-      "stayDays": 158,
+      "stayDays": 159,
       "entryDate": "2026-03-30",
       "groupEntryDate": "2026-03-31",
       "graduationDate": "2026-03-31",
@@ -4137,7 +4137,7 @@
       "current_ratio": 201.7,
       "equity_ratio": 56.56,
       "category": "sotsugyo",
-      "stayDays": 158,
+      "stayDays": 159,
       "entryDate": "2026-03-30",
       "groupEntryDate": "2026-03-31",
       "graduationDate": "2026-03-31",
@@ -4162,7 +4162,7 @@
       "current_ratio": 218.18,
       "equity_ratio": 73.01,
       "category": "datsuraku",
-      "stayDays": 1,
+      "stayDays": 2,
       "entryDate": "2026-11-19",
       "groupEntryDate": "2026-12-02",
       "dropoutDate": "2026-12-02",
@@ -4187,7 +4187,7 @@
       "current_ratio": 415.18,
       "equity_ratio": 76.75,
       "category": "datsuraku",
-      "stayDays": 1,
+      "stayDays": 2,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-12-02",
       "dropoutDate": "2026-12-02",
@@ -4212,7 +4212,7 @@
       "current_ratio": 237.03,
       "equity_ratio": 68.42,
       "category": "datsuraku",
-      "stayDays": 1,
+      "stayDays": 2,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-12-02",
       "dropoutDate": "2026-12-02",
@@ -4237,7 +4237,7 @@
       "current_ratio": 257.89,
       "equity_ratio": 68.66,
       "category": "datsuraku",
-      "stayDays": 1,
+      "stayDays": 2,
       "entryDate": "2026-11-30",
       "groupEntryDate": "2026-12-02",
       "dropoutDate": "2026-12-02",
@@ -4262,7 +4262,7 @@
       "current_ratio": 175.15,
       "equity_ratio": 60.79,
       "category": "datsuraku",
-      "stayDays": 1,
+      "stayDays": 2,
       "entryDate": "2026-11-21",
       "groupEntryDate": "2026-12-02",
       "dropoutDate": "2026-12-02",
@@ -4287,7 +4287,7 @@
       "current_ratio": 213.79,
       "equity_ratio": 67.31,
       "category": "datsuraku",
-      "stayDays": 1,
+      "stayDays": 2,
       "entryDate": "2026-11-18",
       "groupEntryDate": "2026-12-02",
       "dropoutDate": "2026-12-02",
@@ -4312,7 +4312,7 @@
       "current_ratio": 185.48,
       "equity_ratio": 77.23,
       "category": "datsuraku",
-      "stayDays": 2,
+      "stayDays": 3,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-12-01",
       "dropoutDate": "2026-12-01",
@@ -4337,7 +4337,7 @@
       "current_ratio": 167.02,
       "equity_ratio": 51.64,
       "category": "datsuraku",
-      "stayDays": 2,
+      "stayDays": 3,
       "entryDate": "2026-11-19",
       "groupEntryDate": "2026-12-01",
       "dropoutDate": "2026-12-01",
@@ -4362,7 +4362,7 @@
       "current_ratio": 393.7,
       "equity_ratio": 67.96,
       "category": "datsuraku",
-      "stayDays": 2,
+      "stayDays": 3,
       "entryDate": "2026-11-19",
       "groupEntryDate": "2026-12-01",
       "dropoutDate": "2026-12-01",
@@ -4387,7 +4387,7 @@
       "current_ratio": 248.78,
       "equity_ratio": 68.58,
       "category": "datsuraku",
-      "stayDays": 2,
+      "stayDays": 3,
       "entryDate": "2026-11-03",
       "groupEntryDate": "2026-12-01",
       "dropoutDate": "2026-12-01",
@@ -4412,7 +4412,7 @@
       "current_ratio": 191.19,
       "equity_ratio": 52.27,
       "category": "datsuraku",
-      "stayDays": 3,
+      "stayDays": 4,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-30",
       "dropoutDate": "2026-11-30",
@@ -4437,7 +4437,7 @@
       "current_ratio": 347.18,
       "equity_ratio": 74.82,
       "category": "datsuraku",
-      "stayDays": 3,
+      "stayDays": 4,
       "entryDate": "2026-11-27",
       "groupEntryDate": "2026-11-30",
       "dropoutDate": "2026-11-30",
@@ -4462,7 +4462,7 @@
       "current_ratio": 251.03,
       "equity_ratio": 65.92,
       "category": "datsuraku",
-      "stayDays": 3,
+      "stayDays": 4,
       "entryDate": "2026-11-20",
       "groupEntryDate": "2026-11-30",
       "dropoutDate": "2026-11-30",
@@ -4487,7 +4487,7 @@
       "current_ratio": 289.4,
       "equity_ratio": 63.43,
       "category": "datsuraku",
-      "stayDays": 3,
+      "stayDays": 4,
       "entryDate": "2026-11-19",
       "groupEntryDate": "2026-11-30",
       "dropoutDate": "2026-11-30",
@@ -4512,7 +4512,7 @@
       "current_ratio": 177.13,
       "equity_ratio": 51.03,
       "category": "datsuraku",
-      "stayDays": 3,
+      "stayDays": 4,
       "entryDate": "2026-11-28",
       "groupEntryDate": "2026-11-30",
       "dropoutDate": "2026-11-30",
@@ -4537,7 +4537,7 @@
       "current_ratio": 275.95,
       "equity_ratio": 71.72,
       "category": "datsuraku",
-      "stayDays": 3,
+      "stayDays": 4,
       "entryDate": "2026-11-19",
       "groupEntryDate": "2026-11-30",
       "dropoutDate": "2026-11-30",
@@ -4562,7 +4562,7 @@
       "current_ratio": 166.02,
       "equity_ratio": 57.5,
       "category": "datsuraku",
-      "stayDays": 3,
+      "stayDays": 4,
       "entryDate": "2026-11-27",
       "groupEntryDate": "2026-11-30",
       "dropoutDate": "2026-11-30",
@@ -4587,7 +4587,7 @@
       "current_ratio": 155.92,
       "equity_ratio": 55.91,
       "category": "datsuraku",
-      "stayDays": 3,
+      "stayDays": 4,
       "entryDate": "2026-11-21",
       "groupEntryDate": "2026-11-30",
       "dropoutDate": "2026-11-30",
@@ -4612,7 +4612,7 @@
       "current_ratio": 191.78,
       "equity_ratio": 68.76,
       "category": "datsuraku",
-      "stayDays": 4,
+      "stayDays": 5,
       "entryDate": "2026-11-27",
       "groupEntryDate": "2026-11-28",
       "dropoutDate": "2026-11-28",
@@ -4637,7 +4637,7 @@
       "current_ratio": 239.78,
       "equity_ratio": 70.29,
       "category": "datsuraku",
-      "stayDays": 4,
+      "stayDays": 5,
       "entryDate": "2026-11-27",
       "groupEntryDate": "2026-11-28",
       "dropoutDate": "2026-11-28",
@@ -4662,7 +4662,7 @@
       "current_ratio": 505.39,
       "equity_ratio": 82.48,
       "category": "datsuraku",
-      "stayDays": 4,
+      "stayDays": 5,
       "entryDate": "2026-11-27",
       "groupEntryDate": "2026-11-28",
       "dropoutDate": "2026-11-28",
@@ -4687,7 +4687,7 @@
       "current_ratio": 332.87,
       "equity_ratio": 71.57,
       "category": "datsuraku",
-      "stayDays": 4,
+      "stayDays": 5,
       "entryDate": "2026-11-26",
       "groupEntryDate": "2026-11-28",
       "dropoutDate": "2026-11-28",
@@ -4712,7 +4712,7 @@
       "current_ratio": 276.78,
       "equity_ratio": 67.5,
       "category": "datsuraku",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-11-26",
       "groupEntryDate": "2026-11-27",
       "dropoutDate": "2026-11-27",
@@ -4737,7 +4737,7 @@
       "current_ratio": 180.06,
       "equity_ratio": 57.26,
       "category": "datsuraku",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-11-19",
       "groupEntryDate": "2026-11-27",
       "dropoutDate": "2026-11-27",
@@ -4762,7 +4762,7 @@
       "current_ratio": 286.96,
       "equity_ratio": 73.5,
       "category": "datsuraku",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-27",
       "dropoutDate": "2026-11-27",
@@ -4787,7 +4787,7 @@
       "current_ratio": 259.32,
       "equity_ratio": 77.33,
       "category": "datsuraku",
-      "stayDays": 5,
+      "stayDays": 6,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-27",
       "dropoutDate": "2026-11-27",
@@ -4812,7 +4812,7 @@
       "current_ratio": 189.41,
       "equity_ratio": 49.71,
       "category": "datsuraku",
-      "stayDays": 6,
+      "stayDays": 7,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-26",
       "dropoutDate": "2026-11-26",
@@ -4837,7 +4837,7 @@
       "current_ratio": 241.46,
       "equity_ratio": 67.82,
       "category": "datsuraku",
-      "stayDays": 6,
+      "stayDays": 7,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-26",
       "dropoutDate": "2026-11-26",
@@ -4862,7 +4862,7 @@
       "current_ratio": 458.04,
       "equity_ratio": 80.61,
       "category": "datsuraku",
-      "stayDays": 6,
+      "stayDays": 7,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-26",
       "dropoutDate": "2026-11-26",
@@ -4887,7 +4887,7 @@
       "current_ratio": 206.84,
       "equity_ratio": 58.95,
       "category": "datsuraku",
-      "stayDays": 6,
+      "stayDays": 7,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-26",
       "dropoutDate": "2026-11-26",
@@ -4912,7 +4912,7 @@
       "current_ratio": 188.57,
       "equity_ratio": 53.52,
       "category": "datsuraku",
-      "stayDays": 6,
+      "stayDays": 7,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-26",
       "dropoutDate": "2026-11-26",
@@ -4937,7 +4937,7 @@
       "current_ratio": 108.42,
       "equity_ratio": 48.95,
       "category": "datsuraku",
-      "stayDays": 6,
+      "stayDays": 7,
       "entryDate": "2026-11-23",
       "groupEntryDate": "2026-11-26",
       "dropoutDate": "2026-11-26",
@@ -4962,7 +4962,7 @@
       "current_ratio": 300.68,
       "equity_ratio": 74.09,
       "category": "datsuraku",
-      "stayDays": 13,
+      "stayDays": 14,
       "entryDate": "2026-11-14",
       "groupEntryDate": "2026-11-18",
       "dropoutDate": "2026-11-18",
@@ -4987,7 +4987,7 @@
       "current_ratio": 180.25,
       "equity_ratio": 52.67,
       "category": "datsuraku",
-      "stayDays": 15,
+      "stayDays": 16,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-11-17",
       "dropoutDate": "2026-11-17",
@@ -5012,7 +5012,7 @@
       "current_ratio": 260.13,
       "equity_ratio": 65.13,
       "category": "datsuraku",
-      "stayDays": 16,
+      "stayDays": 17,
       "entryDate": "2026-11-14",
       "groupEntryDate": "2026-11-16",
       "dropoutDate": "2026-11-16",
@@ -5037,7 +5037,7 @@
       "current_ratio": 234.18,
       "equity_ratio": 62.44,
       "category": "datsuraku",
-      "stayDays": 16,
+      "stayDays": 17,
       "entryDate": "2026-10-28",
       "groupEntryDate": "2026-11-16",
       "dropoutDate": "2026-11-16",
@@ -5062,7 +5062,7 @@
       "current_ratio": 225.29,
       "equity_ratio": 61.4,
       "category": "datsuraku",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-11-13",
       "groupEntryDate": "2026-11-14",
       "dropoutDate": "2026-11-14",
@@ -5087,7 +5087,7 @@
       "current_ratio": 175.87,
       "equity_ratio": 49.55,
       "category": "datsuraku",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-10-30",
       "groupEntryDate": "2026-11-14",
       "dropoutDate": "2026-11-14",
@@ -5112,7 +5112,7 @@
       "current_ratio": 271.64,
       "equity_ratio": 70.95,
       "category": "datsuraku",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-11-14",
       "dropoutDate": "2026-11-14",
@@ -5137,7 +5137,7 @@
       "current_ratio": 220.15,
       "equity_ratio": 59.02,
       "category": "datsuraku",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-11-14",
       "dropoutDate": "2026-11-14",
@@ -5162,7 +5162,7 @@
       "current_ratio": 499.44,
       "equity_ratio": 81.34,
       "category": "datsuraku",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-10-26",
       "groupEntryDate": "2026-11-14",
       "dropoutDate": "2026-11-14",
@@ -5187,7 +5187,7 @@
       "current_ratio": 250.44,
       "equity_ratio": 51.65,
       "category": "datsuraku",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-10-03",
       "groupEntryDate": "2026-11-14",
       "dropoutDate": "2026-11-14",
@@ -5212,7 +5212,7 @@
       "current_ratio": 565.15,
       "equity_ratio": 82.21,
       "category": "datsuraku",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-14",
       "dropoutDate": "2026-11-14",
@@ -5237,7 +5237,7 @@
       "current_ratio": 340.58,
       "equity_ratio": 68.93,
       "category": "datsuraku",
-      "stayDays": 17,
+      "stayDays": 18,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-14",
       "dropoutDate": "2026-11-14",
@@ -5262,7 +5262,7 @@
       "current_ratio": 391.09,
       "equity_ratio": 68.27,
       "category": "datsuraku",
-      "stayDays": 18,
+      "stayDays": 19,
       "entryDate": "2026-11-03",
       "groupEntryDate": "2026-11-13",
       "dropoutDate": "2026-11-13",
@@ -5287,7 +5287,7 @@
       "current_ratio": 184.12,
       "equity_ratio": 64.28,
       "category": "datsuraku",
-      "stayDays": 19,
+      "stayDays": 20,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-12",
       "dropoutDate": "2026-11-12",
@@ -5312,7 +5312,7 @@
       "current_ratio": 236.6,
       "equity_ratio": 69.18,
       "category": "datsuraku",
-      "stayDays": 19,
+      "stayDays": 20,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-12",
       "dropoutDate": "2026-11-12",
@@ -5337,7 +5337,7 @@
       "current_ratio": 110.24,
       "equity_ratio": 56.55,
       "category": "datsuraku",
-      "stayDays": 19,
+      "stayDays": 20,
       "entryDate": "2026-11-10",
       "groupEntryDate": "2026-11-12",
       "dropoutDate": "2026-11-12",
@@ -5362,7 +5362,7 @@
       "current_ratio": 221.98,
       "equity_ratio": 57.95,
       "category": "datsuraku",
-      "stayDays": 20,
+      "stayDays": 21,
       "entryDate": "2026-11-06",
       "groupEntryDate": "2026-11-11",
       "dropoutDate": "2026-11-11",
@@ -5387,7 +5387,7 @@
       "current_ratio": 1987.37,
       "equity_ratio": 93.02,
       "category": "datsuraku",
-      "stayDays": 20,
+      "stayDays": 21,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-11-11",
       "dropoutDate": "2026-11-11",
@@ -5412,7 +5412,7 @@
       "current_ratio": 208,
       "equity_ratio": 51.29,
       "category": "datsuraku",
-      "stayDays": 20,
+      "stayDays": 21,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-11-11",
       "dropoutDate": "2026-11-11",
@@ -5437,7 +5437,7 @@
       "current_ratio": 131.9,
       "equity_ratio": 52.1,
       "category": "datsuraku",
-      "stayDays": 20,
+      "stayDays": 21,
       "entryDate": "2026-11-06",
       "groupEntryDate": "2026-11-11",
       "dropoutDate": "2026-11-11",
@@ -5462,7 +5462,7 @@
       "current_ratio": 176.28,
       "equity_ratio": 48.4,
       "category": "datsuraku",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-10-30",
       "groupEntryDate": "2026-11-10",
       "dropoutDate": "2026-11-10",
@@ -5487,7 +5487,7 @@
       "current_ratio": 149.84,
       "equity_ratio": 59.1,
       "category": "datsuraku",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-11-10",
       "dropoutDate": "2026-11-10",
@@ -5512,7 +5512,7 @@
       "current_ratio": 376.96,
       "equity_ratio": 88.15,
       "category": "datsuraku",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-10",
       "dropoutDate": "2026-11-10",
@@ -5537,7 +5537,7 @@
       "current_ratio": 160.36,
       "equity_ratio": 46.76,
       "category": "datsuraku",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-11-09",
       "groupEntryDate": "2026-11-10",
       "dropoutDate": "2026-11-10",
@@ -5562,7 +5562,7 @@
       "current_ratio": 252.11,
       "equity_ratio": 62.58,
       "category": "datsuraku",
-      "stayDays": 21,
+      "stayDays": 22,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-11-10",
       "dropoutDate": "2026-11-10",
@@ -5587,7 +5587,7 @@
       "current_ratio": 202.49,
       "equity_ratio": 47.7,
       "category": "datsuraku",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-10-02",
       "groupEntryDate": "2026-11-03",
       "dropoutDate": "2026-11-03",
@@ -5612,7 +5612,7 @@
       "current_ratio": 408.39,
       "equity_ratio": 78.87,
       "category": "datsuraku",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-03",
       "dropoutDate": "2026-11-03",
@@ -5637,7 +5637,7 @@
       "current_ratio": 333.39,
       "equity_ratio": 81.95,
       "category": "datsuraku",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-11-03",
       "dropoutDate": "2026-11-03",
@@ -5662,7 +5662,7 @@
       "current_ratio": 1909.45,
       "equity_ratio": 81.05,
       "category": "datsuraku",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-10-15",
       "groupEntryDate": "2026-11-03",
       "dropoutDate": "2026-11-03",
@@ -5687,7 +5687,7 @@
       "current_ratio": 273.04,
       "equity_ratio": 66.11,
       "category": "datsuraku",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-03",
       "dropoutDate": "2026-11-03",
@@ -5712,7 +5712,7 @@
       "current_ratio": 320.49,
       "equity_ratio": 69.2,
       "category": "datsuraku",
-      "stayDays": 27,
+      "stayDays": 28,
       "entryDate": "2026-10-21",
       "groupEntryDate": "2026-11-03",
       "dropoutDate": "2026-11-03",
@@ -5737,7 +5737,7 @@
       "current_ratio": 222.82,
       "equity_ratio": 54.62,
       "category": "datsuraku",
-      "stayDays": 28,
+      "stayDays": 29,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-11-02",
       "dropoutDate": "2026-11-02",
@@ -5762,7 +5762,7 @@
       "current_ratio": 238.2,
       "equity_ratio": 61.14,
       "category": "datsuraku",
-      "stayDays": 28,
+      "stayDays": 29,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-11-02",
       "dropoutDate": "2026-11-02",
@@ -5787,7 +5787,7 @@
       "current_ratio": 321.43,
       "equity_ratio": 60.63,
       "category": "datsuraku",
-      "stayDays": 30,
+      "stayDays": 31,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-10-30",
       "dropoutDate": "2026-10-30",
@@ -5812,7 +5812,7 @@
       "current_ratio": 222.42,
       "equity_ratio": 72.36,
       "category": "datsuraku",
-      "stayDays": 30,
+      "stayDays": 31,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-10-30",
       "dropoutDate": "2026-10-30",
@@ -5837,7 +5837,7 @@
       "current_ratio": 229.7,
       "equity_ratio": 67.84,
       "category": "datsuraku",
-      "stayDays": 31,
+      "stayDays": 32,
       "entryDate": "2026-09-30",
       "groupEntryDate": "2026-10-29",
       "dropoutDate": "2026-10-29",
@@ -5862,7 +5862,7 @@
       "current_ratio": 173.85,
       "equity_ratio": 56.27,
       "category": "datsuraku",
-      "stayDays": 33,
+      "stayDays": 34,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-10-27",
       "dropoutDate": "2026-10-27",
@@ -5887,7 +5887,7 @@
       "current_ratio": 158.94,
       "equity_ratio": 56.09,
       "category": "datsuraku",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-07",
       "groupEntryDate": "2026-10-21",
       "dropoutDate": "2026-10-21",
@@ -5912,7 +5912,7 @@
       "current_ratio": 213.17,
       "equity_ratio": 58.97,
       "category": "datsuraku",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-10-21",
       "dropoutDate": "2026-10-21",
@@ -5937,7 +5937,7 @@
       "current_ratio": 295.63,
       "equity_ratio": 74.73,
       "category": "datsuraku",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-10-21",
       "dropoutDate": "2026-10-21",
@@ -5962,7 +5962,7 @@
       "current_ratio": 190.49,
       "equity_ratio": 57.42,
       "category": "datsuraku",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-10-21",
       "dropoutDate": "2026-10-21",
@@ -5987,7 +5987,7 @@
       "current_ratio": 475.44,
       "equity_ratio": 81.34,
       "category": "datsuraku",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-10-21",
       "dropoutDate": "2026-10-21",
@@ -6012,7 +6012,7 @@
       "current_ratio": 195.03,
       "equity_ratio": 60.33,
       "category": "datsuraku",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-02",
       "groupEntryDate": "2026-10-21",
       "dropoutDate": "2026-10-21",
@@ -6037,7 +6037,7 @@
       "current_ratio": 131.69,
       "equity_ratio": 59.51,
       "category": "datsuraku",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-10-21",
       "dropoutDate": "2026-10-21",
@@ -6062,7 +6062,7 @@
       "current_ratio": 170.41,
       "equity_ratio": 53.78,
       "category": "datsuraku",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-10-21",
       "dropoutDate": "2026-10-21",
@@ -6087,7 +6087,7 @@
       "current_ratio": 229.01,
       "equity_ratio": 69.73,
       "category": "datsuraku",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-10-16",
       "groupEntryDate": "2026-10-21",
       "dropoutDate": "2026-10-21",
@@ -6112,7 +6112,7 @@
       "current_ratio": 280.9,
       "equity_ratio": 69.29,
       "category": "datsuraku",
-      "stayDays": 38,
+      "stayDays": 39,
       "entryDate": "2026-09-29",
       "groupEntryDate": "2026-10-21",
       "dropoutDate": "2026-10-21",
@@ -6137,7 +6137,7 @@
       "current_ratio": 286.85,
       "equity_ratio": 68.11,
       "category": "datsuraku",
-      "stayDays": 39,
+      "stayDays": 40,
       "entryDate": "2026-10-17",
       "groupEntryDate": "2026-10-20",
       "dropoutDate": "2026-10-20",
@@ -6162,7 +6162,7 @@
       "current_ratio": 191.63,
       "equity_ratio": 60.58,
       "category": "datsuraku",
-      "stayDays": 44,
+      "stayDays": 45,
       "entryDate": "2026-10-09",
       "groupEntryDate": "2026-10-14",
       "dropoutDate": "2026-10-14",
@@ -6187,7 +6187,7 @@
       "current_ratio": 234.07,
       "equity_ratio": 66.29,
       "category": "datsuraku",
-      "stayDays": 58,
+      "stayDays": 59,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
       "dropoutDate": "2026-09-25",
@@ -6212,7 +6212,7 @@
       "current_ratio": 258.84,
       "equity_ratio": 64.72,
       "category": "datsuraku",
-      "stayDays": 58,
+      "stayDays": 59,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
       "dropoutDate": "2026-09-25",
@@ -6237,7 +6237,7 @@
       "current_ratio": 265.07,
       "equity_ratio": 65.25,
       "category": "datsuraku",
-      "stayDays": 58,
+      "stayDays": 59,
       "entryDate": "2026-09-25",
       "groupEntryDate": "2026-09-25",
       "dropoutDate": "2026-09-25",
@@ -6262,7 +6262,7 @@
       "current_ratio": 333.02,
       "equity_ratio": 76.46,
       "category": "datsuraku",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-25",
       "dropoutDate": "2026-09-25",
@@ -6287,7 +6287,7 @@
       "current_ratio": 142.65,
       "equity_ratio": 54.18,
       "category": "datsuraku",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-25",
       "dropoutDate": "2026-09-25",
@@ -6312,7 +6312,7 @@
       "current_ratio": 506.37,
       "equity_ratio": 79.99,
       "category": "datsuraku",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-25",
       "dropoutDate": "2026-09-25",
@@ -6337,7 +6337,7 @@
       "current_ratio": 280.49,
       "equity_ratio": 66.66,
       "category": "datsuraku",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-25",
       "dropoutDate": "2026-09-25",
@@ -6362,7 +6362,7 @@
       "current_ratio": 535.55,
       "equity_ratio": 84.38,
       "category": "datsuraku",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-23",
       "groupEntryDate": "2026-09-25",
       "dropoutDate": "2026-09-25",
@@ -6387,7 +6387,7 @@
       "current_ratio": 335.59,
       "equity_ratio": 68.52,
       "category": "datsuraku",
-      "stayDays": 60,
+      "stayDays": 61,
       "entryDate": "2026-09-24",
       "groupEntryDate": "2026-09-24",
       "dropoutDate": "2026-09-24",
@@ -6412,7 +6412,7 @@
       "current_ratio": 121.7,
       "equity_ratio": 57.47,
       "category": "datsuraku",
-      "stayDays": 18,
+      "stayDays": 19,
       "entryDate": "2026-11-12",
       "groupEntryDate": "2026-11-13",
       "dropoutDate": "2026-11-13",
@@ -6437,7 +6437,7 @@
       "current_ratio": 302.71,
       "equity_ratio": 66.79,
       "category": "datsuraku",
-      "stayDays": 18,
+      "stayDays": 19,
       "entryDate": "2026-11-12",
       "groupEntryDate": "2026-11-13",
       "dropoutDate": "2026-11-13",

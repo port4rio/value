@@ -24861,24 +24861,15 @@
         "low": 1807,
         "close": 1836,
         "volume": 150300
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 1867,
-        "high": 1867,
-        "low": 1832,
-        "close": 1840,
-        "volume": 220800
       }
     ],
     "highPrice": 2315,
     "lowPrice": 1655,
-    "latestPrice": 1840,
-    "periodChange": -255,
-    "periodChangePercent": -12.17,
+    "latestPrice": 1836,
+    "periodChange": -259,
+    "periodChangePercent": -12.36,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "1960": {
@@ -32778,24 +32769,15 @@
         "low": 2780,
         "close": 2843,
         "volume": 23100
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 2843,
-        "high": 2888,
-        "low": 2835,
-        "close": 2888,
-        "volume": 32500
       }
     ],
     "highPrice": 2890,
     "lowPrice": 2508,
-    "latestPrice": 2888,
-    "periodChange": 358,
-    "periodChangePercent": 14.15,
+    "latestPrice": 2843,
+    "periodChange": 313,
+    "periodChangePercent": 12.37,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "2121": {
@@ -42957,6 +42939,15 @@
         "low": 1524,
         "close": 1524,
         "volume": 1000
+      },
+      {
+        "date": "2026-12-02",
+        "timestamp": 1796169600000,
+        "open": 1524,
+        "high": 1524,
+        "low": 1524,
+        "close": 1524,
+        "volume": 100
       }
     ],
     "highPrice": 1780,
@@ -42965,7 +42956,7 @@
     "periodChange": 249,
     "periodChangePercent": 19.53,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-01",
+    "endDate": "2026-12-02",
     "fromCache": true
   },
   "3023": {
@@ -61044,24 +61035,15 @@
         "low": 1333,
         "close": 1358,
         "volume": 312000
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 1365,
-        "high": 1377,
-        "low": 1353,
-        "close": 1360,
-        "volume": 168400
       }
     ],
     "highPrice": 1567,
     "lowPrice": 1218,
-    "latestPrice": 1360,
-    "periodChange": 74,
-    "periodChangePercent": 5.75,
+    "latestPrice": 1358,
+    "periodChange": 72,
+    "periodChangePercent": 5.6,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "4028": {
@@ -62175,24 +62157,15 @@
         "low": 2607,
         "close": 2698,
         "volume": 228900
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 2740,
-        "high": 2752,
-        "low": 2706,
-        "close": 2709,
-        "volume": 186300
       }
     ],
     "highPrice": 3325,
     "lowPrice": 2353,
-    "latestPrice": 2709,
-    "periodChange": -616,
-    "periodChangePercent": -18.53,
+    "latestPrice": 2698,
+    "periodChange": -627,
+    "periodChangePercent": -18.86,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "4041": {
@@ -66699,24 +66672,15 @@
         "low": 2031,
         "close": 2059,
         "volume": 1058500
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 2081,
-        "high": 2101,
-        "low": 2058,
-        "close": 2069,
-        "volume": 895900
       }
     ],
     "highPrice": 2618,
     "lowPrice": 1915,
-    "latestPrice": 2069,
-    "periodChange": -65,
-    "periodChangePercent": -3.05,
+    "latestPrice": 2059,
+    "periodChange": -75,
+    "periodChangePercent": -3.51,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "4221": {
@@ -73490,7 +73454,7 @@
         "date": "2026-12-02",
         "timestamp": 1796169600000,
         "open": 1092,
-        "high": 1102,
+        "high": 1109,
         "low": 1092,
         "close": 1102,
         "volume": 9400
@@ -78009,24 +77973,15 @@
         "low": 3123,
         "close": 3230,
         "volume": 884000
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 3215,
-        "high": 3215,
-        "low": 3180,
-        "close": 3213,
-        "volume": 296000
       }
     ],
     "highPrice": 4156,
     "lowPrice": 3098,
-    "latestPrice": 3213,
-    "periodChange": -842,
-    "periodChangePercent": -20.76,
+    "latestPrice": 3230,
+    "periodChange": -825,
+    "periodChangePercent": -20.35,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "4540": {
@@ -79140,24 +79095,15 @@
         "low": 3922,
         "close": 3927,
         "volume": 540900
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 3900,
-        "high": 3945,
-        "low": 3856,
-        "close": 3936,
-        "volume": 435100
       }
     ],
     "highPrice": 4075,
     "lowPrice": 3666,
-    "latestPrice": 3936,
-    "periodChange": 228,
-    "periodChangePercent": 6.15,
+    "latestPrice": 3927,
+    "periodChange": 219,
+    "periodChangePercent": 5.91,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "4619": {
@@ -81402,24 +81348,15 @@
         "low": 2471,
         "close": 2491,
         "volume": 220800
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 2486,
-        "high": 2492,
-        "low": 2462,
-        "close": 2475,
-        "volume": 204500
       }
     ],
     "highPrice": 2715,
     "lowPrice": 2286,
-    "latestPrice": 2475,
-    "periodChange": 189,
-    "periodChangePercent": 8.27,
+    "latestPrice": 2491,
+    "periodChange": 205,
+    "periodChangePercent": 8.97,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "4635": {
@@ -97236,24 +97173,15 @@
         "low": 1942,
         "close": 1956,
         "volume": 2132500
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 1960,
-        "high": 1968,
-        "low": 1932,
-        "close": 1940,
-        "volume": 2189100
       }
     ],
     "highPrice": 2488,
     "lowPrice": 1896,
-    "latestPrice": 1940,
-    "periodChange": -54,
-    "periodChangePercent": -2.71,
+    "latestPrice": 1956,
+    "periodChange": -38,
+    "periodChangePercent": -1.91,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "5184": {
@@ -100629,24 +100557,15 @@
         "low": 4235,
         "close": 4310,
         "volume": 52700
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 4320,
-        "high": 4375,
-        "low": 4300,
-        "close": 4375,
-        "volume": 112000
       }
     ],
     "highPrice": 4590,
     "lowPrice": 3870,
-    "latestPrice": 4375,
-    "periodChange": 505,
-    "periodChangePercent": 13.05,
+    "latestPrice": 4310,
+    "periodChange": 440,
+    "periodChangePercent": 11.37,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "5195": {
@@ -101760,24 +101679,15 @@
         "low": 2309,
         "close": 2338,
         "volume": 75200
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 2350,
-        "high": 2360,
-        "low": 2324,
-        "close": 2336,
-        "volume": 87800
       }
     ],
     "highPrice": 2627,
     "lowPrice": 2163,
-    "latestPrice": 2336,
-    "periodChange": 156,
-    "periodChangePercent": 7.16,
+    "latestPrice": 2338,
+    "periodChange": 158,
+    "periodChangePercent": 7.25,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "5280": {
@@ -108546,24 +108456,15 @@
         "low": 1812,
         "close": 1841,
         "volume": 123700
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 1849,
-        "high": 1849,
-        "low": 1816,
-        "close": 1819,
-        "volume": 100600
       }
     ],
     "highPrice": 2158,
     "lowPrice": 1780,
-    "latestPrice": 1819,
-    "periodChange": -35,
-    "periodChangePercent": -1.89,
+    "latestPrice": 1841,
+    "periodChange": -13,
+    "periodChangePercent": -0.7,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "5356": {
@@ -115332,24 +115233,15 @@
         "low": 1402,
         "close": 1436,
         "volume": 180400
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 1434,
-        "high": 1441,
-        "low": 1427,
-        "close": 1435,
-        "volume": 164000
       }
     ],
     "highPrice": 1462,
     "lowPrice": 1244,
-    "latestPrice": 1435,
-    "periodChange": 191,
-    "periodChangePercent": 15.35,
+    "latestPrice": 1436,
+    "periodChange": 192,
+    "periodChangePercent": 15.43,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "5541": {
@@ -126642,24 +126534,15 @@
         "low": 1866,
         "close": 1898,
         "volume": 111000
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 1884,
-        "high": 1893,
-        "low": 1865,
-        "close": 1890,
-        "volume": 97300
       }
     ],
     "highPrice": 1972,
     "lowPrice": 1789,
-    "latestPrice": 1890,
-    "periodChange": 75,
-    "periodChangePercent": 4.13,
+    "latestPrice": 1898,
+    "periodChange": 83,
+    "periodChangePercent": 4.57,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "5941": {
@@ -130035,15 +129918,6 @@
         "low": 2977,
         "close": 3055,
         "volume": 261000
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 3080,
-        "high": 3110,
-        "low": 3040,
-        "close": 3055,
-        "volume": 112800
       }
     ],
     "highPrice": 3495,
@@ -130052,7 +129926,7 @@
     "periodChange": 447,
     "periodChangePercent": 17.14,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "5991": {
@@ -147000,24 +146874,15 @@
         "low": 1255,
         "close": 1269,
         "volume": 92100
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 1277,
-        "high": 1284,
-        "low": 1275,
-        "close": 1279,
-        "volume": 108200
       }
     ],
     "highPrice": 1487,
     "lowPrice": 1238,
-    "latestPrice": 1279,
-    "periodChange": -60,
-    "periodChangePercent": -4.48,
+    "latestPrice": 1269,
+    "periodChange": -70,
+    "periodChangePercent": -5.23,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "6357": {
@@ -157179,24 +157044,15 @@
         "low": 1134,
         "close": 1139,
         "volume": 257000
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 1137,
-        "high": 1145,
-        "low": 1131,
-        "close": 1137,
-        "volume": 295100
       }
     ],
     "highPrice": 1278,
     "lowPrice": 1122,
-    "latestPrice": 1137,
-    "periodChange": -76,
-    "periodChangePercent": -6.27,
+    "latestPrice": 1139,
+    "periodChange": -74,
+    "periodChangePercent": -6.1,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "6493": {
@@ -176406,24 +176262,15 @@
         "low": 2785,
         "close": 2814,
         "volume": 320200
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 2848,
-        "high": 2905,
-        "low": 2827,
-        "close": 2879,
-        "volume": 218500
       }
     ],
     "highPrice": 3230,
     "lowPrice": 2342,
-    "latestPrice": 2879,
-    "periodChange": 303,
-    "periodChangePercent": 11.76,
+    "latestPrice": 2814,
+    "periodChange": 238,
+    "periodChangePercent": 9.24,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "6741": {
@@ -179799,24 +179646,15 @@
         "low": 2163,
         "close": 2184,
         "volume": 170800
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 2217,
-        "high": 2236,
-        "low": 2197,
-        "close": 2207,
-        "volume": 284600
       }
     ],
     "highPrice": 2987,
     "lowPrice": 2056,
-    "latestPrice": 2207,
-    "periodChange": -496,
-    "periodChangePercent": -18.35,
+    "latestPrice": 2184,
+    "periodChange": -519,
+    "periodChangePercent": -19.2,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "6809": {
@@ -204699,24 +204537,15 @@
         "low": 878,
         "close": 894,
         "volume": 240300
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 895,
-        "high": 899,
-        "low": 887,
-        "close": 895,
-        "volume": 318100
       }
     ],
     "highPrice": 1040,
     "lowPrice": 775,
-    "latestPrice": 895,
-    "periodChange": 64,
-    "periodChangePercent": 7.7,
+    "latestPrice": 894,
+    "periodChange": 63,
+    "periodChangePercent": 7.58,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "7278": {
@@ -208092,24 +207921,15 @@
         "low": 1979,
         "close": 2036,
         "volume": 182300
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 2055,
-        "high": 2067,
-        "low": 2036,
-        "close": 2044,
-        "volume": 108600
       }
     ],
     "highPrice": 2432,
     "lowPrice": 1735,
-    "latestPrice": 2044,
-    "periodChange": 176,
-    "periodChangePercent": 9.42,
+    "latestPrice": 2036,
+    "periodChange": 168,
+    "periodChangePercent": 8.99,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "7296": {
@@ -209223,24 +209043,15 @@
         "low": 4240,
         "close": 4325,
         "volume": 104000
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 4350,
-        "high": 4350,
-        "low": 4260,
-        "close": 4300,
-        "volume": 75900
       }
     ],
     "highPrice": 4325,
     "lowPrice": 3360,
-    "latestPrice": 4300,
-    "periodChange": 870,
-    "periodChangePercent": 25.36,
+    "latestPrice": 4325,
+    "periodChange": 895,
+    "periodChangePercent": 26.09,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "7368": {
@@ -214878,24 +214689,15 @@
         "low": 3010,
         "close": 3030,
         "volume": 93800
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 3020,
-        "high": 3090,
-        "low": 3005,
-        "close": 3085,
-        "volume": 129900
       }
     ],
     "highPrice": 3140,
     "lowPrice": 2818,
-    "latestPrice": 3085,
-    "periodChange": 177,
-    "periodChangePercent": 6.09,
+    "latestPrice": 3030,
+    "periodChange": 122,
+    "periodChangePercent": 4.2,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "7509": {
@@ -216009,6 +215811,15 @@
         "low": 4125,
         "close": 4125,
         "volume": 1600
+      },
+      {
+        "date": "2026-12-02",
+        "timestamp": 1796169600000,
+        "open": 4125,
+        "high": 4125,
+        "low": 4125,
+        "close": 4125,
+        "volume": 0
       }
     ],
     "highPrice": 4920,
@@ -216017,7 +215828,7 @@
     "periodChange": -475,
     "periodChangePercent": -10.33,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-01",
+    "endDate": "2026-12-02",
     "fromCache": true
   },
   "7525": {
@@ -225030,24 +224841,15 @@
         "low": 1852,
         "close": 1879,
         "volume": 259600
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 1908,
-        "high": 1918,
-        "low": 1881,
-        "close": 1886,
-        "volume": 353800
       }
     ],
     "highPrice": 2168,
     "lowPrice": 1827,
-    "latestPrice": 1886,
-    "periodChange": -172,
-    "periodChangePercent": -8.36,
+    "latestPrice": 1879,
+    "periodChange": -179,
+    "periodChangePercent": -8.7,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "7812": {
@@ -241995,24 +241797,15 @@
         "low": 2153,
         "close": 2225,
         "volume": 577600
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 2203,
-        "high": 2223,
-        "low": 2180,
-        "close": 2223,
-        "volume": 315400
       }
     ],
     "highPrice": 2420,
     "lowPrice": 2110,
-    "latestPrice": 2223,
-    "periodChange": 19,
-    "periodChangePercent": 0.86,
+    "latestPrice": 2225,
+    "periodChange": 21,
+    "periodChangePercent": 0.95,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "8011": {
@@ -245388,24 +245181,15 @@
         "low": 767,
         "close": 777,
         "volume": 499700
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 775,
-        "high": 778,
-        "low": 767,
-        "close": 778,
-        "volume": 427100
       }
     ],
     "highPrice": 812,
     "lowPrice": 698,
-    "latestPrice": 778,
-    "periodChange": 58,
-    "periodChangePercent": 8.06,
+    "latestPrice": 777,
+    "periodChange": 57,
+    "periodChangePercent": 7.92,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "8052": {
@@ -254436,24 +254220,15 @@
         "low": 440,
         "close": 445,
         "volume": 1135100
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 445,
-        "high": 445,
-        "low": 438,
-        "close": 438,
-        "volume": 1756400
       }
     ],
     "highPrice": 495,
     "lowPrice": 434,
-    "latestPrice": 438,
-    "periodChange": -11,
-    "periodChangePercent": -2.45,
+    "latestPrice": 445,
+    "periodChange": -4,
+    "periodChangePercent": -0.89,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "8622": {
@@ -261222,24 +260997,15 @@
         "low": 2750,
         "close": 2781,
         "volume": 73200
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 2776,
-        "high": 2843,
-        "low": 2773,
-        "close": 2843,
-        "volume": 125600
       }
     ],
     "highPrice": 3040,
     "lowPrice": 2628,
-    "latestPrice": 2843,
-    "periodChange": 210,
-    "periodChangePercent": 7.98,
+    "latestPrice": 2781,
+    "periodChange": 148,
+    "periodChangePercent": 5.62,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "9028": {
@@ -287235,24 +287001,15 @@
         "low": 3275,
         "close": 3345,
         "volume": 93200
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 3315,
-        "high": 3395,
-        "low": 3310,
-        "close": 3370,
-        "volume": 157200
       }
     ],
     "highPrice": 3935,
     "lowPrice": 3305,
-    "latestPrice": 3370,
-    "periodChange": -480,
-    "periodChangePercent": -12.47,
+    "latestPrice": 3345,
+    "periodChange": -505,
+    "periodChangePercent": -13.12,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "9739": {
@@ -291765,7 +291522,7 @@
         "timestamp": 1796169600000,
         "open": 1030,
         "high": 1030,
-        "low": 1006,
+        "low": 1000,
         "close": 1005,
         "volume": 8000
       }
@@ -294021,15 +293778,6 @@
         "low": 1506,
         "close": 1534,
         "volume": 224700
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 1523,
-        "high": 1535,
-        "low": 1518,
-        "close": 1534,
-        "volume": 161600
       }
     ],
     "highPrice": 1630,
@@ -294038,7 +293786,7 @@
     "periodChange": 92,
     "periodChangePercent": 6.38,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "9845": {
@@ -299676,24 +299424,15 @@
         "low": 1728,
         "close": 1760,
         "volume": 172600
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 1752,
-        "high": 1772,
-        "low": 1739,
-        "close": 1772,
-        "volume": 167500
       }
     ],
     "highPrice": 1881,
     "lowPrice": 1587,
-    "latestPrice": 1772,
-    "periodChange": 138,
-    "periodChangePercent": 8.45,
+    "latestPrice": 1760,
+    "periodChange": 126,
+    "periodChangePercent": 7.71,
     "startDate": "2026-06-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "9904": {
@@ -304584,24 +304323,15 @@
         "low": 2724,
         "close": 2836,
         "volume": 387600
-      },
-      {
-        "date": "2026-12-02",
-        "timestamp": 1796169600000,
-        "open": 2857,
-        "high": 2868,
-        "low": 2833,
-        "close": 2833,
-        "volume": 319200
       }
     ],
     "highPrice": 2856,
     "lowPrice": 2604,
-    "latestPrice": 2833,
-    "periodChange": -15,
-    "periodChangePercent": -0.53,
+    "latestPrice": 2836,
+    "periodChange": -12,
+    "periodChangePercent": -0.42,
     "startDate": "2026-10-02",
-    "endDate": "2026-12-02",
+    "endDate": "2026-12-01",
     "fromCache": true
   },
   "339A": {
