@@ -22,8 +22,8 @@ on:
 
   # 定期自動実行（GitHub ActionsのcronはUTC基準）
   schedule:
-    # 平日(月〜金) 09:07 JST (02:07 UTC)
-    - cron: '7 0 * * 1-5'
+    # 平日(月〜金) 10:07 JST (02:07 UTC)
+    - cron: '7 1 * * 1-5'
     # 毎週土曜日 06:13 JST (金曜 22:13 UTC)
     - cron: '13 21 * * 5'
 
