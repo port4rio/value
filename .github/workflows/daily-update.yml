@@ -1,0 +1,64 @@
+name: Daily Screening Update & GitHub Pages Deploy
+
+on:
+  schedule:
+    # Run Monday-Friday at 16:40 JST (07:40 UTC) after Tokyo Stock Exchange closes
+    - cron: '40 7 * * 1-5'
+    # Run every Saturday at 09:00 JST (00:00 UTC) for weekly AI diagnosis refresh (>=6 days)
+    - cron: '0 0 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run EDINET DB & yahoo-finance2 daily update
+        run: npm run update-data
+
+      - name: Run scheduled AI diagnosis update (new entrants / Saturday >=6d refresh)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npm run update-ai
+
+      - name: Commit updated daily snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data/alumni-data.json public/data/ai-diagnoses.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update daily screening, alumni & AI snapshot ($(TZ=Asia/Tokyo date +%Y-%m-%d))"
+            git push
+          else
+            echo "No changes to commit."
+          fi
+
+      - name: Build static GitHub Pages bundle
+        run: npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4

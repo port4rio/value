@@ -1,0 +1,6 @@
+{
+  "name": "バリュー株同窓会2",
+  "description": "EDINET DBのスクリーニング結果を毎日記録し、滞在日数と卒業生（条件外銘柄）の1年間パフォーマンスをYahoo Finance最新値で追跡する日本株ダッシュボード。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

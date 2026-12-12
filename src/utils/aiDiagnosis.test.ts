@@ -1,0 +1,195 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  buildChatGptConsultUrl,
+  buildDiagnosisPrompt,
+  formatModelBadge,
+  isDiagnosisStale,
+  isJstSaturday,
+  isValidCachedDiagnosis,
+  parseDiagnosisJson,
+  selectCodesForAiDiagnosis,
+} from './aiDiagnosis';
+import type { StockAiDiagnosis, StockRecord } from '../types/stock';
+
+test('buildDiagnosisPrompt embeds stock metrics and required qualitative prompt text', () => {
+  const prompt = buildDiagnosisPrompt({
+    code: '4540',
+    name: 'ツムラ',
+    dividendYield: 3.99,
+    payoutRatio: 39.1,
+    forecastDoe: 3.5,
+    pbr: 0.87,
+    roe: 10.0,
+    equityRatio: 62.7,
+    epsCagr3y: 20.4,
+    oiCagr3y: 19.0,
+  });
+
+  assert.match(prompt, /銘柄コード: 4540/);
+  assert.match(prompt, /企業名: ツムラ/);
+  assert.match(prompt, /配当利回り: 3\.99%/);
+  assert.match(prompt, /PBR: 0\.87倍/);
+  assert.match(prompt, /EPS成長率\(3年\): \+20\.4%/);
+  assert.match(prompt, /"business_summary"/);
+  assert.match(prompt, /"max_risk"/);
+});
+
+test('parseDiagnosisJson parses raw and markdown-fenced JSON and validates all 5 keys', () => {
+  const fenced = `\`\`\`json
+  {
+    "business_summary": "医療用漢方で圧倒的シェアを握る。",
+    "undervalued_reason": "成長性懸念によるディスカウント。",
+    "dividend_sustainability": "盤石な営業CFが配当を支える。",
+    "revaluation_scenario": "海外展開の収益化。",
+    "max_risk": "原料生薬の調達地政学リスク。"
+  }
+  \`\`\``;
+
+  const parsed = parseDiagnosisJson(fenced);
+  assert.equal(parsed.business_summary, '医療用漢方で圧倒的シェアを握る。');
+  assert.equal(parsed.max_risk, '原料生薬の調達地政学リスク。');
+
+  assert.throws(() => parseDiagnosisJson('{"business_summary": "only one"}'));
+});
+
+test('formatModelBadge formats primary and fallback Gemini model names cleanly', () => {
+  assert.equal(formatModelBadge('gemini-3.5-flash-lite'), 'gemini 3.5');
+  assert.equal(formatModelBadge('gemini-3.1-flash-lite-preview'), 'gemini 3.1');
+  assert.equal(formatModelBadge('gemini-3.1-flash-lite'), 'gemini 3.1');
+});
+
+test('isValidCachedDiagnosis verifies matching stock code and required fields', () => {
+  const valid = {
+    code: '4540',
+    business_summary: 'a',
+    undervalued_reason: 'b',
+    dividend_sustainability: 'c',
+    revaluation_scenario: 'd',
+    max_risk: 'e',
+    modelUsed: 'gemini-3.5-flash-lite',
+    generatedAt: '2026-12-11T00:00:00.000Z',
+  };
+  assert.equal(isValidCachedDiagnosis(valid, '4540'), true);
+  assert.equal(isValidCachedDiagnosis(valid, '7203'), false);
+  assert.equal(isValidCachedDiagnosis({ code: '4540' }, '4540'), false);
+});
+
+test('buildChatGptConsultUrl creates URL-encoded ChatGPT query with diagnosis details', () => {
+  const stock = {
+    code: '4540',
+    ecode: 'E00938',
+    name: 'ツムラ',
+    rawName: '株式会社ツムラ',
+    market: 'プライム',
+    industry: '医薬品',
+    status: 'active',
+    firstSeenDate: '2026-12-11',
+    lastSeenDate: '2026-12-11',
+    currentStreakStartDate: '2026-12-11',
+    daysStayed: 1,
+    recordedDaysCount: 1,
+    reEntryCount: 0,
+    entryPrice: 3950,
+    graduatedDate: null,
+    graduationPrice: null,
+    graduationReason: null,
+    daysStayedAtGraduation: null,
+    revenueHistory: [],
+    edinet: {
+      marketCapMillions: 300000,
+      dividendYield: 3.99,
+      payoutRatio: 39.1,
+      forecastDoe: 3.5,
+      pbr: 0.87,
+      roe: 9.7,
+      equityRatio: 62.7,
+      epsCagr3y: 20.4,
+      oiCagr3y: 19.0,
+    },
+    yahoo: {
+      price: 3950,
+      changePercent: -0.15,
+      marketCapMillions: 294500,
+      dividendYield: 3.99,
+      pbr: 0.87,
+      roe: 9.7,
+      updatedAt: '2026-12-11T00:00:00.000Z',
+      chart6m: [],
+    },
+  } satisfies StockRecord;
+
+  const diag: StockAiDiagnosis = {
+    code: '4540',
+    business_summary: '漢方トップ',
+    undervalued_reason: '成長懸念',
+    dividend_sustainability: '継続的増配',
+    revaluation_scenario: '海外拡大',
+    max_risk: '生薬調達リスク',
+    modelUsed: 'gemini-3.5-flash-lite',
+    generatedAt: '2026-12-11T00:00:00.000Z',
+  };
+
+  const url = buildChatGptConsultUrl(stock, diag);
+  assert.ok(url.startsWith('https://chatgpt.com/?q='));
+  const decoded = decodeURIComponent(url.split('?q=')[1]);
+  assert.match(decoded, /4540 ツムラ/);
+  assert.match(decoded, /生薬調達リスク/);
+});
+
+test('selectCodesForAiDiagnosis handles weekday new entrants and Saturday 6-day stale refresh', () => {
+  const nowMs = Date.parse('2026-12-12T00:00:00.000Z'); // Saturday 09:00 JST
+  assert.equal(isJstSaturday(new Date(nowMs)), true);
+  assert.equal(isJstSaturday(new Date('2026-12-11T00:00:00.000Z')), false);
+
+  const stocks = {
+    '1111': { code: '1111' } as StockRecord,
+    '2222': { code: '2222' } as StockRecord,
+    '3333': { code: '3333' } as StockRecord,
+  };
+  const existing: Record<string, StockAiDiagnosis> = {
+    '1111': {
+      code: '1111',
+      business_summary: 'a',
+      undervalued_reason: 'b',
+      dividend_sustainability: 'c',
+      revaluation_scenario: 'd',
+      max_risk: 'e',
+      modelUsed: 'gemini-3.5-flash-lite',
+      generatedAt: '2026-12-10T00:00:00.000Z', // 2 days old -> fresh
+    },
+    '2222': {
+      code: '2222',
+      business_summary: 'a',
+      undervalued_reason: 'b',
+      dividend_sustainability: 'c',
+      revaluation_scenario: 'd',
+      max_risk: 'e',
+      modelUsed: 'gemini-3.5-flash-lite',
+      generatedAt: '2026-12-05T00:00:00.000Z', // 7 days old -> stale (>=6 days)
+    },
+  };
+
+  assert.equal(isDiagnosisStale(existing['1111'], nowMs, 6), false);
+  assert.equal(isDiagnosisStale(existing['2222'], nowMs, 6), true);
+
+  // Weekday: only new entrants without diagnosis
+  const weekdayCodes = selectCodesForAiDiagnosis({
+    stocks,
+    newEntrantCodes: ['1111', '3333'],
+    existingDiagnoses: existing,
+    isSaturday: false,
+    nowMs,
+  });
+  assert.deepEqual(weekdayCodes, ['3333']);
+
+  // Saturday: missing ('3333') + >=6 days stale ('2222')
+  const satCodes = selectCodesForAiDiagnosis({
+    stocks,
+    newEntrantCodes: [],
+    existingDiagnoses: existing,
+    isSaturday: true,
+    nowMs,
+  });
+  assert.deepEqual(satCodes.sort(), ['2222', '3333']);
+});

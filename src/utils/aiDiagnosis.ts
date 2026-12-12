@@ -1,0 +1,217 @@
+import type { StockAiDiagnosis, StockRecord } from '../types/stock';
+
+export interface StockDiagnosisInput {
+  code: string;
+  name: string;
+  dividendYield: number | null;
+  payoutRatio: number | null;
+  forecastDoe: number | null;
+  pbr: number | null;
+  roe: number | null;
+  equityRatio: number | null;
+  epsCagr3y: number | null;
+  oiCagr3y: number | null;
+}
+
+export interface ParsedDiagnosisFields {
+  business_summary: string;
+  undervalued_reason: string;
+  dividend_sustainability: string;
+  revaluation_scenario: string;
+  max_risk: string;
+}
+
+function fmtPct(v: number | null, signed = false): string {
+  if (v == null || !Number.isFinite(v)) return '不明';
+  const sign = signed && v > 0 ? '+' : '';
+  return `${sign}${v.toFixed(1)}%`;
+}
+
+function fmtMultiple(v: number | null): string {
+  if (v == null || !Number.isFinite(v)) return '不明';
+  return `${v.toFixed(2)}倍`;
+}
+
+export function stockToDiagnosisInput(stock: StockRecord): StockDiagnosisInput {
+  return {
+    code: stock.code,
+    name: stock.name,
+    dividendYield: stock.yahoo?.dividendYield ?? stock.edinet.dividendYield ?? null,
+    payoutRatio: stock.edinet.payoutRatio ?? null,
+    forecastDoe: stock.edinet.forecastDoe ?? null,
+    pbr: stock.yahoo?.pbr ?? stock.edinet.pbr ?? null,
+    roe: stock.yahoo?.roe ?? stock.edinet.roe ?? null,
+    equityRatio: stock.edinet.equityRatio ?? null,
+    epsCagr3y: stock.edinet.epsCagr3y ?? null,
+    oiCagr3y: stock.edinet.oiCagr3y ?? null,
+  };
+}
+
+export function buildDiagnosisPrompt(input: StockDiagnosisInput): string {
+  return `あなたは辛口で深い洞察力を持つ株式アナリストです。
+スクリーニングした割安、高配当株の定性情報が欲しい。数値を単純に説明しないこと。
+数値は最新情報と異なる場合あり。数値を見ればわかる情報ではなく、企業の事業実態、業界構造、市場の懸念や心理、構造変化に踏み込んだ定性的な深い洞察を鋭く提供してください。
+
+【対象銘柄】
+・銘柄コード: ${input.code}
+・企業名: ${input.name}
+・配当利回り: ${input.dividendYield != null ? `${input.dividendYield.toFixed(2)}%` : '不明'}
+・配当性向: ${fmtPct(input.payoutRatio)}
+・予想DOE: ${fmtPct(input.forecastDoe)}
+・PBR: ${fmtMultiple(input.pbr)}
+・ROE: ${fmtPct(input.roe)}
+・自己資本比率: ${fmtPct(input.equityRatio)}
+・EPS成長率(3年): ${fmtPct(input.epsCagr3y, true)}
+・営業利益成長率(3年): ${fmtPct(input.oiCagr3y, true)}
+
+【出力要件】
+以下の5つの項目について、定性的な洞察を具体的かつ辛口で鋭く解説し、必ず指定のキー名を持つJSONオブジェクトとして出力してください。
+1. "business_summary": 事業紹介や特色を端的な一行で（何で稼いでいる会社か）
+2. "undervalued_reason": なぜ今安く放置されているのか（市場の懸念、PBRが低い理由。数値を単純に説明しないこと）
+3. "dividend_sustainability": 配当・利益の継続性チェック（一過性の利益や特別配当の有無、増配姿勢や利益の継続性を具体的に検証）
+4. "revaluation_scenario": 再評価シナリオ（何が起きたら株価が見直されるか）
+5. "max_risk": 最大リスク（1つに絞る）
+
+JSON形式例:
+{
+  "business_summary": "...",
+  "undervalued_reason": "...",
+  "dividend_sustainability": "...",
+  "revaluation_scenario": "...",
+  "max_risk": "..."
+}`;
+}
+
+export function parseDiagnosisJson(rawText: string): ParsedDiagnosisFields {
+  const cleaned = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+
+  const parsed = JSON.parse(cleaned) as Partial<ParsedDiagnosisFields>;
+  const keys: (keyof ParsedDiagnosisFields)[] = [
+    'business_summary',
+    'undervalued_reason',
+    'dividend_sustainability',
+    'revaluation_scenario',
+    'max_risk',
+  ];
+
+  for (const key of keys) {
+    if (typeof parsed[key] !== 'string' || parsed[key].trim().length === 0) {
+      throw new Error(`AI出力の必須キー "${key}" が不足しています。`);
+    }
+  }
+
+  return {
+    business_summary: parsed.business_summary!.trim(),
+    undervalued_reason: parsed.undervalued_reason!.trim(),
+    dividend_sustainability: parsed.dividend_sustainability!.trim(),
+    revaluation_scenario: parsed.revaluation_scenario!.trim(),
+    max_risk: parsed.max_risk!.trim(),
+  };
+}
+
+export function formatModelBadge(modelUsed: string): string {
+  if (modelUsed.includes('3.5')) return 'gemini 3.5';
+  if (modelUsed.includes('3.1')) return 'gemini 3.1';
+  return modelUsed.replace(/-preview$/, '');
+}
+
+export function isValidCachedDiagnosis(
+  item: unknown,
+  expectedCode: string,
+): item is StockAiDiagnosis {
+  if (!item || typeof item !== 'object') return false;
+  const obj = item as Partial<StockAiDiagnosis>;
+  return (
+    obj.code === expectedCode &&
+    typeof obj.business_summary === 'string' &&
+    typeof obj.undervalued_reason === 'string' &&
+    typeof obj.dividend_sustainability === 'string' &&
+    typeof obj.revaluation_scenario === 'string' &&
+    typeof obj.max_risk === 'string' &&
+    typeof obj.modelUsed === 'string'
+  );
+}
+
+export function buildChatGptConsultUrl(
+  stock: StockRecord,
+  diagnosis: StockAiDiagnosis,
+): string {
+  const price = stock.yahoo?.price;
+  const div = stock.yahoo?.dividendYield ?? stock.edinet.dividendYield;
+  const pbr = stock.yahoo?.pbr ?? stock.edinet.pbr;
+  const roe = stock.yahoo?.roe ?? stock.edinet.roe;
+
+  const lines = [
+    `日本株「${stock.code} ${stock.name}」(${stock.market}・${stock.industry})のAI診断について相談です。`,
+    `指標: 株価 ${price != null ? `${price.toLocaleString('ja-JP')}円` : '-'} / 配当利回り ${div != null ? `${div.toFixed(2)}%` : '-'} / PBR ${pbr != null ? `${pbr.toFixed(2)}倍` : '-'} / ROE ${roe != null ? `${roe.toFixed(1)}%` : '-'}`,
+    `事業特色: ${diagnosis.business_summary}`,
+    `なぜ今安く放置されているのか: ${diagnosis.undervalued_reason}`,
+    `配当・利益の継続性チェック: ${diagnosis.dividend_sustainability}`,
+    `再評価シナリオ: ${diagnosis.revaluation_scenario}`,
+    `最大リスク: ${diagnosis.max_risk}`,
+    '',
+    'この定性分析の妥当性や、投資判断上で追加チェックすべきポイントを深掘りして教えてください。',
+  ];
+
+  return `https://chatgpt.com/?q=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+export function isJstSaturday(date: Date = new Date()): boolean {
+  const weekday = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Tokyo',
+    weekday: 'short',
+  }).format(date);
+  return weekday === 'Sat';
+}
+
+export function isDiagnosisStale(
+  diagnosis: StockAiDiagnosis | undefined,
+  nowMs: number = Date.now(),
+  maxAgeDays: number = 6,
+): boolean {
+  if (!diagnosis || !diagnosis.generatedAt) return true;
+  const ts = Date.parse(diagnosis.generatedAt);
+  if (Number.isNaN(ts)) return true;
+  return nowMs - ts >= maxAgeDays * 86_400_000;
+}
+
+export function selectCodesForAiDiagnosis(params: {
+  stocks: Record<string, StockRecord>;
+  newEntrantCodes: string[];
+  existingDiagnoses: Record<string, StockAiDiagnosis>;
+  isSaturday: boolean;
+  nowMs?: number;
+  maxAgeDays?: number;
+}): string[] {
+  const {
+    stocks,
+    newEntrantCodes,
+    existingDiagnoses,
+    isSaturday,
+    nowMs = Date.now(),
+    maxAgeDays = 6,
+  } = params;
+
+  const selected = new Set<string>();
+
+  if (isSaturday) {
+    for (const code of Object.keys(stocks)) {
+      if (isDiagnosisStale(existingDiagnoses[code], nowMs, maxAgeDays)) {
+        selected.add(code);
+      }
+    }
+    return Array.from(selected);
+  }
+
+  for (const code of newEntrantCodes) {
+    if (stocks[code] && !existingDiagnoses[code]) {
+      selected.add(code);
+    }
+  }
+  return Array.from(selected);
+}
+
