@@ -5,28 +5,12 @@ import {
   getAllCachedDiagnoses,
 } from '../server/geminiService';
 import {
+  AI_FREE_TIER_INTERVAL_MS,
   isJstSaturday,
   selectCodesForAiDiagnosis,
   stockToDiagnosisInput,
 } from '../src/utils/aiDiagnosis';
 import { DATA_FILE_PATH, readAlumniDatabase } from './update-data';
-
-async function runWithConcurrency<T>(
-  items: T[],
-  concurrency: number,
-  worker: (item: T) => Promise<void>,
-) {
-  let idx = 0;
-  async function next() {
-    while (idx < items.length) {
-      const i = idx++;
-      await worker(items[i]);
-    }
-  }
-  await Promise.all(
-    Array.from({ length: Math.min(concurrency, items.length) }, () => next()),
-  );
-}
 
 async function main() {
   const args = process.argv.slice(2);
@@ -78,7 +62,7 @@ async function main() {
   }
 
   console.log(
-    `[AI Schedule] mode=${isSaturday ? 'saturday(>=6d refresh)' : 'weekday(new entrants)'}, targets=${targetCodes.length}`,
+    `[AI Schedule] mode=${isSaturday ? 'saturday(>=6d refresh)' : 'weekday(new entrants)'}, targets=${targetCodes.length}, pacing=${(AI_FREE_TIER_INTERVAL_MS / 1000).toFixed(1)}s/req`,
   );
 
   if (targetCodes.length === 0) {
@@ -89,23 +73,24 @@ async function main() {
   let successCount = 0;
   let failCount = 0;
 
-  await runWithConcurrency(targetCodes, 3, async (code) => {
+  for (let i = 0; i < targetCodes.length; i++) {
+    const code = targetCodes[i];
     const stock = db.stocks[code];
-    if (!stock) return;
+    if (!stock) continue;
     try {
       const diag = await generateStockDiagnosis(stockToDiagnosisInput(stock), {
         force: true,
       });
       successCount += 1;
-      console.log(`  [${successCount}/${targetCodes.length}] ${code} ${stock.name} -> ${diag.modelUsed}`);
+      console.log(`  [${i + 1}/${targetCodes.length}] ${code} ${stock.name} -> ${diag.modelUsed}`);
     } catch (err) {
       failCount += 1;
       console.warn(
-        `  [WARN] ${code} ${stock.name} failed:`,
+        `  [WARN] [${i + 1}/${targetCodes.length}] ${code} ${stock.name} failed:`,
         err instanceof Error ? err.message : String(err),
       );
     }
-  });
+  }
 
   console.log(`AI diagnosis batch finished. Success: ${successCount}, Failed: ${failCount}`);
 }

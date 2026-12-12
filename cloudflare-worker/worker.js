@@ -1,0 +1,56 @@
+/**
+ * Cloudflare Worker (Free Plan) - GitHub Actions exact-time dispatcher
+ *
+ * Cron Triggers (UTC):
+ * - "37 1 * * 1-5" -> Monday-Friday 10:37 JST
+ * - "37 0 * * 6"   -> Saturday      09:37 JST
+ *
+ * Required Cloudflare Secret:
+ * - GITHUB_TOKEN : GitHub Fine-grained PAT with Actions (Read & write) on port4rio/value
+ */
+export default {
+  async scheduled(controller, env, _ctx) {
+    const owner = env.GITHUB_OWNER || 'port4rio';
+    const repo = env.GITHUB_REPO || 'value';
+    const workflow = env.GITHUB_WORKFLOW || 'daily-update.yml';
+    const ref = env.GITHUB_BRANCH || 'main';
+
+    if (!env.GITHUB_TOKEN) {
+      throw new Error('GITHUB_TOKEN secret is not configured in Cloudflare Worker.');
+    }
+
+    const endpoint = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${workflow}/dispatches`;
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'value-alumni-cloudflare-cron',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ ref }),
+    });
+
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      throw new Error(
+        `GitHub workflow_dispatch failed (${res.status}) for cron "${controller.cron}": ${body}`,
+      );
+    }
+
+    console.log(
+      `Dispatched ${owner}/${repo}/${workflow} (${ref}) via cron "${controller.cron}"`,
+    );
+  },
+
+  async fetch(_request, _env) {
+    return new Response(
+      'OK - Cloudflare Cron Trigger dispatcher for port4rio/value (Weekdays 10:37 JST, Sat 09:37 JST)',
+      {
+        status: 200,
+        headers: { 'content-type': 'text/plain; charset=utf-8' },
+      },
+    );
+  },
+};

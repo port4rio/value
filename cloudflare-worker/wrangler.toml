@@ -1,0 +1,9 @@
+name = "value-alumni-cron"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+# Cloudflare Cron Triggers always run in UTC:
+# - 37 1 * * 1-5 = Mon-Fri 01:37 UTC = 10:37 JST
+# - 37 0 * * 6   = Sat     00:37 UTC = 09:37 JST
+crons = ["37 1 * * 1-5", "37 0 * * 6"]

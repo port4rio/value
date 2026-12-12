@@ -45,11 +45,14 @@ export default function App() {
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (forceNoCache = false) => {
     setLoading(true);
     setError(null);
+    const fetchOpts: RequestInit | undefined = forceNoCache
+      ? { cache: 'no-store' }
+      : undefined;
     try {
-      const healthRes = await fetch('./api/health').catch(() => null);
+      const healthRes = await fetch('./api/health', fetchOpts).catch(() => null);
       const hasBackend = Boolean(healthRes && healthRes.ok);
       setServerAvailable(hasBackend);
 
@@ -57,8 +60,8 @@ export default function App() {
       const diagUrl = hasBackend ? './api/diagnoses' : './data/ai-diagnoses.json';
 
       const [res, diagRes] = await Promise.all([
-        fetch(dataUrl),
-        fetch(diagUrl).catch(() => null),
+        fetch(dataUrl, fetchOpts),
+        fetch(diagUrl, fetchOpts).catch(() => null),
       ]);
       if (!res.ok) {
         throw new Error(`データの読み込みに失敗しました (${res.status})`);
@@ -86,7 +89,7 @@ export default function App() {
       setDiagnosesByCode(mergedDiags);
     } catch (err) {
       try {
-        const fallback = await fetch('./data/alumni-data.json');
+        const fallback = await fetch('./data/alumni-data.json', fetchOpts);
         if (fallback.ok) {
           setDb((await fallback.json()) as AlumniDatabase);
           setLoading(false);
@@ -108,7 +111,16 @@ export default function App() {
   }, [loadData]);
 
   async function handleSync() {
-    if (!serverAvailable || isSyncing) return;
+    if (isSyncing) return;
+    if (!serverAvailable) {
+      setIsSyncing(true);
+      try {
+        await loadData(true);
+      } finally {
+        setIsSyncing(false);
+      }
+      return;
+    }
     setIsSyncing(true);
     setSyncMessage(null);
     try {
@@ -345,7 +357,6 @@ export default function App() {
         serverAvailable={serverAvailable}
         isSyncing={isSyncing}
         onSync={handleSync}
-        onExportCsv={handleExportCsv}
       />
 
       {syncMessage && (

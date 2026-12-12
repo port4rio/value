@@ -3,6 +3,8 @@ import path from 'node:path';
 import { GoogleGenAI, Type } from '@google/genai';
 import type { StockAiDiagnosis } from '../src/types/stock';
 import {
+  AI_FREE_TIER_INTERVAL_MS,
+  AI_MODEL_PRIORITY,
   buildDiagnosisPrompt,
   isValidCachedDiagnosis,
   parseDiagnosisJson,
@@ -14,11 +16,7 @@ export const AI_CACHE_FILE_PATH = path.resolve(
   'public/data/ai-diagnoses.json',
 );
 
-const MODEL_CANDIDATES = [
-  'gemini-3.5-flash-lite',
-  'gemini-3.1-flash-lite',
-  'gemini-3.1-flash-lite-preview',
-] as const;
+const MODEL_CANDIDATES = AI_MODEL_PRIORITY;
 
 const DIAGNOSIS_RESPONSE_SCHEMA = {
   type: Type.OBJECT,
@@ -134,47 +132,55 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+let rateLimitChain: Promise<void> = Promise.resolve();
+let lastGeminiRequestStartedAt = 0;
+
+async function waitForGeminiRateLimit(
+  intervalMs = AI_FREE_TIER_INTERVAL_MS,
+): Promise<void> {
+  const prev = rateLimitChain;
+  let release!: () => void;
+  rateLimitChain = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await prev;
+  try {
+    const now = Date.now();
+    const elapsed = now - lastGeminiRequestStartedAt;
+    if (lastGeminiRequestStartedAt > 0 && elapsed < intervalMs) {
+      await sleep(intervalMs - elapsed);
+    }
+    lastGeminiRequestStartedAt = Date.now();
+  } finally {
+    release();
+  }
+}
+
 function extractHttpStatus(err: unknown): number | undefined {
   if (!err || typeof err !== 'object') return undefined;
   const anyErr = err as { status?: number; statusCode?: number; code?: number };
   return anyErr.status ?? anyErr.statusCode ?? (typeof anyErr.code === 'number' ? anyErr.code : undefined);
 }
 
-async function callModelWithRetry(
+async function callModelPaced(
   ai: GoogleGenAI,
   model: string,
   prompt: string,
-): Promise<StockAiDiagnosis['modelUsed'] extends string ? { text: string; modelUsed: string } : never> {
-  const maxAttempts = 2;
-  let lastError: unknown;
-
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    try {
-      const response = await ai.models.generateContent({
-        model,
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-          responseSchema: DIAGNOSIS_RESPONSE_SCHEMA,
-        },
-      });
-      const text = response.text;
-      if (!text || !text.trim()) {
-        throw new Error(`Model ${model} returned an empty response.`);
-      }
-      return { text, modelUsed: model };
-    } catch (err) {
-      lastError = err;
-      const status = extractHttpStatus(err);
-      const isRetryable = status === 429 || (status != null && status >= 500);
-      if (attempt < maxAttempts && isRetryable) {
-        await sleep(500 * attempt);
-        continue;
-      }
-      break;
-    }
+): Promise<{ text: string; modelUsed: string }> {
+  await waitForGeminiRateLimit();
+  const response = await ai.models.generateContent({
+    model,
+    contents: prompt,
+    config: {
+      responseMimeType: 'application/json',
+      responseSchema: DIAGNOSIS_RESPONSE_SCHEMA,
+    },
+  });
+  const text = response.text;
+  if (!text || !text.trim()) {
+    throw new Error(`Model ${model} returned an empty response.`);
   }
-  throw lastError;
+  return { text, modelUsed: model };
 }
 
 export async function generateStockDiagnosis(
@@ -201,9 +207,10 @@ export async function generateStockDiagnosis(
     const prompt = buildDiagnosisPrompt(input);
     const errors: string[] = [];
 
-    for (const model of MODEL_CANDIDATES) {
+    for (let i = 0; i < MODEL_CANDIDATES.length; i++) {
+      const model = MODEL_CANDIDATES[i];
       try {
-        const { text, modelUsed } = await callModelWithRetry(ai, model, prompt);
+        const { text, modelUsed } = await callModelPaced(ai, model, prompt);
         const fields = parseDiagnosisJson(text);
         const result: StockAiDiagnosis = {
           code: input.code,
@@ -225,6 +232,10 @@ export async function generateStockDiagnosis(
               { statusCode: status },
             );
           }
+        }
+        const nextModel = MODEL_CANDIDATES[i + 1];
+        if (nextModel) {
+          console.warn(`[Gemini] ${input.code} ${model} failed (${msg}); retrying with ${nextModel} after 4.3s pacing.`);
         }
       }
     }

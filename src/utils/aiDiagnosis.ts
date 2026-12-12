@@ -1,5 +1,12 @@
 import type { StockAiDiagnosis, StockRecord } from '../types/stock';
 
+export const AI_FREE_TIER_INTERVAL_MS = 4300;
+export const AI_MODEL_PRIORITY = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-3.1-flash-lite-preview',
+] as const;
+
 export interface StockDiagnosisInput {
   code: string;
   name: string;

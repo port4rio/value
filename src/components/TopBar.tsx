@@ -1,4 +1,4 @@
-import { Download, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import type { ViewTab } from '../types/stock';
 
 interface TopBarProps {
@@ -10,7 +10,6 @@ interface TopBarProps {
   serverAvailable: boolean;
   isSyncing: boolean;
   onSync: () => void;
-  onExportCsv: () => void;
 }
 
 export function TopBar({
@@ -22,7 +21,6 @@ export function TopBar({
   serverAvailable,
   isSyncing,
   onSync,
-  onExportCsv,
 }: TopBarProps) {
   const navItems: { id: ViewTab; label: string }[] = [
     { id: 'active', label: `現役銘柄 (${activeCount})` },
@@ -76,29 +74,24 @@ export function TopBar({
         </nav>
 
         <div className="shrink-0">
-          {serverAvailable ? (
-            <button
-              type="button"
-              onClick={onSync}
-              disabled={isSyncing}
-              aria-label={isSyncing ? '最新データを取得中' : '最新データ取得'}
-              title="最新データ取得"
-              className="inline-flex items-center justify-center p-1 text-[#8fb09f] hover:text-[#bef264] disabled:opacity-50 transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#84cc16] rounded"
-            >
-              <RefreshCw
-                className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`}
-              />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={onExportCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0a1610] bg-[#84cc16] hover:bg-[#a3e635] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bef264]"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>CSV出力</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onSync}
+            disabled={isSyncing}
+            aria-label={
+              isSyncing
+                ? '最新データを取得中'
+                : serverAvailable
+                  ? '最新データ取得'
+                  : '公開データを再読み込み'
+            }
+            title={serverAvailable ? '最新データ取得' : '公開データを再読み込み'}
+            className="inline-flex items-center justify-center p-1 text-[#8fb09f] hover:text-[#bef264] disabled:opacity-50 transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#84cc16] rounded"
+          >
+            <RefreshCw
+              className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`}
+            />
+          </button>
         </div>
       </header>
 

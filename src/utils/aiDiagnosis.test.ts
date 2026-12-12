@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  AI_FREE_TIER_INTERVAL_MS,
+  AI_MODEL_PRIORITY,
   buildChatGptConsultUrl,
   buildDiagnosisPrompt,
   formatModelBadge,
@@ -192,4 +194,11 @@ test('selectCodesForAiDiagnosis handles weekday new entrants and Saturday 6-day 
     nowMs,
   });
   assert.deepEqual(satCodes.sort(), ['2222', '3333']);
+});
+
+test('free-tier pacing uses 4.3s interval (<15 RPM) with 3.5 primary and 3.1 fallback', () => {
+  assert.equal(AI_FREE_TIER_INTERVAL_MS, 4300);
+  assert.ok(60_000 / AI_FREE_TIER_INTERVAL_MS < 15);
+  assert.equal(AI_MODEL_PRIORITY[0], 'gemini-3.5-flash-lite');
+  assert.equal(AI_MODEL_PRIORITY[1], 'gemini-3.1-flash-lite');
 });
