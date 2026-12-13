@@ -143,8 +143,8 @@ export default function App() {
 
   function handleSelectTab(tab: ViewTab) {
     setActiveTab(tab);
-    if (tab === 'alumni' && sortField === 'marketCap') {
-      setSortField('graduatedDate');
+    if (tab === 'alumni' && activeTab !== 'alumni') {
+      setSortField('postGradReturn');
       setSortDirection('desc');
     } else if (
       tab === 'active' &&

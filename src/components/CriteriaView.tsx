@@ -55,20 +55,24 @@ export function CriteriaView() {
 
       <div className="bg-[#0e1e16] border border-[#1d392c] rounded-lg p-5 space-y-3 text-xs text-[#b4c8bd] leading-relaxed">
         <h2 className="text-sm font-bold text-[#f8fafc]">
-          滞在日数・卒業生（{ALUMNI_TRACKING_DAYS}日追跡）・GitHub Pages 自動運用
+          滞在日数・卒業生（{ALUMNI_TRACKING_DAYS}日追跡）・AI診断・自動更新スケジュール
         </h2>
-        <ul className="list-disc pl-5 space-y-1.5">
+        <ul className="list-disc pl-5 space-y-2">
           <li>
-            <strong className="text-[#f1f5f9]">滞在日数</strong>: スクリーニングに初めて登場した日からの連続在籍日数を記録・表示します。
+            <strong className="text-[#f1f5f9]">滞在日数</strong>: スクリーニングに初めて登場した日からの連続在籍日数を記録・表示します（条件を満たして再登場した場合は <code className="font-mono bg-[#142a1f] text-[#a3e635] px-1 rounded">1日</code> から再カウント）。
           </li>
           <li>
-            <strong className="text-[#f1f5f9]">卒業生の1年追跡</strong>: 翌日以降の記録でスクリーニング条件から外れた銘柄は「卒業生」へ移行し、卒業日の株価を基準として<strong className="text-[#bef264]">{ALUMNI_TRACKING_DAYS}日間</strong>、現在値・前日比・卒業後騰落率・6か月チャートを毎日追跡します。
+            <strong className="text-[#f1f5f9]">卒業生の1年追跡と取得データ</strong>: 翌日以降にスクリーニング条件から外れた銘柄は「卒業生」へ移行し、卒業日から<strong className="text-[#bef264]">{ALUMNI_TRACKING_DAYS}日間</strong>追跡します。卒業後も <code className="font-mono bg-[#142a1f] text-[#a3e635] px-1 rounded">yahoo-finance2</code> により<strong className="text-[#f1f5f9]">現在株価・前日比%・時価総額・配当利回り・PBR・ROE・6か月日足チャート</strong>を毎回更新し、卒業時株価との比較で<strong className="text-[#f1f5f9]">卒業後騰落率</strong>を算出します（自己資本比率・配当性向・予想DOE・EPS成長率・営利成長率・売上推移などの EDINET DB 財務指標は卒業時の値を保持します）。
           </li>
           <li>
-            <strong className="text-[#f1f5f9]">Yahoo Finance 更新</strong>: <code className="font-mono bg-[#142a1f] text-[#a3e635] px-1 rounded">yahoo-finance2</code> により現在株価、前日比%、配当利回り、PBR、ROE、6か月日足チャートを取得して最新値へ上書きします。
+            <strong className="text-[#f1f5f9]">AI銘柄診断（Gemini 4 / 3.5 自動作成）と ChatGPT セカンドオピニオン</strong>: 詳細パネルの「AIバリュースコープ」では、<strong className="text-[#bef264]">Gemini 4 Hydrogen</strong> および <strong className="text-[#bef264]">Gemini 3.5 Flash Lite</strong>（予備: Gemini 3.1 Flash Lite）を用いて定性診断（事業特色・割安理由・配当継続性・再評価シナリオ・最大リスク）を自動作成します。さらに下部の「ChatGPTに相談」ボタンから銘柄指標・診断内容をそのまま引き継ぎ、<strong className="text-[#f1f5f9]">ChatGPT でセカンドオピニオン</strong>を得ることも可能です。
           </li>
           <li>
-            <strong className="text-[#f1f5f9]">GitHub Pages 自動更新</strong>: 同梱の <code className="font-mono bg-[#142a1f] text-[#a3e635] px-1 rounded">.github/workflows/daily-update.yml</code> を有効にすると、平日16:40 JST に自動スクレイピング・JSON保存・GitHub Pagesデプロイが行われます。
+            <strong className="text-[#f1f5f9]">自動更新スケジュール（Cloudflare × GitHub Pages）</strong>: Cloudflare Workers の Cron トリガーから GitHub Actions（<code className="font-mono bg-[#142a1f] text-[#a3e635] px-1 rounded">.github/workflows/daily-update.yml</code>）を起動し、JSON保存と GitHub Pages 公開を自動実行しています。
+            <ul className="list-disc pl-5 mt-1 space-y-0.5 text-[#9ab7a8]">
+              <li><strong className="text-[#e6efe9]">平日 16:00 JST</strong>: EDINET DB スクリーニング、現役・卒業生の Yahoo Finance 更新、新規・再入生銘柄の AI 診断作成</li>
+              <li><strong className="text-[#e6efe9]">土曜 09:00 JST</strong>: Yahoo Finance 最新データ更新、および生成から6日以上経過した銘柄の AI 診断を自動再作成</li>
+            </ul>
           </li>
         </ul>
       </div>
