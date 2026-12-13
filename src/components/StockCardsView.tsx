@@ -4,8 +4,8 @@ import type { ChartPoint, StockRecord } from '../types/stock';
 import {
   ALUMNI_TRACKING_DAYS,
   compute6mReturnPct,
+  computeDaysSinceGraduation,
   computePostGraduationReturn,
-  computeRemainingTrackingDays,
   computeTopMetricRanks,
   detectThresholdDeviation,
   formatMarketCapOku,
@@ -194,7 +194,7 @@ export function StockCardsView({
           const roe = getEffectiveRoe(stock);
           const deviations = detectThresholdDeviation(stock);
           const postGradReturn = computePostGraduationReturn(stock);
-          const remaining = computeRemainingTrackingDays(stock, referenceDate);
+          const daysSinceGrad = computeDaysSinceGraduation(stock, referenceDate);
           const return6m = compute6mReturnPct(stock);
 
           return (
@@ -293,7 +293,9 @@ export function StockCardsView({
                 <div className="flex items-center gap-2 font-mono">
                   {mode === 'alumni' ? (
                     <>
-                      <span className="text-[#8fb09f]">残{remaining ?? '-'}日</span>
+                      <span className="text-[#f472b6] font-medium">
+                        卒業後{daysSinceGrad != null ? `${daysSinceGrad}日` : '-'}
+                      </span>
                       <span
                         className={
                           (postGradReturn ?? 0) >= 0 ? 'text-[#4ade80]' : 'text-[#fb7185]'

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   cleanCompanyName,
   computeDaysBetween,
+  computeDaysSinceGraduation,
   computePostGraduationReturn,
   computeRemainingTrackingDays,
   computeTopMetricRanks,
@@ -144,6 +145,8 @@ test('reconcileDailySnapshot tracks daysStayed, graduation, 1-year expiry, and r
     },
   );
   assert.equal(computeRemainingTrackingDays(db.stocks['7751'], '2026-04-21'), 265);
+  assert.equal(computeDaysSinceGraduation(db.stocks['7751'], '2026-01-12'), 2);
+  assert.equal(computeDaysSinceGraduation(db.stocks['7751'], '2026-04-21'), 101);
   assert.equal(Math.round(computePostGraduationReturn(db.stocks['7751']) ?? 0), 10);
 
   // Day 366 after graduation (2027-01-12): expired and pruned

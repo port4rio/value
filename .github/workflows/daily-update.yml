@@ -2,8 +2,8 @@ name: Daily Screening Update & GitHub Pages Deploy
 
 on:
   # Triggered on exact schedule via Cloudflare Workers Cron Triggers:
-  # - Weekdays 10:37 JST (01:37 UTC -> 37 1 * * 1-5)
-  # - Saturday 09:37 JST (00:37 UTC -> 37 0 * * 6)
+  # - Weekdays 16:00 JST (07:00 UTC -> 0 7 * * MON-FRI)
+  # - Saturday 09:00 JST (00:00 UTC -> 0 0 * * SAT)
   workflow_dispatch:
 
 concurrency:

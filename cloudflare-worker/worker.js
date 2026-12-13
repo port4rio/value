@@ -2,8 +2,8 @@
  * Cloudflare Worker (Free Plan) - GitHub Actions exact-time dispatcher
  *
  * Cron Triggers (UTC):
- * - "37 1 * * 1-5" -> Monday-Friday 10:37 JST
- * - "37 0 * * 6"   -> Saturday      09:37 JST
+ * - "0 7 * * MON-FRI" -> Monday-Friday 16:00 JST
+ * - "0 0 * * SAT"     -> Saturday      09:00 JST
  *
  * Required Cloudflare Secret:
  * - GITHUB_TOKEN : GitHub Fine-grained PAT with Actions (Read & write) on port4rio/value
@@ -46,7 +46,7 @@ export default {
 
   async fetch(_request, _env) {
     return new Response(
-      'OK - Cloudflare Cron Trigger dispatcher for port4rio/value (Weekdays 10:37 JST, Sat 09:37 JST)',
+      'OK - Cloudflare Cron Trigger dispatcher for port4rio/value (Weekdays 16:00 JST, Sat 09:00 JST)',
       {
         status: 200,
         headers: { 'content-type': 'text/plain; charset=utf-8' },

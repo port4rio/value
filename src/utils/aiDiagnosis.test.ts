@@ -2,9 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   AI_FREE_TIER_INTERVAL_MS,
+  AI_HYDROGEN_DAILY_LIMIT,
+  AI_HYDROGEN_INTERVAL_MS,
+  AI_MODEL_POLICIES,
   AI_MODEL_PRIORITY,
   buildChatGptConsultUrl,
   buildDiagnosisPrompt,
+  countDiagnosesByModelOnJstDate,
   formatModelBadge,
   isDiagnosisStale,
   isJstSaturday,
@@ -56,6 +60,7 @@ test('parseDiagnosisJson parses raw and markdown-fenced JSON and validates all 5
 });
 
 test('formatModelBadge formats primary and fallback Gemini model names cleanly', () => {
+  assert.equal(formatModelBadge('gemini-4-hydrogen'), 'gemini 4 hydrogen');
   assert.equal(formatModelBadge('gemini-3.5-flash-lite'), 'gemini 3.5');
   assert.equal(formatModelBadge('gemini-3.1-flash-lite-preview'), 'gemini 3.1');
   assert.equal(formatModelBadge('gemini-3.1-flash-lite'), 'gemini 3.1');
@@ -196,9 +201,42 @@ test('selectCodesForAiDiagnosis handles weekday new entrants and Saturday 6-day 
   assert.deepEqual(satCodes.sort(), ['2222', '3333']);
 });
 
-test('free-tier pacing uses 4.3s interval (<15 RPM) with 3.5 primary and 3.1 fallback', () => {
+test('tiered free-tier pacing prioritizes Gemini 4 Hydrogen (12s, 20 RPD), then 3.5 (4.3s), then 3.1', () => {
+  assert.equal(AI_HYDROGEN_INTERVAL_MS, 12_000);
+  assert.equal(AI_HYDROGEN_DAILY_LIMIT, 20);
+  assert.ok(60_000 / AI_HYDROGEN_INTERVAL_MS <= 5);
   assert.equal(AI_FREE_TIER_INTERVAL_MS, 4300);
   assert.ok(60_000 / AI_FREE_TIER_INTERVAL_MS < 15);
-  assert.equal(AI_MODEL_PRIORITY[0], 'gemini-3.5-flash-lite');
-  assert.equal(AI_MODEL_PRIORITY[1], 'gemini-3.1-flash-lite');
+  assert.equal(AI_MODEL_PRIORITY[0], 'gemini-4-hydrogen');
+  assert.equal(AI_MODEL_PRIORITY[1], 'gemini-3.5-flash-lite');
+  assert.equal(AI_MODEL_PRIORITY[2], 'gemini-3.1-flash-lite');
+  assert.equal(AI_MODEL_POLICIES[0].dailyLimit, 20);
+  assert.equal(AI_MODEL_POLICIES[1].dailyLimit, null);
+
+  const sampleDiagnoses: Record<string, StockAiDiagnosis> = {
+    '1001': {
+      code: '1001',
+      business_summary: 'a',
+      undervalued_reason: 'b',
+      dividend_sustainability: 'c',
+      revaluation_scenario: 'd',
+      max_risk: 'e',
+      modelUsed: 'gemini-4-hydrogen',
+      generatedAt: '2026-12-13T01:00:00.000Z', // 2026-12-13 10:00 JST
+    },
+    '1002': {
+      code: '1002',
+      business_summary: 'a',
+      undervalued_reason: 'b',
+      dividend_sustainability: 'c',
+      revaluation_scenario: 'd',
+      max_risk: 'e',
+      modelUsed: 'gemini-4-hydrogen',
+      generatedAt: '2026-12-12T10:00:00.000Z', // 2026-12-12 19:00 JST
+    },
+  };
+  assert.equal(
+    countDiagnosesByModelOnJstDate(sampleDiagnoses, 'gemini-4-hydrogen', '2026-12-13'),
+    1,
+  );
 });

@@ -20,8 +20,8 @@ import {
 } from '../utils/aiDiagnosis';
 import {
   compute6mReturnPct,
+  computeDaysSinceGraduation,
   computePostGraduationReturn,
-  computeRemainingTrackingDays,
   detectThresholdDeviation,
   formatMarketCapOku,
   getEffectiveDividendYield,
@@ -379,7 +379,7 @@ export function StockDetailDrawer({
   const return6m = compute6mReturnPct(stock);
   const deviations = detectThresholdDeviation(stock);
   const postGradReturn = computePostGraduationReturn(stock);
-  const remainingDays = computeRemainingTrackingDays(stock, referenceDate);
+  const daysSinceGrad = computeDaysSinceGraduation(stock, referenceDate);
 
   const divYield = getEffectiveDividendYield(stock);
   const pbr = getEffectivePbr(stock);
@@ -429,10 +429,16 @@ export function StockDetailDrawer({
                 <span className="px-1.5 py-0.5 rounded bg-[#123826] border border-[#236b46] font-mono text-[11px] font-semibold text-[#4ade80]">
                   {stock.code}
                 </span>
-                <span className="px-1.5 py-0.5 rounded bg-[#10291c] border border-[#27543c] font-mono text-[11px] font-medium text-[#a3e635]">
+                <span
+                  className={`px-1.5 py-0.5 rounded border font-mono text-[11px] font-medium ${
+                    stock.status === 'active'
+                      ? 'bg-[#10291c] border-[#27543c] text-[#a3e635]'
+                      : 'bg-[#2a1220] border-[#6b264d] text-[#f472b6]'
+                  }`}
+                >
                   {stock.status === 'active'
                     ? `在籍${stock.daysStayed}日`
-                    : `卒業・残${remainingDays ?? '-'}日`}
+                    : `卒業後${daysSinceGrad ?? '-'}日`}
                 </span>
                 <span className="text-[11px] text-[#7ea18f] truncate">
                   {stock.market} · {stock.industry}

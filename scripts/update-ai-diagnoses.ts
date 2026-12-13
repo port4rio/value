@@ -6,6 +6,8 @@ import {
 } from '../server/geminiService';
 import {
   AI_FREE_TIER_INTERVAL_MS,
+  AI_HYDROGEN_DAILY_LIMIT,
+  AI_HYDROGEN_INTERVAL_MS,
   isJstSaturday,
   selectCodesForAiDiagnosis,
   stockToDiagnosisInput,
@@ -62,7 +64,7 @@ async function main() {
   }
 
   console.log(
-    `[AI Schedule] mode=${isSaturday ? 'saturday(>=6d refresh)' : 'weekday(new entrants)'}, targets=${targetCodes.length}, pacing=${(AI_FREE_TIER_INTERVAL_MS / 1000).toFixed(1)}s/req`,
+    `[AI Schedule] mode=${isSaturday ? 'saturday(>=6d refresh)' : 'weekday(new entrants)'}, targets=${targetCodes.length}, tier1=gemini-4-hydrogen(${(AI_HYDROGEN_INTERVAL_MS / 1000).toFixed(0)}s/${AI_HYDROGEN_DAILY_LIMIT}RPD) -> tier2=3.5-flash-lite(${(AI_FREE_TIER_INTERVAL_MS / 1000).toFixed(1)}s) -> tier3=3.1-flash-lite`,
   );
 
   if (targetCodes.length === 0) {

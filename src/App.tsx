@@ -17,8 +17,8 @@ import type {
   ViewTab,
 } from './types/stock';
 import {
+  computeDaysSinceGraduation,
   computePostGraduationReturn,
-  computeRemainingTrackingDays,
   filterAndSortStocks,
   getEffectiveDividendYield,
   getEffectiveMarketCap,
@@ -150,7 +150,8 @@ export default function App() {
       tab === 'active' &&
       (sortField === 'graduatedDate' ||
         sortField === 'postGradReturn' ||
-        sortField === 'remainingDays')
+        sortField === 'remainingDays' ||
+        sortField === 'daysSinceGraduation')
     ) {
       setSortField('marketCap');
       setSortDirection('desc');
@@ -256,7 +257,7 @@ export default function App() {
             '業種',
             '卒業日',
             '在籍日数',
-            '追跡残日数',
+            '卒業後日数',
             '卒業時株価',
             '現在値',
             '卒業後騰落率%',
@@ -295,7 +296,7 @@ export default function App() {
           s.industry,
           s.graduatedDate ?? '',
           s.daysStayedAtGraduation ?? s.daysStayed,
-          computeRemainingTrackingDays(s, referenceDate) ?? '',
+          computeDaysSinceGraduation(s, referenceDate) ?? '',
           s.graduationPrice ?? '',
           s.yahoo?.price ?? '',
           computePostGraduationReturn(s)?.toFixed(2) ?? '',

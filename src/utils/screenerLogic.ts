@@ -153,6 +153,11 @@ export function computeRemainingTrackingDays(stock: StockRecord, referenceDate: 
   return Math.max(0, ALUMNI_TRACKING_DAYS - elapsed);
 }
 
+export function computeDaysSinceGraduation(stock: StockRecord, referenceDate: string): number | null {
+  if (!stock.graduatedDate) return null;
+  return computeDaysBetween(stock.graduatedDate, referenceDate) + 1;
+}
+
 export function compute6mReturnPct(stock: StockRecord): number | null {
   const pts = stock.yahoo?.chart6m;
   if (!pts || pts.length < 2) return null;
@@ -447,6 +452,10 @@ export function filterAndSortStocks(
       case 'remainingDays':
         va = computeRemainingTrackingDays(a, referenceDate);
         vb = computeRemainingTrackingDays(b, referenceDate);
+        break;
+      case 'daysSinceGraduation':
+        va = computeDaysSinceGraduation(a, referenceDate);
+        vb = computeDaysSinceGraduation(b, referenceDate);
         break;
     }
 

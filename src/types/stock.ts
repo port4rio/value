@@ -107,7 +107,8 @@ export type SortField =
   | 'name'
   | 'graduatedDate'
   | 'postGradReturn'
-  | 'remainingDays';
+  | 'remainingDays'
+  | 'daysSinceGraduation';
 
 export type SortDirection = 'asc' | 'desc';
 

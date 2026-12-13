@@ -3,20 +3,22 @@ import path from 'node:path';
 import { GoogleGenAI, Type } from '@google/genai';
 import type { StockAiDiagnosis } from '../src/types/stock';
 import {
-  AI_FREE_TIER_INTERVAL_MS,
-  AI_MODEL_PRIORITY,
+  AI_MODEL_POLICIES,
   buildDiagnosisPrompt,
+  countDiagnosesByModelOnJstDate,
   isValidCachedDiagnosis,
   parseDiagnosisJson,
+  type AiModelPolicy,
   type StockDiagnosisInput,
 } from '../src/utils/aiDiagnosis';
+import { getJstDateString } from '../src/utils/screenerLogic';
 
 export const AI_CACHE_FILE_PATH = path.resolve(
   process.cwd(),
   'public/data/ai-diagnoses.json',
 );
 
-const MODEL_CANDIDATES = AI_MODEL_PRIORITY;
+const MODEL_POLICIES = AI_MODEL_POLICIES;
 
 const DIAGNOSIS_RESPONSE_SCHEMA = {
   type: Type.OBJECT,
@@ -133,11 +135,37 @@ function sleep(ms: number): Promise<void> {
 }
 
 let rateLimitChain: Promise<void> = Promise.resolve();
-let lastGeminiRequestStartedAt = 0;
+const lastRequestAtByModel = new Map<string, number>();
+const dailyUsageByDateAndModel = new Map<string, number>();
+const consecutive429ByDateAndModel = new Map<string, number>();
 
-async function waitForGeminiRateLimit(
-  intervalMs = AI_FREE_TIER_INTERVAL_MS,
-): Promise<void> {
+function getDailyUsageCount(model: string, jstDate: string): number {
+  const key = `${jstDate}:${model}`;
+  let current = dailyUsageByDateAndModel.get(key);
+  if (current == null) {
+    current = countDiagnosesByModelOnJstDate(getAllCachedDiagnoses(), model, jstDate);
+    dailyUsageByDateAndModel.set(key, current);
+  }
+  return current;
+}
+
+function reserveDailySlot(policy: AiModelPolicy, jstDate: string): boolean {
+  if (policy.dailyLimit == null) return true;
+  const key = `${jstDate}:${policy.model}`;
+  const current = getDailyUsageCount(policy.model, jstDate);
+  if (current >= policy.dailyLimit) {
+    return false;
+  }
+  dailyUsageByDateAndModel.set(key, current + 1);
+  return true;
+}
+
+function markModelExhaustedForToday(policy: AiModelPolicy, jstDate: string): void {
+  if (policy.dailyLimit == null) return;
+  dailyUsageByDateAndModel.set(`${jstDate}:${policy.model}`, policy.dailyLimit);
+}
+
+async function waitForModelRateLimit(policy: AiModelPolicy): Promise<void> {
   const prev = rateLimitChain;
   let release!: () => void;
   rateLimitChain = new Promise<void>((resolve) => {
@@ -145,12 +173,12 @@ async function waitForGeminiRateLimit(
   });
   await prev;
   try {
-    const now = Date.now();
-    const elapsed = now - lastGeminiRequestStartedAt;
-    if (lastGeminiRequestStartedAt > 0 && elapsed < intervalMs) {
-      await sleep(intervalMs - elapsed);
+    const lastAt = lastRequestAtByModel.get(policy.model) ?? 0;
+    const elapsed = Date.now() - lastAt;
+    if (lastAt > 0 && elapsed < policy.intervalMs) {
+      await sleep(policy.intervalMs - elapsed);
     }
-    lastGeminiRequestStartedAt = Date.now();
+    lastRequestAtByModel.set(policy.model, Date.now());
   } finally {
     release();
   }
@@ -164,12 +192,12 @@ function extractHttpStatus(err: unknown): number | undefined {
 
 async function callModelPaced(
   ai: GoogleGenAI,
-  model: string,
+  policy: AiModelPolicy,
   prompt: string,
 ): Promise<{ text: string; modelUsed: string }> {
-  await waitForGeminiRateLimit();
+  await waitForModelRateLimit(policy);
   const response = await ai.models.generateContent({
-    model,
+    model: policy.model,
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -178,9 +206,9 @@ async function callModelPaced(
   });
   const text = response.text;
   if (!text || !text.trim()) {
-    throw new Error(`Model ${model} returned an empty response.`);
+    throw new Error(`Model ${policy.model} returned an empty response.`);
   }
-  return { text, modelUsed: model };
+  return { text, modelUsed: policy.model };
 }
 
 export async function generateStockDiagnosis(
@@ -207,10 +235,18 @@ export async function generateStockDiagnosis(
     const prompt = buildDiagnosisPrompt(input);
     const errors: string[] = [];
 
-    for (let i = 0; i < MODEL_CANDIDATES.length; i++) {
-      const model = MODEL_CANDIDATES[i];
+    const jstDate = getJstDateString();
+
+    for (let i = 0; i < MODEL_POLICIES.length; i++) {
+      const policy = MODEL_POLICIES[i];
+      if (!reserveDailySlot(policy, jstDate)) {
+        errors.push(`${policy.model}: daily RPD limit (${policy.dailyLimit}) reached`);
+        continue;
+      }
+
       try {
-        const { text, modelUsed } = await callModelPaced(ai, model, prompt);
+        const { text, modelUsed } = await callModelPaced(ai, policy, prompt);
+        consecutive429ByDateAndModel.set(`${jstDate}:${policy.model}`, 0);
         const fields = parseDiagnosisJson(text);
         const result: StockAiDiagnosis = {
           code: input.code,
@@ -223,7 +259,7 @@ export async function generateStockDiagnosis(
         return result;
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
-        errors.push(`${model}: ${msg}`);
+        errors.push(`${policy.model}: ${msg}`);
         const status = extractHttpStatus(err);
         if (status === 400 || status === 403) {
           if (msg.includes('API_KEY_INVALID') || msg.includes('PERMISSION_DENIED')) {
@@ -233,9 +269,22 @@ export async function generateStockDiagnosis(
             );
           }
         }
-        const nextModel = MODEL_CANDIDATES[i + 1];
-        if (nextModel) {
-          console.warn(`[Gemini] ${input.code} ${model} failed (${msg}); retrying with ${nextModel} after 4.3s pacing.`);
+        if (status === 429 && policy.dailyLimit != null) {
+          const streakKey = `${jstDate}:${policy.model}`;
+          const streak = (consecutive429ByDateAndModel.get(streakKey) ?? 0) + 1;
+          consecutive429ByDateAndModel.set(streakKey, streak);
+          if (/per[_\s-]?day|daily|rpd|quota/i.test(msg) || streak >= 2) {
+            markModelExhaustedForToday(policy, jstDate);
+            console.warn(
+              `[Gemini] ${policy.model} reached daily quota; switching remaining requests to next model.`,
+            );
+          }
+        }
+        const nextPolicy = MODEL_POLICIES[i + 1];
+        if (nextPolicy) {
+          console.warn(
+            `[Gemini] ${input.code} ${policy.model} failed (${msg}); retrying with ${nextPolicy.model}.`,
+          );
         }
       }
     }

@@ -1,7 +1,41 @@
 import type { StockAiDiagnosis, StockRecord } from '../types/stock';
+import { getJstDateString } from './screenerLogic';
+
+export interface AiModelPolicy {
+  model: string;
+  intervalMs: number;
+  dailyLimit: number | null;
+}
 
 export const AI_FREE_TIER_INTERVAL_MS = 4300;
+export const AI_HYDROGEN_INTERVAL_MS = 12_000;
+export const AI_HYDROGEN_DAILY_LIMIT = 20;
+
+export const AI_MODEL_POLICIES: readonly AiModelPolicy[] = [
+  {
+    model: 'gemini-4-hydrogen',
+    intervalMs: AI_HYDROGEN_INTERVAL_MS,
+    dailyLimit: AI_HYDROGEN_DAILY_LIMIT,
+  },
+  {
+    model: 'gemini-3.5-flash-lite',
+    intervalMs: AI_FREE_TIER_INTERVAL_MS,
+    dailyLimit: null,
+  },
+  {
+    model: 'gemini-3.1-flash-lite',
+    intervalMs: AI_FREE_TIER_INTERVAL_MS,
+    dailyLimit: null,
+  },
+  {
+    model: 'gemini-3.1-flash-lite-preview',
+    intervalMs: AI_FREE_TIER_INTERVAL_MS,
+    dailyLimit: null,
+  },
+];
+
 export const AI_MODEL_PRIORITY = [
+  'gemini-4-hydrogen',
   'gemini-3.5-flash-lite',
   'gemini-3.1-flash-lite',
   'gemini-3.1-flash-lite-preview',
@@ -121,9 +155,27 @@ export function parseDiagnosisJson(rawText: string): ParsedDiagnosisFields {
 }
 
 export function formatModelBadge(modelUsed: string): string {
+  if (modelUsed.includes('4-hydrogen')) return 'gemini 4 hydrogen';
   if (modelUsed.includes('3.5')) return 'gemini 3.5';
   if (modelUsed.includes('3.1')) return 'gemini 3.1';
   return modelUsed.replace(/-preview$/, '');
+}
+
+export function countDiagnosesByModelOnJstDate(
+  diagnoses: Record<string, StockAiDiagnosis>,
+  model: string,
+  jstDate: string = getJstDateString(),
+): number {
+  let count = 0;
+  for (const diag of Object.values(diagnoses)) {
+    if (diag.modelUsed !== model || !diag.generatedAt) continue;
+    const parsed = new Date(diag.generatedAt);
+    if (Number.isNaN(parsed.getTime())) continue;
+    if (getJstDateString(parsed) === jstDate) {
+      count += 1;
+    }
+  }
+  return count;
 }
 
 export function isValidCachedDiagnosis(

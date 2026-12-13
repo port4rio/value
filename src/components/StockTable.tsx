@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown, TrendingUp } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import type { SortDirection, SortField, StockRecord } from '../types/stock';
 import {
   computeTopMetricRanks,
@@ -160,7 +160,7 @@ export function StockTable({
   return (
     <div className="flex-1 min-h-0 flex flex-col bg-[#0c1913]">
       <div className="flex-1 min-h-0 overflow-auto table-scroll">
-        <table className="w-full border-separate border-spacing-0 text-xs">
+        <table className="w-full border-separate border-spacing-0 text-sm">
           <thead>
             <tr className="h-9">
               <th className="sticky top-0 left-0 z-30 bg-[#12261c] border-b border-[#214233] w-[52px] min-w-[52px] max-w-[52px] px-1.5 text-left whitespace-nowrap">
@@ -227,9 +227,6 @@ export function StockTable({
               >
                 ※
               </th>
-              <th className="sticky top-0 z-20 bg-[#12261c] border-b border-[#214233] px-2.5 text-center text-[11px] font-semibold text-[#8fb09f] whitespace-nowrap">
-                6M
-              </th>
             </tr>
           </thead>
           <tbody className="[&_td]:border-b [&_td]:border-[#173024]">
@@ -251,7 +248,7 @@ export function StockTable({
                   key={stock.code}
                   className="h-[42px] hover:bg-[#142a1f] transition-colors group"
                 >
-                  <td className="sticky left-0 z-10 bg-[#0c1913] group-hover:bg-[#142a1f] w-[52px] min-w-[52px] max-w-[52px] px-1.5 font-mono text-xs font-medium whitespace-nowrap transition-colors">
+                  <td className="sticky left-0 z-10 bg-[#0c1913] group-hover:bg-[#142a1f] w-[52px] min-w-[52px] max-w-[52px] px-1.5 font-mono text-[13px] font-medium whitespace-nowrap transition-colors">
                     <button
                       type="button"
                       onClick={() => onSelectStock(stock)}
@@ -265,7 +262,7 @@ export function StockTable({
                       type="button"
                       onClick={() => onSelectStock(stock)}
                       title={`${stock.rawName} (${stock.market} · ${stock.industry})`}
-                      className="block w-full max-w-[96px] font-medium text-[#f1f5f9] hover:text-[#bef264] truncate text-left cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#84cc16] rounded"
+                      className="block w-full max-w-[96px] text-xs font-medium text-[#f1f5f9] hover:text-[#bef264] truncate text-left cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#84cc16] rounded"
                     >
                       {stock.name}
                     </button>
@@ -279,7 +276,7 @@ export function StockTable({
                   >
                     {stock.daysStayed}日
                   </td>
-                  <td className="px-2.5 text-right font-mono whitespace-nowrap font-semibold text-[#f8fafc]">
+                  <td className="px-2.5 text-right font-mono whitespace-nowrap font-normal text-[#f8fafc]">
                     {price != null ? `¥${price.toLocaleString('ja-JP')}` : '-'}
                   </td>
                   <td
@@ -416,23 +413,13 @@ export function StockTable({
                     {deviations.length > 0 ? (
                       <span
                         title={`Yahoo最新値で基準外: ${deviations.join(' / ')}`}
-                        className="text-[11px] font-medium text-[#fbbf24]"
+                        className="text-xs font-medium text-[#fbbf24]"
                       >
                         基準外
                       </span>
                     ) : (
-                      <span className="text-[11px] text-[#456656]">-</span>
+                      <span className="text-xs text-[#456656]">-</span>
                     )}
-                  </td>
-                  <td className="px-2.5 text-center whitespace-nowrap">
-                    <button
-                      type="button"
-                      onClick={() => onSelectStock(stock)}
-                      aria-label={`${stock.name} (${stock.code}) の6か月株価チャートを開く`}
-                      className="inline-flex items-center justify-center w-7 h-7 rounded text-[#7ea18f] hover:text-[#bef264] hover:bg-[#193527] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#84cc16]"
-                    >
-                      <TrendingUp className="w-3.5 h-3.5" />
-                    </button>
                   </td>
                 </tr>
               );
