@@ -4,9 +4,13 @@ import { CriteriaView } from './components/CriteriaView';
 import { DailyHistoryView } from './components/DailyHistoryView';
 import { FilterToolbar, type ViewMode } from './components/FilterToolbar';
 import { StockCardsView } from './components/StockCardsView';
-import { StockDetailDrawer } from './components/StockDetailDrawer';
+import {
+  resetStaticDiagnosesBundleCache,
+  StockDetailDrawer,
+} from './components/StockDetailDrawer';
 import { StockTable } from './components/StockTable';
 import { TopBar } from './components/TopBar';
+import { mergeDiagnosisRecords } from './utils/aiDiagnosis';
 import type {
   AlumniDatabase,
   ChartPoint,
@@ -49,9 +53,12 @@ export default function App() {
   const loadData = useCallback(async (forceNoCache = false) => {
     setLoading(true);
     setError(null);
-    const fetchOpts: RequestInit | undefined = forceNoCache
-      ? { cache: 'no-store' }
-      : undefined;
+    if (forceNoCache) {
+      resetStaticDiagnosesBundleCache();
+    }
+    const fetchOpts: RequestInit = {
+      cache: forceNoCache ? 'no-store' : 'no-cache',
+    };
     try {
       const healthRes = await fetch('./api/health', fetchOpts).catch(() => null);
       const hasBackend = Boolean(healthRes && healthRes.ok);
@@ -82,7 +89,8 @@ export default function App() {
         const localRaw = window.localStorage.getItem(DIAGNOSIS_LOCAL_KEY);
         if (localRaw) {
           const localDiags = JSON.parse(localRaw) as Record<string, StockAiDiagnosis>;
-          mergedDiags = { ...mergedDiags, ...localDiags };
+          mergedDiags = mergeDiagnosisRecords(mergedDiags, localDiags);
+          window.localStorage.setItem(DIAGNOSIS_LOCAL_KEY, JSON.stringify(mergedDiags));
         }
       } catch {
         // Ignore storage errors
@@ -490,6 +498,7 @@ export default function App() {
       <StockDetailDrawer
         stock={selectedStock}
         ranks={selectedStock?.status === 'alumni' ? alumniRanks : activeRanks}
+        bundleDiagnosis={selectedStock ? (diagnosesByCode[selectedStock.code] ?? null) : null}
         referenceDate={referenceDate}
         serverAvailable={serverAvailable}
         onClose={() => setSelectedCode(null)}

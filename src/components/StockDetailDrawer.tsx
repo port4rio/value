@@ -16,6 +16,7 @@ import {
   buildChatGptConsultUrl,
   formatModelBadge,
   isValidCachedDiagnosis,
+  pickNewerDiagnosis,
   stockToDiagnosisInput,
 } from '../utils/aiDiagnosis';
 import {
@@ -36,6 +37,7 @@ import { RevenueMiniBars } from './RevenueMiniBars';
 interface StockDetailDrawerProps {
   stock: StockRecord | null;
   ranks: StockMetricRanks;
+  bundleDiagnosis?: StockAiDiagnosis | null;
   referenceDate: string;
   serverAvailable: boolean;
   onClose: () => void;
@@ -46,6 +48,11 @@ interface StockDetailDrawerProps {
 const LOCAL_STORAGE_KEY = 'value_alumni_ai_diagnoses_v1';
 const memoryDiagnosisCache = new Map<string, StockAiDiagnosis>();
 let staticBundlePromise: Promise<Record<string, StockAiDiagnosis>> | null = null;
+
+export function resetStaticDiagnosesBundleCache(): void {
+  staticBundlePromise = null;
+  memoryDiagnosisCache.clear();
+}
 
 function readLocalDiagnosis(code: string): StockAiDiagnosis | null {
   const mem = memoryDiagnosisCache.get(code);
@@ -79,7 +86,7 @@ function writeLocalDiagnosis(item: StockAiDiagnosis): void {
 
 async function loadStaticDiagnosesBundle(): Promise<Record<string, StockAiDiagnosis>> {
   if (!staticBundlePromise) {
-    staticBundlePromise = fetch('./data/ai-diagnoses.json')
+    staticBundlePromise = fetch('./data/ai-diagnoses.json', { cache: 'no-cache' })
       .then((res) => (res.ok ? (res.json() as Promise<Record<string, StockAiDiagnosis>>) : {}))
       .catch(() => ({}));
   }
@@ -271,6 +278,7 @@ function InteractivePriceChart({
 export function StockDetailDrawer({
   stock,
   ranks,
+  bundleDiagnosis,
   referenceDate,
   serverAvailable,
   onClose,
@@ -292,22 +300,39 @@ export function StockDetailDrawer({
       setDiagnosisError(null);
 
       const local = readLocalDiagnosis(targetStock.code);
-      if (local) {
-        setDiagnosis(local);
-        setDiagnosisLoading(false);
-        onDiagnosisLoaded?.(local);
-        return;
+      const validBundleProp = isValidCachedDiagnosis(bundleDiagnosis, targetStock.code)
+        ? bundleDiagnosis
+        : null;
+
+      if (validBundleProp) {
+        const best = pickNewerDiagnosis(local, validBundleProp);
+        if (best) {
+          if (!local || best.generatedAt !== local.generatedAt || best.modelUsed !== local.modelUsed) {
+            writeLocalDiagnosis(best);
+          }
+          setDiagnosis(best);
+          setDiagnosisLoading(false);
+          onDiagnosisLoaded?.(best);
+          return;
+        }
       }
 
       setDiagnosisLoading(true);
       const bundle = await loadStaticDiagnosesBundle();
       if (controller.signal.aborted) return;
-      const staticEntry = bundle?.[targetStock.code];
-      if (isValidCachedDiagnosis(staticEntry, targetStock.code)) {
-        writeLocalDiagnosis(staticEntry);
-        setDiagnosis(staticEntry);
+      const rawStaticEntry = bundle?.[targetStock.code];
+      const validStatic = isValidCachedDiagnosis(rawStaticEntry, targetStock.code)
+        ? rawStaticEntry
+        : null;
+      const best = pickNewerDiagnosis(local, validStatic);
+
+      if (best) {
+        if (!local || best.generatedAt !== local.generatedAt || best.modelUsed !== local.modelUsed) {
+          writeLocalDiagnosis(best);
+        }
+        setDiagnosis(best);
         setDiagnosisLoading(false);
-        onDiagnosisLoaded?.(staticEntry);
+        onDiagnosisLoaded?.(best);
         return;
       }
 
@@ -350,7 +375,7 @@ export function StockDetailDrawer({
         }
       }
     },
-    [serverAvailable, onDiagnosisLoaded],
+    [serverAvailable, bundleDiagnosis, onDiagnosisLoaded],
   );
 
   useEffect(() => {

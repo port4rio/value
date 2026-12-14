@@ -195,6 +195,33 @@ export function isValidCachedDiagnosis(
   );
 }
 
+export function pickNewerDiagnosis(
+  current: StockAiDiagnosis | null | undefined,
+  candidate: StockAiDiagnosis | null | undefined,
+): StockAiDiagnosis | null {
+  if (!current) return candidate ?? null;
+  if (!candidate) return current;
+  const currentTs = current.generatedAt ? Date.parse(current.generatedAt) : Number.NaN;
+  const candidateTs = candidate.generatedAt ? Date.parse(candidate.generatedAt) : Number.NaN;
+  if (Number.isNaN(currentTs)) return candidate;
+  if (Number.isNaN(candidateTs)) return current;
+  return candidateTs >= currentTs ? candidate : current;
+}
+
+export function mergeDiagnosisRecords(
+  primary: Record<string, StockAiDiagnosis>,
+  secondary: Record<string, StockAiDiagnosis>,
+): Record<string, StockAiDiagnosis> {
+  const merged: Record<string, StockAiDiagnosis> = { ...primary };
+  for (const [code, candidate] of Object.entries(secondary)) {
+    const winner = pickNewerDiagnosis(merged[code], candidate);
+    if (winner) {
+      merged[code] = winner;
+    }
+  }
+  return merged;
+}
+
 export function buildChatGptConsultUrl(
   stock: StockRecord,
   diagnosis: StockAiDiagnosis,

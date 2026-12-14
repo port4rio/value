@@ -13,7 +13,9 @@ import {
   isDiagnosisStale,
   isJstSaturday,
   isValidCachedDiagnosis,
+  mergeDiagnosisRecords,
   parseDiagnosisJson,
+  pickNewerDiagnosis,
   selectCodesForAiDiagnosis,
 } from './aiDiagnosis';
 import type { StockAiDiagnosis, StockRecord } from '../types/stock';
@@ -239,4 +241,34 @@ test('tiered free-tier pacing prioritizes Gemini 4 Hydrogen (12s, 20 RPD), then 
     countDiagnosesByModelOnJstDate(sampleDiagnoses, 'gemini-4-hydrogen', '2026-12-13'),
     1,
   );
+});
+
+test('pickNewerDiagnosis and mergeDiagnosisRecords prefer newer generatedAt over stale cache', () => {
+  const stale31: StockAiDiagnosis = {
+    code: '4540',
+    business_summary: 'old summary',
+    undervalued_reason: 'old reason',
+    dividend_sustainability: 'old div',
+    revaluation_scenario: 'old rev',
+    max_risk: 'old risk',
+    modelUsed: 'gemini-3.1-flash-lite',
+    generatedAt: '2026-12-11T00:00:00.000Z',
+  };
+  const fresh4h: StockAiDiagnosis = {
+    code: '4540',
+    business_summary: 'new summary',
+    undervalued_reason: 'new reason',
+    dividend_sustainability: 'new div',
+    revaluation_scenario: 'new rev',
+    max_risk: 'new risk',
+    modelUsed: 'gemini-4-hydrogen',
+    generatedAt: '2026-12-14T10:00:00.000Z',
+  };
+
+  assert.equal(pickNewerDiagnosis(stale31, fresh4h)?.modelUsed, 'gemini-4-hydrogen');
+  assert.equal(pickNewerDiagnosis(fresh4h, stale31)?.modelUsed, 'gemini-4-hydrogen');
+
+  const merged = mergeDiagnosisRecords({ '4540': fresh4h }, { '4540': stale31 });
+  assert.equal(merged['4540'].modelUsed, 'gemini-4-hydrogen');
+  assert.equal(merged['4540'].business_summary, 'new summary');
 });
