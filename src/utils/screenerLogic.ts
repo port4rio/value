@@ -528,3 +528,107 @@ export function getLimeRankColor(rank: number | undefined): string | undefined {
   return LIME_GRADIENT_COLORS[rank];
 }
 
+export interface StockMetricRanks {
+  postGradReturn: Record<string, number>;
+  marketCap: Record<string, number>;
+  dividendYield: Record<string, number>;
+  pbr: Record<string, number>;
+  roe: Record<string, number>;
+  equityRatio: Record<string, number>;
+  payoutRatio: Record<string, number>;
+  forecastDoe: Record<string, number>;
+  epsCagr3y: Record<string, number>;
+  oiCagr3y: Record<string, number>;
+}
+
+export const LIME_RANK_CLASSES = [
+  'text-[#a3e635] font-semibold',
+  'text-[#a8e543] font-semibold',
+  'text-[#ade451] font-semibold',
+  'text-[#b2e260] font-medium',
+  'text-[#b6e16f] font-medium',
+  'text-[#bae07e] font-medium',
+  'text-[#bedf8c] font-medium',
+  'text-[#c1de9b] font-medium',
+  'text-[#c4ddaa]',
+  'text-[#c5dcb8]',
+  'text-[#c6dbc5]',
+  'text-[#c7dac8]',
+] as const;
+
+export function getMetricRankClass(
+  rank: number | undefined,
+  fallback: string,
+): string {
+  if (rank == null || rank < 0 || rank >= LIME_RANK_CLASSES.length) {
+    return fallback;
+  }
+  return LIME_RANK_CLASSES[rank];
+}
+
+export function computeStockMetricRanks(stocks: StockRecord[]): StockMetricRanks {
+  return {
+    postGradReturn: computeTopMetricRanks(
+      stocks,
+      computePostGraduationReturn,
+      'desc',
+      TOP_HIGHLIGHT_COUNT,
+    ),
+    marketCap: computeTopMetricRanks(
+      stocks,
+      getEffectiveMarketCap,
+      'desc',
+      TOP_HIGHLIGHT_COUNT,
+    ),
+    dividendYield: computeTopMetricRanks(
+      stocks,
+      getEffectiveDividendYield,
+      'desc',
+      TOP_HIGHLIGHT_COUNT,
+    ),
+    pbr: computeTopMetricRanks(
+      stocks,
+      getEffectivePbr,
+      'asc',
+      TOP_HIGHLIGHT_COUNT,
+      true,
+    ),
+    roe: computeTopMetricRanks(
+      stocks,
+      getEffectiveRoe,
+      'desc',
+      TOP_HIGHLIGHT_COUNT,
+    ),
+    equityRatio: computeTopMetricRanks(
+      stocks,
+      (s) => s.edinet.equityRatio,
+      'desc',
+      TOP_HIGHLIGHT_COUNT,
+    ),
+    payoutRatio: computeTopMetricRanks(
+      stocks,
+      (s) => s.edinet.payoutRatio,
+      'desc',
+      TOP_HIGHLIGHT_COUNT,
+    ),
+    forecastDoe: computeTopMetricRanks(
+      stocks,
+      (s) => s.edinet.forecastDoe,
+      'desc',
+      TOP_HIGHLIGHT_COUNT,
+    ),
+    epsCagr3y: computeTopMetricRanks(
+      stocks,
+      (s) => s.edinet.epsCagr3y,
+      'desc',
+      TOP_HIGHLIGHT_COUNT,
+    ),
+    oiCagr3y: computeTopMetricRanks(
+      stocks,
+      (s) => s.edinet.oiCagr3y,
+      'desc',
+      TOP_HIGHLIGHT_COUNT,
+    ),
+  };
+}
+

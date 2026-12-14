@@ -5,6 +5,12 @@ on:
   # - Weekdays 16:00 JST (07:00 UTC -> 0 7 * * MON-FRI)
   # - Saturday 09:00 JST (00:00 UTC -> 0 0 * * SAT)
   workflow_dispatch:
+    inputs:
+      ai_codes:
+        description: '特定の銘柄コードのみAI診断を再作成（カンマ区切り例: 4540,9101。空欄なら通常スケジュール＋未作成補完）'
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   group: daily-update-deploy
@@ -39,10 +45,16 @@ jobs:
       - name: Run EDINET DB & yahoo-finance2 daily update
         run: npm run update-data
 
-      - name: Run scheduled AI diagnosis update (new entrants / Saturday >=6d refresh)
+      - name: Run scheduled AI diagnosis update (targeted / new & missing / Saturday >=6d refresh)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: npm run update-ai
+          AI_CODES: ${{ inputs.ai_codes }}
+        run: |
+          if [ -n "${AI_CODES// /}" ]; then
+            npm run update-ai -- --codes="${AI_CODES}"
+          else
+            npm run update-ai -- --include-missing
+          fi
 
       - name: Commit updated daily snapshot
         run: |

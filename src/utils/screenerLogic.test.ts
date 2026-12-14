@@ -6,11 +6,13 @@ import {
   computeDaysSinceGraduation,
   computePostGraduationReturn,
   computeRemainingTrackingDays,
+  computeStockMetricRanks,
   computeTopMetricRanks,
   detectThresholdDeviation,
   EDINET_SCREENER_URL,
   filterAndSortStocks,
   getLimeRankColor,
+  getMetricRankClass,
   LIME_GRADIENT_COLORS,
   parseRevenueHistory,
   reconcileDailySnapshot,
@@ -237,5 +239,11 @@ test('computeTopMetricRanks ranks top 12 desc/asc and maps lime gradient colors'
   assert.equal(getLimeRankColor(0), LIME_GRADIENT_COLORS[0]);
   assert.equal(getLimeRankColor(11), LIME_GRADIENT_COLORS[11]);
   assert.equal(getLimeRankColor(12), undefined);
+
+  const fullRanks = computeStockMetricRanks(stocks);
+  assert.equal(fullRanks.pbr['1000'], 0);
+  assert.equal(fullRanks.pbr['1014'], undefined);
+  assert.equal(getMetricRankClass(fullRanks.pbr['1014'], 'text-[#e6efe9]'), 'text-[#e6efe9]');
+  assert.match(getMetricRankClass(fullRanks.pbr['1000'], 'text-[#e6efe9]'), /#a3e635/);
 });
 

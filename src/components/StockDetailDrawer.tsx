@@ -28,11 +28,14 @@ import {
   getEffectiveMarketCap,
   getEffectivePbr,
   getEffectiveRoe,
+  getMetricRankClass,
+  type StockMetricRanks,
 } from '../utils/screenerLogic';
 import { RevenueMiniBars } from './RevenueMiniBars';
 
 interface StockDetailDrawerProps {
   stock: StockRecord | null;
+  ranks: StockMetricRanks;
   referenceDate: string;
   serverAvailable: boolean;
   onClose: () => void;
@@ -267,6 +270,7 @@ function InteractivePriceChart({
 
 export function StockDetailDrawer({
   stock,
+  ranks,
   referenceDate,
   serverAvailable,
   onClose,
@@ -386,6 +390,10 @@ export function StockDetailDrawer({
   const roe = getEffectiveRoe(stock);
   const mcap = getEffectiveMarketCap(stock);
 
+  const isDivBelow = divYield != null && divYield < 3.0;
+  const isPbrAbove = pbr != null && pbr > 1.2;
+  const isRoeBelow = roe != null && roe < 8.0;
+
   const chartPoints = stock.yahoo?.chart6m ?? [];
   const dateRangeLabel =
     chartPoints.length >= 2
@@ -491,25 +499,57 @@ export function StockDetailDrawer({
             <div className="grid grid-cols-5 divide-x divide-[#152a20] text-center py-1">
               <div className="px-0.5">
                 <div className="text-[10px] text-[#7ea18f]">配当</div>
-                <div className="text-xs font-mono font-semibold text-[#e6efe9] mt-0.5">
+                <div
+                  className={`text-xs font-mono mt-0.5 ${
+                    isDivBelow
+                      ? 'text-[#fbbf24] font-semibold'
+                      : getMetricRankClass(
+                          ranks.dividendYield[stock.code],
+                          'text-[#e6efe9] font-semibold',
+                        )
+                  }`}
+                >
                   {divYield != null ? `${divYield.toFixed(2)}%` : '-'}
                 </div>
               </div>
               <div className="px-0.5">
                 <div className="text-[10px] text-[#7ea18f]">PBR</div>
-                <div className="text-xs font-mono font-semibold text-[#e6efe9] mt-0.5">
+                <div
+                  className={`text-xs font-mono mt-0.5 ${
+                    isPbrAbove
+                      ? 'text-[#fbbf24] font-semibold'
+                      : getMetricRankClass(
+                          ranks.pbr[stock.code],
+                          'text-[#e6efe9] font-semibold',
+                        )
+                  }`}
+                >
                   {pbr != null ? `${pbr.toFixed(2)}倍` : '-'}
                 </div>
               </div>
               <div className="px-0.5">
                 <div className="text-[10px] text-[#7ea18f]">ROE</div>
-                <div className="text-xs font-mono font-semibold text-[#e6efe9] mt-0.5">
+                <div
+                  className={`text-xs font-mono mt-0.5 ${
+                    isRoeBelow
+                      ? 'text-[#fbbf24] font-semibold'
+                      : getMetricRankClass(
+                          ranks.roe[stock.code],
+                          'text-[#e6efe9] font-semibold',
+                        )
+                  }`}
+                >
                   {roe != null ? `${roe.toFixed(1)}%` : '-'}
                 </div>
               </div>
               <div className="px-0.5">
                 <div className="text-[10px] text-[#7ea18f]">自己資本</div>
-                <div className="text-xs font-mono font-semibold text-[#e6efe9] mt-0.5">
+                <div
+                  className={`text-xs font-mono mt-0.5 ${getMetricRankClass(
+                    ranks.equityRatio[stock.code],
+                    'text-[#e6efe9] font-semibold',
+                  )}`}
+                >
                   {stock.edinet.equityRatio != null
                     ? `${stock.edinet.equityRatio.toFixed(1)}%`
                     : '-'}
@@ -517,7 +557,12 @@ export function StockDetailDrawer({
               </div>
               <div className="px-0.5">
                 <div className="text-[10px] text-[#7ea18f]">予想DOE</div>
-                <div className="text-xs font-mono font-semibold text-[#e6efe9] mt-0.5">
+                <div
+                  className={`text-xs font-mono mt-0.5 ${getMetricRankClass(
+                    ranks.forecastDoe[stock.code],
+                    'text-[#e6efe9] font-semibold',
+                  )}`}
+                >
                   {stock.edinet.forecastDoe != null
                     ? `${stock.edinet.forecastDoe.toFixed(1)}%`
                     : '-'}
@@ -528,13 +573,23 @@ export function StockDetailDrawer({
             <div className="grid grid-cols-5 divide-x divide-[#152a20] text-center py-1">
               <div className="px-0.5">
                 <div className="text-[10px] text-[#7ea18f]">時価総額</div>
-                <div className="text-xs font-mono font-semibold text-[#bef264] mt-0.5">
+                <div
+                  className={`text-xs font-mono mt-0.5 ${getMetricRankClass(
+                    ranks.marketCap[stock.code],
+                    'text-[#e6efe9] font-semibold',
+                  )}`}
+                >
                   {formatMarketCapOku(mcap)}
                 </div>
               </div>
               <div className="px-0.5">
                 <div className="text-[10px] text-[#7ea18f]">配当性向</div>
-                <div className="text-xs font-mono font-semibold text-[#e6efe9] mt-0.5">
+                <div
+                  className={`text-xs font-mono mt-0.5 ${getMetricRankClass(
+                    ranks.payoutRatio[stock.code],
+                    'text-[#e6efe9] font-semibold',
+                  )}`}
+                >
                   {stock.edinet.payoutRatio != null
                     ? `${stock.edinet.payoutRatio.toFixed(1)}%`
                     : '-'}
@@ -542,7 +597,16 @@ export function StockDetailDrawer({
               </div>
               <div className="px-0.5">
                 <div className="text-[10px] text-[#7ea18f]">EPS成長</div>
-                <div className="text-xs font-mono font-semibold text-[#e6efe9] mt-0.5">
+                <div
+                  className={`text-xs font-mono mt-0.5 ${
+                    (stock.edinet.epsCagr3y ?? 0) < 0
+                      ? 'text-[#fb7185] font-semibold'
+                      : getMetricRankClass(
+                          ranks.epsCagr3y[stock.code],
+                          'text-[#e6efe9] font-semibold',
+                        )
+                  }`}
+                >
                   {stock.edinet.epsCagr3y != null
                     ? `${stock.edinet.epsCagr3y > 0 ? '+' : ''}${stock.edinet.epsCagr3y.toFixed(1)}%`
                     : '-'}
@@ -550,7 +614,16 @@ export function StockDetailDrawer({
               </div>
               <div className="px-0.5">
                 <div className="text-[10px] text-[#7ea18f]">営利成長</div>
-                <div className="text-xs font-mono font-semibold text-[#e6efe9] mt-0.5">
+                <div
+                  className={`text-xs font-mono mt-0.5 ${
+                    (stock.edinet.oiCagr3y ?? 0) < 0
+                      ? 'text-[#fb7185] font-semibold'
+                      : getMetricRankClass(
+                          ranks.oiCagr3y[stock.code],
+                          'text-[#e6efe9] font-semibold',
+                        )
+                  }`}
+                >
                   {stock.edinet.oiCagr3y != null
                     ? `${stock.edinet.oiCagr3y > 0 ? '+' : ''}${stock.edinet.oiCagr3y.toFixed(1)}%`
                     : '-'}
@@ -561,18 +634,21 @@ export function StockDetailDrawer({
                   {stock.status === 'alumni' ? '卒業後' : '6か月'}
                 </div>
                 <div
-                  className={`text-xs font-mono font-semibold mt-0.5 ${
+                  className={`text-xs font-mono mt-0.5 ${
                     stock.status === 'alumni'
-                      ? (postGradReturn ?? 0) > 0
-                        ? 'text-[#4ade80]'
-                        : (postGradReturn ?? 0) < 0
-                          ? 'text-[#fb7185]'
-                          : 'text-[#e6efe9]'
+                      ? (postGradReturn ?? 0) < 0
+                        ? 'text-[#fb7185] font-semibold'
+                        : getMetricRankClass(
+                            ranks.postGradReturn[stock.code],
+                            (postGradReturn ?? 0) > 0
+                              ? 'text-[#4ade80] font-semibold'
+                              : 'text-[#e6efe9] font-semibold',
+                          )
                       : (return6m ?? 0) > 0
-                        ? 'text-[#4ade80]'
+                        ? 'text-[#4ade80] font-semibold'
                         : (return6m ?? 0) < 0
-                          ? 'text-[#fb7185]'
-                          : 'text-[#e6efe9]'
+                          ? 'text-[#fb7185] font-semibold'
+                          : 'text-[#e6efe9] font-semibold'
                   }`}
                 >
                   {stock.status === 'alumni'

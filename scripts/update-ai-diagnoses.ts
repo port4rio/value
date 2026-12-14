@@ -40,7 +40,7 @@ async function main() {
   if (codesArg) {
     targetCodes = codesArg
       .split(',')
-      .map((c) => c.trim())
+      .map((c) => c.trim().toUpperCase())
       .filter((c) => Boolean(db.stocks[c]));
   } else {
     targetCodes = selectCodesForAiDiagnosis({

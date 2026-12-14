@@ -1,19 +1,20 @@
-import { useMemo } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import type { SortDirection, SortField, StockRecord } from '../types/stock';
 import {
-  computeTopMetricRanks,
   detectThresholdDeviation,
   formatMarketCapOku,
   getEffectiveDividendYield,
   getEffectiveMarketCap,
   getEffectivePbr,
   getEffectiveRoe,
+  getMetricRankClass,
+  type StockMetricRanks,
 } from '../utils/screenerLogic';
 import { RevenueMiniBars } from './RevenueMiniBars';
 
 interface StockTableProps {
   stocks: StockRecord[];
+  ranks: StockMetricRanks;
   sortField: SortField;
   sortDirection: SortDirection;
   onSort: (field: SortField) => void;
@@ -45,28 +46,6 @@ const METRIC_COLUMNS: ColDef[] = [
   { key: 'epsCagr3y', label: 'EPS成長', align: 'right', title: 'EPS CAGR 3年 (%)' },
   { key: 'oiCagr3y', label: '営利成長', align: 'right', title: '営業利益 CAGR 3年 (%)' },
 ];
-
-const LIME_RANK_CLASSES = [
-  'text-[#a3e635] font-semibold',
-  'text-[#a8e543] font-semibold',
-  'text-[#ade451] font-semibold',
-  'text-[#b2e260] font-medium',
-  'text-[#b6e16f] font-medium',
-  'text-[#bae07e] font-medium',
-  'text-[#bedf8c] font-medium',
-  'text-[#c1de9b] font-medium',
-  'text-[#c4ddaa]',
-  'text-[#c5dcb8]',
-  'text-[#c6dbc5]',
-  'text-[#c7dac8]',
-] as const;
-
-function getRankClass(rank: number | undefined, fallback: string): string {
-  if (rank == null || rank < 0 || rank >= LIME_RANK_CLASSES.length) {
-    return fallback;
-  }
-  return LIME_RANK_CLASSES[rank];
-}
 
 function SortButton({
   field,
@@ -116,26 +95,13 @@ function fmtNum(val: number | null | undefined, digits = 1, suffix = ''): string
 
 export function StockTable({
   stocks,
+  ranks,
   sortField,
   sortDirection,
   onSort,
   onSelectStock,
   onResetFilters,
 }: StockTableProps) {
-  const ranks = useMemo(
-    () => ({
-      marketCap: computeTopMetricRanks(stocks, getEffectiveMarketCap, 'desc', 12),
-      dividendYield: computeTopMetricRanks(stocks, getEffectiveDividendYield, 'desc', 12),
-      pbr: computeTopMetricRanks(stocks, getEffectivePbr, 'asc', 12, true),
-      roe: computeTopMetricRanks(stocks, getEffectiveRoe, 'desc', 12),
-      equityRatio: computeTopMetricRanks(stocks, (s) => s.edinet.equityRatio, 'desc', 12),
-      payoutRatio: computeTopMetricRanks(stocks, (s) => s.edinet.payoutRatio, 'desc', 12),
-      forecastDoe: computeTopMetricRanks(stocks, (s) => s.edinet.forecastDoe, 'desc', 12),
-      epsCagr3y: computeTopMetricRanks(stocks, (s) => s.edinet.epsCagr3y, 'desc', 12),
-      oiCagr3y: computeTopMetricRanks(stocks, (s) => s.edinet.oiCagr3y, 'desc', 12),
-    }),
-    [stocks],
-  );
 
   if (stocks.length === 0) {
     return (
@@ -301,7 +267,7 @@ export function StockTable({
                     />
                   </td>
                   <td
-                    className={`px-2.5 text-right font-mono whitespace-nowrap ${getRankClass(
+                    className={`px-2.5 text-right font-mono whitespace-nowrap ${getMetricRankClass(
                       ranks.marketCap[stock.code],
                       'text-[#c7d9cf]',
                     )}`}
@@ -312,7 +278,7 @@ export function StockTable({
                     className={`px-2.5 text-right font-mono whitespace-nowrap ${
                       isDivBelow
                         ? 'text-[#fbbf24] font-semibold'
-                        : getRankClass(
+                        : getMetricRankClass(
                             ranks.dividendYield[stock.code],
                             'text-[#c7d9cf]',
                           )
@@ -329,7 +295,7 @@ export function StockTable({
                     className={`px-2.5 text-right font-mono whitespace-nowrap ${
                       isPbrAbove
                         ? 'text-[#fbbf24] font-semibold'
-                        : getRankClass(ranks.pbr[stock.code], 'text-[#c7d9cf]')
+                        : getMetricRankClass(ranks.pbr[stock.code], 'text-[#c7d9cf]')
                     }`}
                     title={
                       stock.edinet.pbr != null
@@ -343,7 +309,7 @@ export function StockTable({
                     className={`px-2.5 text-right font-mono whitespace-nowrap ${
                       isRoeBelow
                         ? 'text-[#fbbf24] font-semibold'
-                        : getRankClass(ranks.roe[stock.code], 'text-[#c7d9cf]')
+                        : getMetricRankClass(ranks.roe[stock.code], 'text-[#c7d9cf]')
                     }`}
                     title={
                       stock.edinet.roe != null
@@ -354,7 +320,7 @@ export function StockTable({
                     {fmtNum(roe, 1, '%')}
                   </td>
                   <td
-                    className={`px-2.5 text-right font-mono whitespace-nowrap ${getRankClass(
+                    className={`px-2.5 text-right font-mono whitespace-nowrap ${getMetricRankClass(
                       ranks.equityRatio[stock.code],
                       'text-[#b4c8bd]',
                     )}`}
@@ -362,7 +328,7 @@ export function StockTable({
                     {fmtNum(stock.edinet.equityRatio, 1, '%')}
                   </td>
                   <td
-                    className={`px-2.5 text-right font-mono whitespace-nowrap ${getRankClass(
+                    className={`px-2.5 text-right font-mono whitespace-nowrap ${getMetricRankClass(
                       ranks.payoutRatio[stock.code],
                       'text-[#b4c8bd]',
                     )}`}
@@ -370,7 +336,7 @@ export function StockTable({
                     {fmtNum(stock.edinet.payoutRatio, 1, '%')}
                   </td>
                   <td
-                    className={`px-2.5 text-right font-mono whitespace-nowrap ${getRankClass(
+                    className={`px-2.5 text-right font-mono whitespace-nowrap ${getMetricRankClass(
                       ranks.forecastDoe[stock.code],
                       'text-[#b4c8bd]',
                     )}`}
@@ -381,7 +347,7 @@ export function StockTable({
                     className={`px-2.5 text-right font-mono whitespace-nowrap ${
                       (stock.edinet.epsCagr3y ?? 0) < 0
                         ? 'text-[#fb7185]'
-                        : getRankClass(
+                        : getMetricRankClass(
                             ranks.epsCagr3y[stock.code],
                             (stock.edinet.epsCagr3y ?? 0) > 0
                               ? 'text-[#b4c8bd]'
@@ -397,7 +363,7 @@ export function StockTable({
                     className={`px-2.5 text-right font-mono whitespace-nowrap ${
                       (stock.edinet.oiCagr3y ?? 0) < 0
                         ? 'text-[#fb7185]'
-                        : getRankClass(
+                        : getMetricRankClass(
                             ranks.oiCagr3y[stock.code],
                             (stock.edinet.oiCagr3y ?? 0) > 0
                               ? 'text-[#b4c8bd]'

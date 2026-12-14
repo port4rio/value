@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { TrendingUp } from 'lucide-react';
 import type { ChartPoint, StockRecord } from '../types/stock';
 import {
@@ -6,44 +5,24 @@ import {
   compute6mReturnPct,
   computeDaysSinceGraduation,
   computePostGraduationReturn,
-  computeTopMetricRanks,
   detectThresholdDeviation,
   formatMarketCapOku,
   getEffectiveDividendYield,
   getEffectiveMarketCap,
   getEffectivePbr,
   getEffectiveRoe,
+  getMetricRankClass,
+  type StockMetricRanks,
 } from '../utils/screenerLogic';
 import { RevenueMiniBars } from './RevenueMiniBars';
 
 interface StockCardsViewProps {
   stocks: StockRecord[];
+  ranks: StockMetricRanks;
   mode: 'active' | 'alumni';
   referenceDate: string;
   onSelectStock: (stock: StockRecord) => void;
   onSwitchToActive?: () => void;
-}
-
-const LIME_RANK_CLASSES = [
-  'text-[#a3e635] font-semibold',
-  'text-[#a8e543] font-semibold',
-  'text-[#ade451] font-semibold',
-  'text-[#b2e260] font-medium',
-  'text-[#b6e16f] font-medium',
-  'text-[#bae07e] font-medium',
-  'text-[#bedf8c] font-medium',
-  'text-[#c1de9b] font-medium',
-  'text-[#c4ddaa]',
-  'text-[#c5dcb8]',
-  'text-[#c6dbc5]',
-  'text-[#c7dac8]',
-] as const;
-
-function getRankClass(rank: number | undefined, fallback: string): string {
-  if (rank == null || rank < 0 || rank >= LIME_RANK_CLASSES.length) {
-    return fallback;
-  }
-  return LIME_RANK_CLASSES[rank];
 }
 
 function CardMiniSparkline({
@@ -138,20 +117,12 @@ function CardMiniSparkline({
 
 export function StockCardsView({
   stocks,
+  ranks,
   mode,
   referenceDate,
   onSelectStock,
   onSwitchToActive,
 }: StockCardsViewProps) {
-  const ranks = useMemo(
-    () => ({
-      marketCap: computeTopMetricRanks(stocks, getEffectiveMarketCap, 'desc', 12),
-      dividendYield: computeTopMetricRanks(stocks, getEffectiveDividendYield, 'desc', 12),
-      pbr: computeTopMetricRanks(stocks, getEffectivePbr, 'asc', 12, true),
-      roe: computeTopMetricRanks(stocks, getEffectiveRoe, 'desc', 12),
-    }),
-    [stocks],
-  );
 
   if (stocks.length === 0) {
     return (
@@ -247,7 +218,7 @@ export function StockCardsView({
               <div className="mt-2.5 pt-2 border-t border-[#173024] grid grid-cols-4 gap-1.5 text-xs font-mono">
                 <div>
                   <div className="text-[10px] font-sans text-[#739484]">時価総額</div>
-                  <div className={getRankClass(ranks.marketCap[stock.code], 'text-[#c7d9cf]')}>
+                  <div className={getMetricRankClass(ranks.marketCap[stock.code], 'text-[#c7d9cf]')}>
                     {formatMarketCapOku(mcap)}
                   </div>
                 </div>
@@ -257,7 +228,7 @@ export function StockCardsView({
                     className={
                       divYield != null && divYield < 3.0
                         ? 'text-[#fbbf24] font-semibold'
-                        : getRankClass(ranks.dividendYield[stock.code], 'text-[#c7d9cf]')
+                        : getMetricRankClass(ranks.dividendYield[stock.code], 'text-[#c7d9cf]')
                     }
                   >
                     {divYield != null ? `${divYield.toFixed(2)}%` : '-'}
@@ -269,7 +240,7 @@ export function StockCardsView({
                     className={
                       pbr != null && pbr > 1.2
                         ? 'text-[#fbbf24] font-semibold'
-                        : getRankClass(ranks.pbr[stock.code], 'text-[#c7d9cf]')
+                        : getMetricRankClass(ranks.pbr[stock.code], 'text-[#c7d9cf]')
                     }
                   >
                     {pbr != null ? pbr.toFixed(2) : '-'}
@@ -281,7 +252,7 @@ export function StockCardsView({
                     className={
                       roe != null && roe < 8.0
                         ? 'text-[#fbbf24] font-semibold'
-                        : getRankClass(ranks.roe[stock.code], 'text-[#c7d9cf]')
+                        : getMetricRankClass(ranks.roe[stock.code], 'text-[#c7d9cf]')
                     }
                   >
                     {roe != null ? `${roe.toFixed(1)}%` : '-'}

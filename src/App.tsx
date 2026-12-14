@@ -19,6 +19,7 @@ import type {
 import {
   computeDaysSinceGraduation,
   computePostGraduationReturn,
+  computeStockMetricRanks,
   filterAndSortStocks,
   getEffectiveDividendYield,
   getEffectiveMarketCap,
@@ -214,6 +215,16 @@ export default function App() {
   const alumniStocks = useMemo(
     () => allStocks.filter((s) => s.status === 'alumni'),
     [allStocks],
+  );
+
+  const activeRanks = useMemo(
+    () => computeStockMetricRanks(activeStocks),
+    [activeStocks],
+  );
+
+  const alumniRanks = useMemo(
+    () => computeStockMetricRanks(alumniStocks),
+    [alumniStocks],
   );
 
   const referenceDate = db?.lastTradingDate || getJstDateString();
@@ -418,6 +429,7 @@ export default function App() {
             (viewMode === 'table' ? (
               <StockTable
                 stocks={displayedStocks}
+                ranks={activeRanks}
                 sortField={sortField}
                 sortDirection={sortDirection}
                 onSort={handleSort}
@@ -427,6 +439,7 @@ export default function App() {
             ) : (
               <StockCardsView
                 stocks={displayedStocks}
+                ranks={activeRanks}
                 mode="active"
                 referenceDate={referenceDate}
                 onSelectStock={(st) => setSelectedCode(st.code)}
@@ -437,6 +450,7 @@ export default function App() {
             (viewMode === 'table' ? (
               <AlumniTable
                 stocks={displayedStocks}
+                ranks={alumniRanks}
                 referenceDate={referenceDate}
                 sortField={sortField}
                 sortDirection={sortDirection}
@@ -447,6 +461,7 @@ export default function App() {
             ) : (
               <StockCardsView
                 stocks={displayedStocks}
+                ranks={alumniRanks}
                 mode="alumni"
                 referenceDate={referenceDate}
                 onSelectStock={(st) => setSelectedCode(st.code)}
@@ -474,6 +489,7 @@ export default function App() {
 
       <StockDetailDrawer
         stock={selectedStock}
+        ranks={selectedStock?.status === 'alumni' ? alumniRanks : activeRanks}
         referenceDate={referenceDate}
         serverAvailable={serverAvailable}
         onClose={() => setSelectedCode(null)}
