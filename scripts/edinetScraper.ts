@@ -19,6 +19,7 @@ export const SEEDED_ALUMNI_TARGETS: readonly SeededAlumniTarget[] = [
   { code: '6651', ecode: 'E01759', rawName: '日東工業株式会社', market: 'プライム', industry: '電気機器' },
   { code: '5331', ecode: 'E01139', rawName: 'ノリタケ株式会社', market: 'プライム', industry: 'ガラス・土石製品' },
   { code: '641A', ecode: 'E41829', rawName: 'ＮＯＫ　Ｇｒｏｕｐ株式会社', market: 'プライム', industry: '輸送用機器' },
+  { code: '6407', ecode: 'E01909', rawName: 'ＣＫＤ株式会社', market: 'プライム', industry: '機械' },
 ];
 
 const UNFILTERED_METRIC_SCREENER_BASE =

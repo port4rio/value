@@ -14,6 +14,7 @@ import {
 import type { ChartPoint, StockAiDiagnosis, StockRecord } from '../types/stock';
 import {
   buildChatGptConsultUrl,
+  formatDiagnosisUpdatedLabel,
   formatModelBadge,
   isValidCachedDiagnosis,
   pickNewerDiagnosis,
@@ -754,7 +755,7 @@ export function StockDetailDrawer({
                     AIバリュースコープ
                   </h3>
                   <p className="text-[11px] text-[#7ea18f] leading-tight mt-0.5">
-                    毎週土曜＋新入生追加時に自動診断
+                    {formatDiagnosisUpdatedLabel(diagnosis?.generatedAt) || '定性アナリスト分析'}
                   </p>
                 </div>
               </div>

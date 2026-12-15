@@ -42,9 +42,13 @@ export function readAlumniDatabase(filePath: string = DATA_FILE_PATH): AlumniDat
 export async function runDailyUpdate(options: {
   filePath?: string;
   includeChartsAndRoe?: boolean;
+  extraAlumniCodes?: string[];
 } = {}): Promise<AlumniDatabase> {
   const filePath = options.filePath ?? DATA_FILE_PATH;
   const includeChartsAndRoe = options.includeChartsAndRoe ?? true;
+  const extraAlumniCodes = (options.extraAlumniCodes ?? [])
+    .map((c) => c.trim().toUpperCase())
+    .filter((c) => /^[0-9A-Za-z]{4,5}$/.test(c));
   const prevDb = readAlumniDatabase(filePath);
   const todayDate = getJstDateString();
 
@@ -53,7 +57,19 @@ export async function runDailyUpdate(options: {
   console.log(`      Found ${todayInputs.length} stocks matching EDINET DB criteria.`);
 
   const todayCodeSet = new Set(todayInputs.map((s) => s.code));
-  const missingSeedTargets = SEEDED_ALUMNI_TARGETS.filter(
+  const seededMap = new Map(SEEDED_ALUMNI_TARGETS.map((t) => [t.code, t]));
+  for (const code of extraAlumniCodes) {
+    if (!seededMap.has(code)) {
+      seededMap.set(code, {
+        code,
+        ecode: '',
+        rawName: code,
+        market: '東証',
+        industry: '-',
+      });
+    }
+  }
+  const missingSeedTargets = Array.from(seededMap.values()).filter(
     (t) => !todayCodeSet.has(t.code) && !prevDb.stocks[t.code],
   );
 
@@ -175,7 +191,17 @@ const isCliEntry =
   process.argv[1] && path.resolve(process.argv[1]).endsWith('update-data.ts');
 
 if (isCliEntry) {
-  runDailyUpdate().catch((err) => {
+  const addAlumniArg = process.argv
+    .slice(2)
+    .find((a) => a.startsWith('--add-alumni='))
+    ?.split('=')[1];
+  const extraAlumniCodes = addAlumniArg
+    ? addAlumniArg
+        .split(',')
+        .map((c) => c.trim().toUpperCase())
+        .filter(Boolean)
+    : [];
+  runDailyUpdate({ extraAlumniCodes }).catch((err) => {
     console.error('Update failed:', err);
     process.exit(1);
   });

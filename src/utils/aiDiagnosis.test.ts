@@ -9,6 +9,7 @@ import {
   buildChatGptConsultUrl,
   buildDiagnosisPrompt,
   countDiagnosesByModelOnJstDate,
+  formatDiagnosisUpdatedLabel,
   formatModelBadge,
   isDiagnosisStale,
   isJstSaturday,
@@ -66,6 +67,8 @@ test('formatModelBadge formats primary and fallback Gemini model names cleanly',
   assert.equal(formatModelBadge('gemini-3.5-flash-lite'), 'gemini 3.5');
   assert.equal(formatModelBadge('gemini-3.1-flash-lite-preview'), 'gemini 3.1');
   assert.equal(formatModelBadge('gemini-3.1-flash-lite'), 'gemini 3.1');
+  assert.equal(formatDiagnosisUpdatedLabel('2026-12-15T01:00:00.000Z'), '更新日12/15');
+  assert.equal(formatDiagnosisUpdatedLabel(null), '');
 });
 
 test('isValidCachedDiagnosis verifies matching stock code and required fields', () => {

@@ -324,15 +324,32 @@ export function reconcileDailySnapshot(
   const activeCount = Object.values(nextStocks).filter((s) => s.status === 'active').length;
   const alumniCount = Object.values(nextStocks).filter((s) => s.status === 'alumni').length;
 
-  const snapshot = {
-    date: todayDate,
-    activeCount,
-    newEntrants,
-    reEntrants,
-    graduated,
-    alumniCount,
-    expiredCount,
-  };
+  const existingToday = prevDb.dailyHistory.find((h) => h.date === todayDate);
+  const snapshot = existingToday
+    ? {
+        date: todayDate,
+        activeCount,
+        newEntrants: Array.from(
+          new Set([...existingToday.newEntrants, ...newEntrants]),
+        ),
+        reEntrants: Array.from(
+          new Set([...existingToday.reEntrants, ...reEntrants]),
+        ),
+        graduated: Array.from(
+          new Set([...existingToday.graduated, ...graduated]),
+        ),
+        alumniCount,
+        expiredCount: (existingToday.expiredCount ?? 0) + expiredCount,
+      }
+    : {
+        date: todayDate,
+        activeCount,
+        newEntrants,
+        reEntrants,
+        graduated,
+        alumniCount,
+        expiredCount,
+      };
 
   const filteredHistory = prevDb.dailyHistory.filter((h) => h.date !== todayDate);
   const dailyHistory = [...filteredHistory, snapshot].sort((a, b) =>

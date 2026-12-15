@@ -11,6 +11,11 @@ on:
         required: false
         default: ''
         type: string
+      alumni_codes:
+        description: '卒業生へ手動追加するサンプル銘柄コード（カンマ区切り例: 6407。空欄なら通常更新）'
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   group: daily-update-deploy
@@ -43,7 +48,17 @@ jobs:
           fi
 
       - name: Run EDINET DB & yahoo-finance2 daily update
-        run: npm run update-data
+        env:
+          AI_CODES: ${{ inputs.ai_codes }}
+          ALUMNI_CODES: ${{ inputs.alumni_codes }}
+        run: |
+          if [ -n "${ALUMNI_CODES// /}" ]; then
+            npm run update-data -- --add-alumni="${ALUMNI_CODES}"
+          elif [ -n "${AI_CODES// /}" ]; then
+            echo "AI-only regeneration requested; skipping EDINET/Yahoo data update."
+          else
+            npm run update-data
+          fi
 
       - name: Run scheduled AI diagnosis update (targeted / new & missing / Saturday >=6d refresh)
         env:

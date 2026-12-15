@@ -161,6 +161,20 @@ export function formatModelBadge(modelUsed: string): string {
   return modelUsed.replace(/-preview$/, '');
 }
 
+export function formatDiagnosisUpdatedLabel(
+  generatedAt: string | null | undefined,
+): string {
+  if (!generatedAt) return '';
+  const parsed = new Date(generatedAt);
+  if (Number.isNaN(parsed.getTime())) return '';
+  const datePart = new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo',
+    month: 'numeric',
+    day: 'numeric',
+  }).format(parsed);
+  return `更新日${datePart}`;
+}
+
 export function countDiagnosesByModelOnJstDate(
   diagnoses: Record<string, StockAiDiagnosis>,
   model: string,
