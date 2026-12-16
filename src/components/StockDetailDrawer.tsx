@@ -795,7 +795,7 @@ export function StockDetailDrawer({
                     <Building2 className="w-3.5 h-3.5 shrink-0" />
                     <h4>事業特色</h4>
                   </div>
-                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#e6efe9]">
+                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#e6efe9] whitespace-pre-line">
                     {diagnosis.business_summary}
                   </p>
                 </article>
@@ -805,7 +805,7 @@ export function StockDetailDrawer({
                     <Clock className="w-3.5 h-3.5 shrink-0" />
                     <h4>なぜ今安く放置されているのか</h4>
                   </div>
-                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0]">
+                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0] whitespace-pre-line">
                     {diagnosis.undervalued_reason}
                   </p>
                 </article>
@@ -815,7 +815,7 @@ export function StockDetailDrawer({
                     <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                     <h4>配当・利益の継続性チェック</h4>
                   </div>
-                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0]">
+                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0] whitespace-pre-line">
                     {diagnosis.dividend_sustainability}
                   </p>
                 </article>
@@ -825,7 +825,7 @@ export function StockDetailDrawer({
                     <TrendingUp className="w-3.5 h-3.5 shrink-0" />
                     <h4>再評価シナリオ</h4>
                   </div>
-                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0]">
+                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0] whitespace-pre-line">
                     {diagnosis.revaluation_scenario}
                   </p>
                 </article>
@@ -835,7 +835,7 @@ export function StockDetailDrawer({
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                     <h4>最大リスク</h4>
                   </div>
-                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0]">
+                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0] whitespace-pre-line">
                     {diagnosis.max_risk}
                   </p>
                 </article>

@@ -6,9 +6,12 @@ import {
   AI_HYDROGEN_INTERVAL_MS,
   AI_MODEL_POLICIES,
   AI_MODEL_PRIORITY,
+  AI_RETRY_DELAY_MS,
+  AI_SAME_MODEL_MAX_ATTEMPTS,
   buildChatGptConsultUrl,
   buildDiagnosisPrompt,
   countDiagnosesByModelOnJstDate,
+  DIAGNOSIS_SCHEMA_DESCRIPTIONS,
   formatDiagnosisUpdatedLabel,
   formatModelBadge,
   isDiagnosisStale,
@@ -18,10 +21,11 @@ import {
   parseDiagnosisJson,
   pickNewerDiagnosis,
   selectCodesForAiDiagnosis,
+  shouldRetrySameModel,
 } from './aiDiagnosis';
 import type { StockAiDiagnosis, StockRecord } from '../types/stock';
 
-test('buildDiagnosisPrompt embeds stock metrics and required qualitative prompt text', () => {
+test('buildDiagnosisPrompt embeds stock metrics, contrarian framing, and non-fabrication rules', () => {
   const prompt = buildDiagnosisPrompt({
     code: '4540',
     name: 'ツムラ',
@@ -40,8 +44,17 @@ test('buildDiagnosisPrompt embeds stock metrics and required qualitative prompt 
   assert.match(prompt, /配当利回り: 3\.99%/);
   assert.match(prompt, /PBR: 0\.87倍/);
   assert.match(prompt, /EPS成長率\(3年\): \+20\.4%/);
+  assert.match(prompt, /逆張り/);
+  assert.match(prompt, /表面的な懸念/);
+  assert.match(prompt, /逆張りの反論/);
+  assert.match(prompt, /推測で断定（捏造）せず/);
   assert.match(prompt, /"business_summary"/);
   assert.match(prompt, /"max_risk"/);
+
+  assert.match(DIAGNOSIS_SCHEMA_DESCRIPTIONS.undervalued_reason, /表面的な懸念/);
+  assert.match(DIAGNOSIS_SCHEMA_DESCRIPTIONS.undervalued_reason, /逆張りの反論/);
+  assert.match(DIAGNOSIS_SCHEMA_DESCRIPTIONS.dividend_sustainability, /推測で断定しない/);
+  assert.match(DIAGNOSIS_SCHEMA_DESCRIPTIONS.max_risk, /バリュートラップ/);
 });
 
 test('parseDiagnosisJson parses raw and markdown-fenced JSON and validates all 5 keys', () => {
@@ -274,4 +287,13 @@ test('pickNewerDiagnosis and mergeDiagnosisRecords prefer newer generatedAt over
   const merged = mergeDiagnosisRecords({ '4540': fresh4h }, { '4540': stale31 });
   assert.equal(merged['4540'].modelUsed, 'gemini-4-hydrogen');
   assert.equal(merged['4540'].business_summary, 'new summary');
+});
+
+test('5s transient retry policy retries 503 on same model before falling back', () => {
+  assert.equal(AI_RETRY_DELAY_MS, 5000);
+  assert.equal(AI_SAME_MODEL_MAX_ATTEMPTS, 2);
+  assert.equal(shouldRetrySameModel(503, 'UNAVAILABLE high demand', true), true);
+  assert.equal(shouldRetrySameModel(503, 'UNAVAILABLE high demand', false), true);
+  assert.equal(shouldRetrySameModel(429, 'Requests per day quota exceeded', true), false);
+  assert.equal(shouldRetrySameModel(403, 'PERMISSION_DENIED', false), false);
 });

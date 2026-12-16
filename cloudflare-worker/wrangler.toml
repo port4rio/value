@@ -4,6 +4,6 @@ compatibility_date = "2026-01-01"
 
 [triggers]
 # Cloudflare Cron Triggers use 1=SUN..7=SAT when numeric, so use 3-letter names:
-# - 0 7 * * MON-FRI = Mon-Fri 07:00 UTC = 16:00 JST
-# - 0 0 * * SAT     = Sat     00:00 UTC = 09:00 JST
-crons = ["0 7 * * MON-FRI", "0 0 * * SAT"]
+# - 20 7 * * MON-FRI = Mon-Fri 07:20 UTC = 16:20 JST
+# - 20 0 * * SAT     = Sat     00:20 UTC = 09:20 JST
+crons = ["20 7 * * MON-FRI", "20 0 * * SAT"]

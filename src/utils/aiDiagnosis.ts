@@ -10,6 +10,28 @@ export interface AiModelPolicy {
 export const AI_FREE_TIER_INTERVAL_MS = 4300;
 export const AI_HYDROGEN_INTERVAL_MS = 12_000;
 export const AI_HYDROGEN_DAILY_LIMIT = 20;
+export const AI_RETRY_DELAY_MS = 5000;
+export const AI_SAME_MODEL_MAX_ATTEMPTS = 2;
+
+export function isInvalidApiKeyError(status: number | undefined, message: string): boolean {
+  if (status !== 400 && status !== 403) return false;
+  return message.includes('API_KEY_INVALID') || message.includes('PERMISSION_DENIED');
+}
+
+export function isDailyQuotaError(status: number | undefined, message: string): boolean {
+  if (status !== 429) return false;
+  return /per[_\s-]?day|daily|rpd|quota/i.test(message);
+}
+
+export function shouldRetrySameModel(
+  status: number | undefined,
+  message: string,
+  hasDailyLimit: boolean,
+): boolean {
+  if (isInvalidApiKeyError(status, message)) return false;
+  if (hasDailyLimit && isDailyQuotaError(status, message)) return false;
+  return true;
+}
 
 export const AI_MODEL_POLICIES: readonly AiModelPolicy[] = [
   {
@@ -62,6 +84,18 @@ export interface ParsedDiagnosisFields {
   max_risk: string;
 }
 
+export const DIAGNOSIS_SCHEMA_DESCRIPTIONS: Record<keyof ParsedDiagnosisFields, string> = {
+  business_summary: '何で稼いでいる会社か、収益源と商流の核心を端的な一行で記述する。',
+  undervalued_reason:
+    '「①市場が抱いている表面的な懸念・不人気な理由」と「②それに対する逆張りの反論（懸念が過剰である理由や、参入障壁・隠れた強みとして捉え直せる点）」を明確に対比させて記述する。数値を単純に読み上げないこと。',
+  dividend_sustainability:
+    '収益構造の安定性・財務余力・営業利益とEPSの成長バランスや還元指標（配当性向・DOE）の傾向から、一過性の好業績による罠ではないか・減配リスクは低いかを論理的に検証する。未知の直近決算値や特別配当の有無を推測で断定しないこと。',
+  revaluation_scenario:
+    '何が起きたら市場の誤解やディスカウントが解消され株価が見直されるか、具体的なカタリストを記述する。',
+  max_risk:
+    '逆張りシナリオが崩壊し万年割安（バリュートラップ）に終わる致命的な条件を1つに絞って辛口に指摘する。',
+};
+
 function fmtPct(v: number | null, signed = false): string {
   if (v == null || !Number.isFinite(v)) return '不明';
   const sign = signed && v > 0 ? '+' : '';
@@ -89,9 +123,13 @@ export function stockToDiagnosisInput(stock: StockRecord): StockDiagnosisInput {
 }
 
 export function buildDiagnosisPrompt(input: StockDiagnosisInput): string {
-  return `あなたは辛口で深い洞察力を持つ株式アナリストです。
-スクリーニングした割安、高配当株の定性情報が欲しい。数値を単純に説明しないこと。
-数値は最新情報と異なる場合あり。数値を見ればわかる情報ではなく、企業の事業実態、業界構造、市場の懸念や心理、構造変化に踏み込んだ定性的な深い洞察を鋭く提供してください。
+  return `あなたは市場のコンセンサスを疑い、大衆が見落とす「本質的な企業価値」を見抜く逆張り志向のシニア株式アナリストです。
+スクリーニングした割安・高配当株について、単なる一般論ではなく「市場はこう懸念しているが、実態はこうだ」「一見リスクに見えるが、こういう強み・参入障壁の裏返しでもある」といった、逆張り投資の判断に直結する定性的な深い洞察を提供してください。
+
+【数値データの扱いと事実確認のルール】
+・渡された数値は最新情報と異なる場合があるため、数値をそのまま文章中で読み上げたり単純に説明したりしないこと。
+・数値は「企業の事業構造、資本政策、利益の質（例：営業利益成長率とEPS成長率の乖離など）、市場の評価ギャップ」を推論するための手がかりとして裏側で活用すること。
+・知識にない直近決算の具体的な数値や特別配当の有無を推測で断定（捏造）せず、ビジネスモデルと財務体質から論理的に検証すること。
 
 【対象銘柄】
 ・銘柄コード: ${input.code}
@@ -106,12 +144,14 @@ export function buildDiagnosisPrompt(input: StockDiagnosisInput): string {
 ・営業利益成長率(3年): ${fmtPct(input.oiCagr3y, true)}
 
 【出力要件】
-以下の5つの項目について、定性的な洞察を具体的かつ辛口で鋭く解説し、必ず指定のキー名を持つJSONオブジェクトとして出力してください。
-1. "business_summary": 事業紹介や特色を端的な一行で（何で稼いでいる会社か）
-2. "undervalued_reason": なぜ今安く放置されているのか（市場の懸念、PBRが低い理由。数値を単純に説明しないこと）
-3. "dividend_sustainability": 配当・利益の継続性チェック（一過性の利益や特別配当の有無、増配姿勢や利益の継続性を具体的に検証）
-4. "revaluation_scenario": 再評価シナリオ（何が起きたら株価が見直されるか）
-5. "max_risk": 最大リスク（1つに絞る）
+以下の5つの項目について、表面的な解説を排し、業界構造・ビジネスモデル・市場心理に踏み込んで鋭く解説してください。
+必ず指定のキー名を持つ純粋なJSONオブジェクトのみを出力してください（マークダウンのコードブロック記法は不要）。
+
+1. "business_summary": 何で稼いでいる会社か、収益源と商流の核心を端的な一行で。
+2. "undervalued_reason": なぜ今安く放置されているのか。必ず「①市場が抱いている表面的な懸念・不人気な理由」と、「②それに対する逆張りの反論（懸念が過剰である理由や、一見弱み・リスクに見える要素が実は参入障壁や隠れた強みとして捉え直せる点）」を明確に対比させて記述すること。
+3. "dividend_sustainability": 配当・利益の継続性チェック。収益構造の安定性（ストック性や市況耐性）、財務余力、営業利益とEPSの成長バランスや還元指標（配当性向・DOE）の傾向から、一過性の好業績による罠ではないか・減配リスクは低いかを具体的に検証すること。
+4. "revaluation_scenario": 再評価シナリオ。何が起きたら市場の誤解やディスカウントが解消され、株価が見直されるか（具体的なカタリスト）。
+5. "max_risk": 最大リスク。逆張りシナリオが崩壊し「万年割安（バリュートラップ）」に終わる致命的な条件を1つに絞って辛口に指摘すること。
 
 JSON形式例:
 {

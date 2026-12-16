@@ -70,8 +70,8 @@ export function CriteriaView() {
           <li>
             <strong className="text-[#f1f5f9]">自動更新スケジュール（Cloudflare × GitHub Pages）</strong>: Cloudflare Workers の Cron トリガーから GitHub Actions（<code className="font-mono bg-[#142a1f] text-[#a3e635] px-1 rounded">.github/workflows/daily-update.yml</code>）を起動し、JSON保存と GitHub Pages 公開を自動実行しています。
             <ul className="list-disc pl-5 mt-1 space-y-0.5 text-[#9ab7a8]">
-              <li><strong className="text-[#e6efe9]">平日 16:00 JST</strong>: EDINET DB スクリーニング、現役・卒業生の Yahoo Finance 更新、新規・再入生銘柄の AI 診断作成</li>
-              <li><strong className="text-[#e6efe9]">土曜 09:00 JST</strong>: Yahoo Finance 最新データ更新、および生成から6日以上経過した銘柄の AI 診断を自動再作成</li>
+              <li><strong className="text-[#e6efe9]">平日 16:20 JST</strong>: EDINET DB スクリーニング、現役・卒業生の Yahoo Finance 更新、新規・再入生銘柄の AI 診断作成</li>
+              <li><strong className="text-[#e6efe9]">土曜 09:20 JST</strong>: Yahoo Finance 最新データ更新、および生成から6日以上経過した銘柄の AI 診断を自動再作成</li>
             </ul>
           </li>
         </ul>
