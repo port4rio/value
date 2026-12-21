@@ -22,8 +22,15 @@ export const SEEDED_ALUMNI_TARGETS: readonly SeededAlumniTarget[] = [
   { code: '6407', ecode: 'E01909', rawName: 'ＣＫＤ株式会社', market: 'プライム', industry: '機械' },
 ];
 
-const UNFILTERED_METRIC_SCREENER_BASE =
-  'https://edinetdb.jp/screener?metric%5B%5D=market-cap&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=dividend-yield&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=payout-ratio&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=forecast-doe&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=pbr&operator%5B%5D=lte&value%5B%5D=&period%5B%5D=&metric%5B%5D=roe&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=equity-ratio&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=eps-cagr-3y&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=oi-cagr-3y&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&combine=and&sort=market-cap&per_page=500';
+const UNFILTERED_OR_METRIC_SCREENER_BASE =
+  'https://edinetdb.jp/screener?metric%5B%5D=market-cap&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=dividend-yield&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=payout-ratio&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=forecast-doe&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=pbr&operator%5B%5D=lte&value%5B%5D=&period%5B%5D=&metric%5B%5D=roe&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=equity-ratio&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=eps-cagr-3y&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&metric%5B%5D=oi-cagr-3y&operator%5B%5D=gte&value%5B%5D=&period%5B%5D=&combine=or&sort=market-cap&per_page=500';
+
+const EDINET_BROWSER_HEADERS = {
+  'User-Agent':
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'ja,en-US;q=0.9,en;q=0.8',
+};
 
 function parseNum(raw: string): number | null {
   const cleaned = raw.replace(/[,%\s\u3000]/g, '').trim();
@@ -34,17 +41,30 @@ function parseNum(raw: string): number | null {
   return Number.isNaN(num) ? null : num;
 }
 
+/**
+ * Parses EDINET DB's `combine=or` combined metric cell into individual numeric metrics.
+ * Missing metrics appear as "FYNone -" and are normalized to null.
+ */
+export function parseEdinetOrMetricCell(text: string): Record<string, number | null> {
+  const out: Record<string, number | null> = {};
+  const lines = text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].endsWith(':') && lines[i + 1]) {
+      const label = lines[i].slice(0, -1).trim();
+      const rawValue = lines[i + 1].replace(/^FY\S+\s*/, '').trim();
+      out[label] = parseNum(rawValue);
+    }
+  }
+  return out;
+}
+
 export async function fetchEdinetScreener(
   url: string = EDINET_SCREENER_URL,
 ): Promise<ScreenerInput[]> {
-  const res = await fetch(url, {
-    headers: {
-      'User-Agent':
-        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-      Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-      'Accept-Language': 'ja,en-US;q=0.9,en;q=0.8',
-    },
-  });
+  const res = await fetch(url, { headers: EDINET_BROWSER_HEADERS });
 
   if (!res.ok) {
     throw new Error(`EDINET DB fetch failed: ${res.status} ${res.statusText}`);
@@ -103,8 +123,9 @@ export async function fetchEdinetScreener(
 }
 
 /**
- * Fetches baseline EDINET DB rows for specific tickers that are outside the filtered screener.
- * Falls back cleanly to empty/null EDINET metrics for newly listed stocks (e.g. 641A) that lack annual filings.
+ * Fetches baseline EDINET DB rows for specific tickers outside the filtered screener.
+ * Uses `combine=or` so companies missing 1-2 sub-metrics (e.g. forecast-doe on 9364 or
+ * dividend-yield on 5331) are still returned with every available metric intact.
  */
 export async function fetchEdinetInputsForTargets(
   targets: readonly SeededAlumniTarget[],
@@ -115,85 +136,67 @@ export async function fetchEdinetInputsForTargets(
   }
   const resolved: Record<string, ScreenerInput> = {};
 
-  for (let page = 1; page <= 4 && remaining.size > 0; page++) {
+  for (let page = 1; page <= 8 && remaining.size > 0; page++) {
     try {
-      const rows = await fetchEdinetScreener(`${UNFILTERED_METRIC_SCREENER_BASE}&page=${page}`);
-      for (const r of rows) {
-        if (remaining.has(r.code)) {
-          resolved[r.code] = r;
-          remaining.delete(r.code);
-        }
-      }
-      if (rows.length < 400) break;
-    } catch (err) {
-      console.warn(`EDINET unfiltered fetch warning (page ${page}):`, err);
-      break;
-    }
-  }
+      const res = await fetch(`${UNFILTERED_OR_METRIC_SCREENER_BASE}&page=${page}`, {
+        headers: EDINET_BROWSER_HEADERS,
+      });
+      if (!res.ok) continue;
+      const html = await res.text();
+      const $ = cheerio.load(html);
+      let rowCount = 0;
 
-  // Fallback check on basic table without metric[] params (captures stocks like 5331/641A with missing sub-metrics)
-  if (remaining.size > 0) {
-    for (const page of [1, 2, 8]) {
-      if (remaining.size === 0) break;
-      try {
-        const res = await fetch(
-          `https://edinetdb.jp/screener?sort=market-cap&per_page=500&page=${page}`,
-          {
-            headers: {
-              'User-Agent':
-                'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-            },
+      $('table tbody tr').each((_, tr) => {
+        const $tr = $(tr);
+        const tds = $tr.find('td');
+        if (tds.length < 7) return;
+        rowCount += 1;
+
+        const code = tds.eq(1).text().trim();
+        const target = remaining.get(code);
+        if (!target) return;
+
+        const $nameCell = tds.eq(2);
+        const ecode =
+          $tr.attr('data-ecode')?.trim() ||
+          tds.eq(1).find('a').attr('href')?.split('/').pop()?.trim() ||
+          target.ecode;
+        const rawName = $nameCell.find('a').first().text().trim() || target.rawName;
+        const market =
+          $nameCell.find('span:not(.wl-star)').first().text().trim() || target.market;
+        const industry = tds.eq(3).text().trim() || target.industry;
+        const revLabel =
+          tds.eq(4).find('svg').attr('aria-label') ||
+          tds.eq(4).find('svg title').text() ||
+          '';
+        const metrics = parseEdinetOrMetricCell(tds.eq(6).text());
+
+        resolved[code] = {
+          code,
+          ecode,
+          rawName,
+          market,
+          industry,
+          revenueHistory: parseRevenueHistory(revLabel),
+          edinet: {
+            marketCapMillions: parseNum(tds.eq(5).text()) ?? metrics['時価総額'] ?? null,
+            dividendYield: metrics['配当利回り'] ?? null,
+            payoutRatio: metrics['配当性向'] ?? null,
+            forecastDoe: metrics['自己資本配当率（予想）'] ?? null,
+            pbr: metrics['PBR'] ?? null,
+            roe: metrics['ROE'] ?? null,
+            equityRatio: metrics['自己資本比率'] ?? null,
+            epsCagr3y: metrics['EPS CAGR(3年)'] ?? null,
+            oiCagr3y: metrics['営業利益CAGR(3年)'] ?? null,
           },
-        );
-        if (!res.ok) continue;
-        const html = await res.text();
-        const $ = cheerio.load(html);
-        $('table tbody tr').each((_, tr) => {
-          const $tr = $(tr);
-          const tds = $tr.find('td');
-          if (tds.length < 6) return;
-          const code = tds.eq(1).text().trim();
-          const target = remaining.get(code);
-          if (!target) return;
+        };
+        remaining.delete(code);
+      });
 
-          const $nameCell = tds.eq(2);
-          const ecode =
-            $tr.attr('data-ecode')?.trim() ||
-            tds.eq(1).find('a').attr('href')?.split('/').pop()?.trim() ||
-            target.ecode;
-          const rawName = $nameCell.find('a').first().text().trim() || target.rawName;
-          const market =
-            $nameCell.find('span:not(.wl-star)').first().text().trim() || target.market;
-          const industry = tds.eq(3).text().trim() || target.industry;
-          const revLabel =
-            tds.eq(4).find('svg').attr('aria-label') ||
-            tds.eq(4).find('svg title').text() ||
-            '';
-
-          resolved[code] = {
-            code,
-            ecode,
-            rawName,
-            market,
-            industry,
-            revenueHistory: parseRevenueHistory(revLabel),
-            edinet: {
-              marketCapMillions: parseNum(tds.eq(5).text()),
-              dividendYield: null,
-              payoutRatio: null,
-              forecastDoe: null,
-              pbr: null,
-              roe: null,
-              equityRatio: null,
-              epsCagr3y: null,
-              oiCagr3y: null,
-            },
-          };
-          remaining.delete(code);
-        });
-      } catch {
-        // Ignore fallback failure
-      }
+      if (rowCount < 400) break;
+    } catch (err) {
+      console.warn(`EDINET combine=or fetch warning (page ${page}):`, err);
+      break;
     }
   }
 

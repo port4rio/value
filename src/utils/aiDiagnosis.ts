@@ -1,13 +1,21 @@
-import type { StockAiDiagnosis, StockRecord } from '../types/stock';
+import type { EarningsSummary, StockAiDiagnosis, StockRecord } from '../types/stock';
 import { getJstDateString } from './screenerLogic';
+
+export const AI_DIAGNOSIS_SCHEMA_VERSION = 2;
+export const AI_DIAGNOSIS_LOCAL_KEY = 'value_alumni_ai_diagnoses_v2';
+
+export type AiThinkingLevel = 'minimal' | 'low' | 'medium' | 'high';
 
 export interface AiModelPolicy {
   model: string;
   intervalMs: number;
   dailyLimit: number | null;
+  thinkingLevel?: AiThinkingLevel;
 }
 
 export const AI_FREE_TIER_INTERVAL_MS = 4300;
+export const AI_HELIUM_INTERVAL_MS = 12_000;
+export const AI_HELIUM_DAILY_LIMIT = 20;
 export const AI_HYDROGEN_INTERVAL_MS = 12_000;
 export const AI_HYDROGEN_DAILY_LIMIT = 20;
 export const AI_RETRY_DELAY_MS = 5000;
@@ -35,6 +43,11 @@ export function shouldRetrySameModel(
 
 export const AI_MODEL_POLICIES: readonly AiModelPolicy[] = [
   {
+    model: 'gemini-helium',
+    intervalMs: AI_HELIUM_INTERVAL_MS,
+    dailyLimit: AI_HELIUM_DAILY_LIMIT,
+  },
+  {
     model: 'gemini-4-hydrogen',
     intervalMs: AI_HYDROGEN_INTERVAL_MS,
     dailyLimit: AI_HYDROGEN_DAILY_LIMIT,
@@ -43,20 +56,24 @@ export const AI_MODEL_POLICIES: readonly AiModelPolicy[] = [
     model: 'gemini-3.5-flash-lite',
     intervalMs: AI_FREE_TIER_INTERVAL_MS,
     dailyLimit: null,
+    thinkingLevel: 'low',
   },
   {
     model: 'gemini-3.1-flash-lite',
     intervalMs: AI_FREE_TIER_INTERVAL_MS,
     dailyLimit: null,
+    thinkingLevel: 'low',
   },
   {
     model: 'gemini-3.1-flash-lite-preview',
     intervalMs: AI_FREE_TIER_INTERVAL_MS,
     dailyLimit: null,
+    thinkingLevel: 'low',
   },
 ];
 
 export const AI_MODEL_PRIORITY = [
+  'gemini-helium',
   'gemini-4-hydrogen',
   'gemini-3.5-flash-lite',
   'gemini-3.1-flash-lite',
@@ -66,6 +83,7 @@ export const AI_MODEL_PRIORITY = [
 export interface StockDiagnosisInput {
   code: string;
   name: string;
+  price?: number | null;
   dividendYield: number | null;
   payoutRatio: number | null;
   forecastDoe: number | null;
@@ -78,23 +96,29 @@ export interface StockDiagnosisInput {
 
 export interface ParsedDiagnosisFields {
   business_summary: string;
-  undervalued_reason: string;
+  earnings_summary: EarningsSummary | null;
   dividend_sustainability: string;
-  revaluation_scenario: string;
-  max_risk: string;
+  undervalued_reason: string;
+  watch_points: string;
 }
 
-export const DIAGNOSIS_SCHEMA_DESCRIPTIONS: Record<keyof ParsedDiagnosisFields, string> = {
-  business_summary: '何で稼いでいる会社か、収益源と商流の核心を端的な一行で記述する。',
-  undervalued_reason:
-    '「①市場が抱いている表面的な懸念・不人気な理由」と「②それに対する逆張りの反論（懸念が過剰である理由や、参入障壁・隠れた強みとして捉え直せる点）」を明確に対比させて記述する。数値を単純に読み上げないこと。',
+export const DIAGNOSIS_SCHEMA_DESCRIPTIONS = {
+  business_summary: '何で稼ぐ会社かを端的な1行（30〜50字目安）で記述する。',
+  earnings_actual:
+    '売上高◯億円(±X.X%)、営業益◯億円(±X.X%)、純利益◯億円(±X.X%)、進捗率X.X%(前年X.X%)、修正・配当有無、CF特記事項を体言止め中心で記載（100〜140字目安）。不明項目は単に「要確認」。',
+  earnings_factor:
+    '牽引・押し下げた事業と市場背景を的確に記載（100〜140字目安）。',
+  earnings_outlook:
+    '経営陣の表現の変化・強調点・省略点から読み取れるリスクと期待を的確に記載（100〜140字目安）。',
+  earnings_verdict:
+    'この決算をひとことで斬る、キャッチーで辛口な総評を1行（30〜50字目安）で記載。',
   dividend_sustainability:
-    '収益構造の安定性・財務余力・営業利益とEPSの成長バランスや還元指標（配当性向・DOE）の傾向から、一過性の好業績による罠ではないか・減配リスクは低いかを論理的に検証する。未知の直近決算値や特別配当の有無を推測で断定しないこと。',
-  revaluation_scenario:
-    '何が起きたら市場の誤解やディスカウントが解消され株価が見直されるか、具体的なカタリストを記述する。',
-  max_risk:
-    '逆張りシナリオが崩壊し万年割安（バリュートラップ）に終わる致命的な条件を1つに絞って辛口に指摘する。',
-};
+    '一過性利益・特別配当、累進配当やDOE導入、増配姿勢と継続性を記載（100〜140字目安）。PDF外でも近年の事実からの推定可。確認できなければ単に「要確認」。',
+  undervalued_reason:
+    '市場の懸念・バリュートラップ有無と、裏にある強み・参入障壁を対比し記載（100〜140字目安）。',
+  watch_points:
+    '期待される好材料と最大リスクを各1つに絞り、具体的に指摘する（100〜140字目安）。',
+} as const;
 
 function fmtPct(v: number | null, signed = false): string {
   if (v == null || !Number.isFinite(v)) return '不明';
@@ -111,6 +135,7 @@ export function stockToDiagnosisInput(stock: StockRecord): StockDiagnosisInput {
   return {
     code: stock.code,
     name: stock.name,
+    price: stock.yahoo?.price ?? null,
     dividendYield: stock.yahoo?.dividendYield ?? stock.edinet.dividendYield ?? null,
     payoutRatio: stock.edinet.payoutRatio ?? null,
     forecastDoe: stock.edinet.forecastDoe ?? null,
@@ -122,18 +147,45 @@ export function stockToDiagnosisInput(stock: StockRecord): StockDiagnosisInput {
   };
 }
 
-export function buildDiagnosisPrompt(input: StockDiagnosisInput): string {
-  return `あなたは市場のコンセンサスを疑い、大衆が見落とす「本質的な企業価値」を見抜く逆張り志向のシニア株式アナリストです。
-スクリーニングした割安・高配当株について、単なる一般論ではなく「市場はこう懸念しているが、実態はこうだ」「一見リスクに見えるが、こういう強み・参入障壁の裏返しでもある」といった、逆張り投資の判断に直結する定性的な深い洞察を提供してください。
+export function buildDiagnosisPrompt(
+  input: StockDiagnosisInput,
+  options: { hasPdf?: boolean; pdfTitle?: string | null; pdfDate?: string | null } = {},
+): string {
+  const hasPdf = Boolean(options.hasPdf);
+  const pdfMeta = hasPdf
+    ? `添付PDF: ${options.pdfTitle || '直近決算短信PDF'}${options.pdfDate ? `（発表日: ${options.pdfDate}）` : ''}`
+    : '添付PDF: なし（新規上場等により直近決算短信が未公開）';
 
-【数値データの扱いと事実確認のルール】
-・渡された数値は最新情報と異なる場合があるため、数値をそのまま文章中で読み上げたり単純に説明したりしないこと。
-・数値は「企業の事業構造、資本政策、利益の質（例：営業利益成長率とEPS成長率の乖離など）、市場の評価ギャップ」を推論するための手がかりとして裏側で活用すること。
-・知識にない直近決算の具体的な数値や特別配当の有無を推測で断定（捏造）せず、ビジネスモデルと財務体質から論理的に検証すること。
+  const earningsSectionSpec = hasPdf
+    ? `2. "earnings_summary": 添付の決算短信PDFを読み、数字と経営陣の言葉遣い・省略点から4行出力（先頭の「【実績】」等のラベルは不要。不明項目は単に「要確認」）。
+   - "actual": 売上・営業益・純利益（億円・前年比±%）、進捗率(前年比)、修正・配当有無、CF特記事項（100〜140字目安）。
+   - "factor": 牽引・押し下げた事業と市場背景（100〜140字目安）。
+   - "outlook": 経営陣の表現の変化や行間から読めるリスクと期待（100〜140字目安）。
+   - "verdict": 決算をひとことで斬る辛口総評を1行で（30〜50字目安）。`
+    : `2. "earnings_summary": 添付の決算短信PDFが無いため、必ず null を出力すること。`;
+
+  const exampleEarnings = hasPdf
+    ? `{
+    "actual": "売上◯億円(+X.X%)、営業益◯億円(+X.X%)、純利益◯億円(+X.X%)、進捗X.X%(前年要確認)、予想据え置き、営業CF増",
+    "factor": "...",
+    "outlook": "...",
+    "verdict": "..."
+  }`
+    : 'null';
+
+  return `あなたは逆張り志向のシニア株式アナリストです。添付の決算短信PDF${hasPdf ? '（画像ページ含む全ページ）' : '（なし）'}、スクリーニング指標、および近年の既知の事実から、無駄を削ぎ落とした簡潔・辛口な分析をJSONで出力してください。
+
+【厳守ルール】
+・各項目は指定の文字数目安（100〜140字目安）で要点を過不足なくまとめ、冗長な前置きや重複説明は書かないこと。
+・情報源はPDF内だけに限定せず、累進配当・DOE方針・事業環境など近年の事実から合理的に推定してよい。ただし数値の捏造は禁止。確認できなければ長々と説明せず単に「要確認」と書くこと。
+・スクリーニング指標の単純な読み上げは避けること。
+・純粋なJSONオブジェクトのみ出力（マークダウンのコードブロック不要）。
 
 【対象銘柄】
 ・銘柄コード: ${input.code}
 ・企業名: ${input.name}
+・${pdfMeta}
+・現在株価: ${input.price != null ? `${input.price.toLocaleString('ja-JP')}円` : '不明'}
 ・配当利回り: ${input.dividendYield != null ? `${input.dividendYield.toFixed(2)}%` : '不明'}
 ・配当性向: ${fmtPct(input.payoutRatio)}
 ・予想DOE: ${fmtPct(input.forecastDoe)}
@@ -144,26 +196,30 @@ export function buildDiagnosisPrompt(input: StockDiagnosisInput): string {
 ・営業利益成長率(3年): ${fmtPct(input.oiCagr3y, true)}
 
 【出力要件】
-以下の5つの項目について、表面的な解説を排し、業界構造・ビジネスモデル・市場心理に踏み込んで鋭く解説してください。
-必ず指定のキー名を持つ純粋なJSONオブジェクトのみを出力してください（マークダウンのコードブロック記法は不要）。
-
-1. "business_summary": 何で稼いでいる会社か、収益源と商流の核心を端的な一行で。
-2. "undervalued_reason": なぜ今安く放置されているのか。必ず「①市場が抱いている表面的な懸念・不人気な理由」と、「②それに対する逆張りの反論（懸念が過剰である理由や、一見弱み・リスクに見える要素が実は参入障壁や隠れた強みとして捉え直せる点）」を明確に対比させて記述すること。
-3. "dividend_sustainability": 配当・利益の継続性チェック。収益構造の安定性（ストック性や市況耐性）、財務余力、営業利益とEPSの成長バランスや還元指標（配当性向・DOE）の傾向から、一過性の好業績による罠ではないか・減配リスクは低いかを具体的に検証すること。
-4. "revaluation_scenario": 再評価シナリオ。何が起きたら市場の誤解やディスカウントが解消され、株価が見直されるか（具体的なカタリスト）。
-5. "max_risk": 最大リスク。逆張りシナリオが崩壊し「万年割安（バリュートラップ）」に終わる致命的な条件を1つに絞って辛口に指摘すること。
+1. "business_summary": 何で稼ぐ会社かを端的な1行で（30〜50字目安）。
+${earningsSectionSpec}
+3. "dividend_sustainability": 一過性利益・特別配当、累進配当/DOE、増配姿勢と利益の継続性を${hasPdf ? 'PDF・財務指標・近年の事実から' : '財務指標・近年の事実から'}記載（100〜140字目安）。不明なら単に「要確認」。
+4. "undervalued_reason": 市場の懸念・バリュートラップ有無と、裏にある強み・参入障壁を対比し記載（100〜140字目安）。
+5. "watch_points": 好材料と最大リスクを各1つに絞り具体的に指摘（100〜140字目安）。
 
 JSON形式例:
 {
   "business_summary": "...",
-  "undervalued_reason": "...",
+  "earnings_summary": ${exampleEarnings},
   "dividend_sustainability": "...",
-  "revaluation_scenario": "...",
-  "max_risk": "..."
+  "undervalued_reason": "...",
+  "watch_points": "..."
 }`;
 }
 
-export function parseDiagnosisJson(rawText: string): ParsedDiagnosisFields {
+function stripLeadingTag(text: string, tag: string): string {
+  return text.replace(new RegExp(`^\\s*【${tag}】\\s*`), '').trim();
+}
+
+export function parseDiagnosisJson(
+  rawText: string,
+  options: { expectEarningsSummary?: boolean } = {},
+): ParsedDiagnosisFields {
   const cleaned = rawText
     .trim()
     .replace(/^```(?:json)?\s*/i, '')
@@ -171,30 +227,56 @@ export function parseDiagnosisJson(rawText: string): ParsedDiagnosisFields {
     .trim();
 
   const parsed = JSON.parse(cleaned) as Partial<ParsedDiagnosisFields>;
-  const keys: (keyof ParsedDiagnosisFields)[] = [
+  const requiredStringKeys = [
     'business_summary',
-    'undervalued_reason',
     'dividend_sustainability',
-    'revaluation_scenario',
-    'max_risk',
-  ];
+    'undervalued_reason',
+    'watch_points',
+  ] as const;
 
-  for (const key of keys) {
-    if (typeof parsed[key] !== 'string' || parsed[key].trim().length === 0) {
+  for (const key of requiredStringKeys) {
+    if (typeof parsed[key] !== 'string' || parsed[key]!.trim().length === 0) {
       throw new Error(`AI出力の必須キー "${key}" が不足しています。`);
     }
   }
 
+  let earningsSummary: EarningsSummary | null = null;
+  if (options.expectEarningsSummary !== false && parsed.earnings_summary != null) {
+    const es = parsed.earnings_summary as Partial<EarningsSummary>;
+    if (
+      typeof es.actual === 'string' &&
+      es.actual.trim() &&
+      typeof es.factor === 'string' &&
+      es.factor.trim() &&
+      typeof es.outlook === 'string' &&
+      es.outlook.trim() &&
+      typeof es.verdict === 'string' &&
+      es.verdict.trim()
+    ) {
+      earningsSummary = {
+        actual: stripLeadingTag(es.actual, '実績'),
+        factor: stripLeadingTag(es.factor, '要因'),
+        outlook: stripLeadingTag(es.outlook, '今後'),
+        verdict: stripLeadingTag(es.verdict, '総評'),
+      };
+    } else if (options.expectEarningsSummary === true) {
+      throw new Error('AI出力の "earnings_summary" の必須4項目が不足しています。');
+    }
+  } else if (options.expectEarningsSummary === true) {
+    throw new Error('決算短信PDFがある銘柄で "earnings_summary" が空になっています。');
+  }
+
   return {
     business_summary: parsed.business_summary!.trim(),
-    undervalued_reason: parsed.undervalued_reason!.trim(),
+    earnings_summary: earningsSummary,
     dividend_sustainability: parsed.dividend_sustainability!.trim(),
-    revaluation_scenario: parsed.revaluation_scenario!.trim(),
-    max_risk: parsed.max_risk!.trim(),
+    undervalued_reason: parsed.undervalued_reason!.trim(),
+    watch_points: parsed.watch_points!.trim(),
   };
 }
 
 export function formatModelBadge(modelUsed: string): string {
+  if (modelUsed.includes('helium')) return 'gemini helium';
   if (modelUsed.includes('4-hydrogen')) return 'gemini 4 hydrogen';
   if (modelUsed.includes('3.5')) return 'gemini 3.5';
   if (modelUsed.includes('3.1')) return 'gemini 3.1';
@@ -215,6 +297,18 @@ export function formatDiagnosisUpdatedLabel(
   return `更新日${datePart}`;
 }
 
+export function formatEarningsDateLabel(
+  earningsDate: string | null | undefined,
+): string {
+  if (!earningsDate) return '';
+  const m = earningsDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return '';
+  const month = Number.parseInt(m[2], 10);
+  const day = Number.parseInt(m[3], 10);
+  if (!month || !day) return '';
+  return `発表日${month}/${day}`;
+}
+
 export function countDiagnosesByModelOnJstDate(
   diagnoses: Record<string, StockAiDiagnosis>,
   model: string,
@@ -232,19 +326,35 @@ export function countDiagnosesByModelOnJstDate(
   return count;
 }
 
+export function isValidEarningsSummary(val: unknown): val is EarningsSummary {
+  if (!val || typeof val !== 'object') return false;
+  const obj = val as Partial<EarningsSummary>;
+  return (
+    typeof obj.actual === 'string' &&
+    typeof obj.factor === 'string' &&
+    typeof obj.outlook === 'string' &&
+    typeof obj.verdict === 'string'
+  );
+}
+
 export function isValidCachedDiagnosis(
   item: unknown,
   expectedCode: string,
 ): item is StockAiDiagnosis {
   if (!item || typeof item !== 'object') return false;
   const obj = item as Partial<StockAiDiagnosis>;
+  const hasValidEarnings =
+    obj.earnings_summary === null ||
+    obj.earnings_summary === undefined ||
+    isValidEarningsSummary(obj.earnings_summary);
   return (
     obj.code === expectedCode &&
+    obj.schemaVersion === AI_DIAGNOSIS_SCHEMA_VERSION &&
     typeof obj.business_summary === 'string' &&
-    typeof obj.undervalued_reason === 'string' &&
+    hasValidEarnings &&
     typeof obj.dividend_sustainability === 'string' &&
-    typeof obj.revaluation_scenario === 'string' &&
-    typeof obj.max_risk === 'string' &&
+    typeof obj.undervalued_reason === 'string' &&
+    typeof obj.watch_points === 'string' &&
     typeof obj.modelUsed === 'string'
   );
 }
@@ -268,12 +378,21 @@ export function mergeDiagnosisRecords(
 ): Record<string, StockAiDiagnosis> {
   const merged: Record<string, StockAiDiagnosis> = { ...primary };
   for (const [code, candidate] of Object.entries(secondary)) {
+    if (!isValidCachedDiagnosis(candidate, code)) continue;
     const winner = pickNewerDiagnosis(merged[code], candidate);
     if (winner) {
       merged[code] = winner;
     }
   }
   return merged;
+}
+
+export function formatDiagnosisSearchText(diag: StockAiDiagnosis | undefined): string {
+  if (!diag) return '';
+  const es = diag.earnings_summary
+    ? `${diag.earnings_summary.actual} ${diag.earnings_summary.factor} ${diag.earnings_summary.outlook} ${diag.earnings_summary.verdict}`
+    : '';
+  return `${diag.business_summary} ${es} ${diag.dividend_sustainability} ${diag.undervalued_reason} ${diag.watch_points}`;
 }
 
 export function buildChatGptConsultUrl(
@@ -286,16 +405,27 @@ export function buildChatGptConsultUrl(
   const roe = stock.yahoo?.roe ?? stock.edinet.roe;
 
   const lines = [
-    `日本株「${stock.code} ${stock.name}」(${stock.market}・${stock.industry})のAI診断について相談です。`,
+    `日本株「${stock.code} ${stock.name}」(${stock.market}・${stock.industry})のAI診断・決算要約について相談です。`,
     `指標: 株価 ${price != null ? `${price.toLocaleString('ja-JP')}円` : '-'} / 配当利回り ${div != null ? `${div.toFixed(2)}%` : '-'} / PBR ${pbr != null ? `${pbr.toFixed(2)}倍` : '-'} / ROE ${roe != null ? `${roe.toFixed(1)}%` : '-'}`,
-    `事業特色: ${diagnosis.business_summary}`,
-    `なぜ今安く放置されているのか: ${diagnosis.undervalued_reason}`,
-    `配当・利益の継続性チェック: ${diagnosis.dividend_sustainability}`,
-    `再評価シナリオ: ${diagnosis.revaluation_scenario}`,
-    `最大リスク: ${diagnosis.max_risk}`,
-    '',
-    'この定性分析の妥当性や、投資判断上で追加チェックすべきポイントを深掘りして教えてください。',
+    `●事業特色: ${diagnosis.business_summary}`,
   ];
+
+  if (diagnosis.earnings_summary) {
+    const label = formatEarningsDateLabel(diagnosis.earnings_date);
+    lines.push(`●直近の決算要約${label ? ` [${label}]` : ''}`);
+    lines.push(`【実績】${diagnosis.earnings_summary.actual}`);
+    lines.push(`【要因】${diagnosis.earnings_summary.factor}`);
+    lines.push(`【今後】${diagnosis.earnings_summary.outlook}`);
+    lines.push(`【総評】${diagnosis.earnings_summary.verdict}`);
+  }
+
+  lines.push(
+    `●利益・配当の継続性チェック: ${diagnosis.dividend_sustainability}`,
+    `●なぜ安く放置されているのか: ${diagnosis.undervalued_reason}`,
+    `●今後注目すべき事: ${diagnosis.watch_points}`,
+    '',
+    'この定性分析と決算の読み解きの妥当性、投資判断上で追加チェックすべきポイントを深掘りして教えてください。',
+  );
 
   return `https://chatgpt.com/?q=${encodeURIComponent(lines.join('\n'))}`;
 }
@@ -314,9 +444,19 @@ export function isDiagnosisStale(
   maxAgeDays: number = 6,
 ): boolean {
   if (!diagnosis || !diagnosis.generatedAt) return true;
+  if (diagnosis.schemaVersion !== AI_DIAGNOSIS_SCHEMA_VERSION) return true;
   const ts = Date.parse(diagnosis.generatedAt);
   if (Number.isNaN(ts)) return true;
   return nowMs - ts >= maxAgeDays * 86_400_000;
+}
+
+export function hasNewerEarningsPdf(
+  existing: StockAiDiagnosis | undefined,
+  latestPdfUrl: string | null | undefined,
+): boolean {
+  if (!latestPdfUrl) return false;
+  if (!existing) return true;
+  return existing.earnings_pdf_url !== latestPdfUrl;
 }
 
 export function selectCodesForAiDiagnosis(params: {
@@ -324,6 +464,7 @@ export function selectCodesForAiDiagnosis(params: {
   newEntrantCodes: string[];
   existingDiagnoses: Record<string, StockAiDiagnosis>;
   isSaturday: boolean;
+  latestPdfUrlsByCode?: Record<string, string | null>;
   nowMs?: number;
   maxAgeDays?: number;
 }): string[] {
@@ -332,11 +473,20 @@ export function selectCodesForAiDiagnosis(params: {
     newEntrantCodes,
     existingDiagnoses,
     isSaturday,
+    latestPdfUrlsByCode,
     nowMs = Date.now(),
     maxAgeDays = 6,
   } = params;
 
   const selected = new Set<string>();
+
+  if (latestPdfUrlsByCode) {
+    for (const [code, pdfUrl] of Object.entries(latestPdfUrlsByCode)) {
+      if (stocks[code] && hasNewerEarningsPdf(existingDiagnoses[code], pdfUrl)) {
+        selected.add(code);
+      }
+    }
+  }
 
   if (isSaturday) {
     for (const code of Object.keys(stocks)) {
@@ -354,4 +504,3 @@ export function selectCodesForAiDiagnosis(params: {
   }
   return Array.from(selected);
 }
-

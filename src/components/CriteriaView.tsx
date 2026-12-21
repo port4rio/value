@@ -65,13 +65,13 @@ export function CriteriaView() {
             <strong className="text-[#f1f5f9]">卒業生の1年追跡と取得データ</strong>: 翌日以降にスクリーニング条件から外れた銘柄は「卒業生」へ移行し、卒業日から<strong className="text-[#bef264]">{ALUMNI_TRACKING_DAYS}日間</strong>追跡します。卒業後も <code className="font-mono bg-[#142a1f] text-[#a3e635] px-1 rounded">yahoo-finance2</code> により<strong className="text-[#f1f5f9]">現在株価・前日比%・時価総額・配当利回り・PBR・ROE・6か月日足チャート</strong>を毎回更新し、卒業時株価との比較で<strong className="text-[#f1f5f9]">卒業後騰落率</strong>を算出します（自己資本比率・配当性向・予想DOE・EPS成長率・営利成長率・売上推移などの EDINET DB 財務指標は卒業時の値を保持します）。
           </li>
           <li>
-            <strong className="text-[#f1f5f9]">AI銘柄診断（Gemini 4 / 3.5 自動作成）と ChatGPT セカンドオピニオン</strong>: 詳細パネルの「AIバリュースコープ」では、<strong className="text-[#bef264]">Gemini 4 Hydrogen</strong> および <strong className="text-[#bef264]">Gemini 3.5 Flash Lite</strong>（予備: Gemini 3.1 Flash Lite）を用いて定性診断（事業特色・割安理由・配当継続性・再評価シナリオ・最大リスク）を自動作成します。さらに下部の「ChatGPTに相談」ボタンから銘柄指標・診断内容をそのまま引き継ぎ、<strong className="text-[#f1f5f9]">ChatGPT でセカンドオピニオン</strong>を得ることも可能です。
+            <strong className="text-[#f1f5f9]">AIバリュースコープ（AI診断＋決算短信PDF丸ごと要約）と ChatGPT セカンドオピニオン</strong>: 詳細パネルでは、Yahoo!ファイナンスの直近決算短信PDFをテキスト抽出せずそのまま <strong className="text-[#bef264]">Gemini Helium</strong> → <strong className="text-[#bef264]">Gemini 4 Hydrogen</strong> → <strong className="text-[#bef264]">Gemini 3.5 Flash Lite（思考: low）</strong> → <strong className="text-[#bef264]">Gemini 3.1 Flash Lite（思考: low）</strong> へ渡し、事業特色・直近決算要約（実績/要因/今後/総評）・利益と配当の継続性・割安の理由・今後注目すべき事を自動作成します（未開示・新規上場直後の銘柄は決算要約が空欄になります）。さらに下部の「ChatGPTに相談」ボタンからセカンドオピニオンも得られます。
           </li>
           <li>
             <strong className="text-[#f1f5f9]">自動更新スケジュール（Cloudflare × GitHub Pages）</strong>: Cloudflare Workers の Cron トリガーから GitHub Actions（<code className="font-mono bg-[#142a1f] text-[#a3e635] px-1 rounded">.github/workflows/daily-update.yml</code>）を起動し、JSON保存と GitHub Pages 公開を自動実行しています。
             <ul className="list-disc pl-5 mt-1 space-y-0.5 text-[#9ab7a8]">
-              <li><strong className="text-[#e6efe9]">平日 16:20 JST</strong>: EDINET DB スクリーニング、現役・卒業生の Yahoo Finance 更新、新規・再入生銘柄の AI 診断作成</li>
-              <li><strong className="text-[#e6efe9]">土曜 09:20 JST</strong>: Yahoo Finance 最新データ更新、および生成から6日以上経過した銘柄の AI 診断を自動再作成</li>
+              <li><strong className="text-[#e6efe9]">平日 16:20 JST</strong>: EDINET DB スクリーニング、現役・卒業生の Yahoo Finance 更新、新規・再入生銘柄および新しい決算短信が出た銘柄の AI 診断・決算要約更新</li>
+              <li><strong className="text-[#e6efe9]">土曜 09:20 JST</strong>: Yahoo Finance 最新データ更新、および新着決算短信・生成から6日以上経過した銘柄の AI 診断・決算要約を再作成</li>
             </ul>
           </li>
         </ul>

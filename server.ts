@@ -107,6 +107,7 @@ async function startServer() {
       : {
           code,
           name: String(bodyMetrics?.name ?? code),
+          price: bodyMetrics?.price ?? null,
           dividendYield: bodyMetrics?.dividendYield ?? null,
           payoutRatio: bodyMetrics?.payoutRatio ?? null,
           forecastDoe: bodyMetrics?.forecastDoe ?? null,

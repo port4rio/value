@@ -10,7 +10,7 @@ import {
 } from './components/StockDetailDrawer';
 import { StockTable } from './components/StockTable';
 import { TopBar } from './components/TopBar';
-import { mergeDiagnosisRecords } from './utils/aiDiagnosis';
+import { AI_DIAGNOSIS_LOCAL_KEY, mergeDiagnosisRecords } from './utils/aiDiagnosis';
 import type {
   AlumniDatabase,
   ChartPoint,
@@ -25,6 +25,7 @@ import {
   computePostGraduationReturn,
   computeStockMetricRanks,
   filterAndSortStocks,
+  getDefaultSortDirection,
   getEffectiveDividendYield,
   getEffectiveMarketCap,
   getEffectivePbr,
@@ -32,7 +33,7 @@ import {
   getJstDateString,
 } from './utils/screenerLogic';
 
-const DIAGNOSIS_LOCAL_KEY = 'value_alumni_ai_diagnoses_v1';
+const DIAGNOSIS_LOCAL_KEY = AI_DIAGNOSIS_LOCAL_KEY;
 
 export default function App() {
   const [db, setDb] = useState<AlumniDatabase | null>(null);
@@ -172,9 +173,7 @@ export default function App() {
       setSortDirection((prev) => (prev === 'desc' ? 'asc' : 'desc'));
     } else {
       setSortField(field);
-      setSortDirection(
-        field === 'code' || field === 'name' || field === 'pbr' ? 'asc' : 'desc',
-      );
+      setSortDirection(getDefaultSortDirection(field));
     }
   }
 

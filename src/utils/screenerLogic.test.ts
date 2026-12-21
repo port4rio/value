@@ -11,6 +11,7 @@ import {
   detectThresholdDeviation,
   EDINET_SCREENER_URL,
   filterAndSortStocks,
+  getDefaultSortDirection,
   getLimeRankColor,
   getMetricRankClass,
   LIME_GRADIENT_COLORS,
@@ -216,11 +217,20 @@ test('filterAndSortStocks filters and sorts deterministically', () => {
     {
       '6902': {
         code: '6902',
+        schemaVersion: 2,
         business_summary: '自動車部品の大手',
-        undervalued_reason: 'EVシフト懸念',
+        earnings_date: '2026-10-29',
+        earnings_title: '2027年３月期 第２四半期決算短信（PDF）',
+        earnings_pdf_url: null,
+        earnings_summary: {
+          actual: '増収増益',
+          factor: '電動化拡大',
+          outlook: '品質費用に注意',
+          verdict: '堅調な内容',
+        },
         dividend_sustainability: '安定増配',
-        revaluation_scenario: 'ソフト領域拡大',
-        max_risk: 'サプライチェーン地政学リスク',
+        undervalued_reason: 'EVシフト懸念',
+        watch_points: '好材料: ソフト領域拡大 / 最大リスク: サプライチェーン地政学リスク',
         modelUsed: 'gemini-3.5-flash-lite',
         generatedAt: '2026-12-10T00:00:00.000Z',
       },
@@ -254,5 +264,16 @@ test('computeTopMetricRanks ranks top 12 desc/asc and maps lime gradient colors'
   assert.equal(fullRanks.pbr['1014'], undefined);
   assert.equal(getMetricRankClass(fullRanks.pbr['1014'], 'text-[#e6efe9]'), 'text-[#e6efe9]');
   assert.match(getMetricRankClass(fullRanks.pbr['1000'], 'text-[#e6efe9]'), /#a3e635/);
+});
+
+test('getDefaultSortDirection starts ascending for 滞在, 卒業後, コード, 企業名, PBR', () => {
+  assert.equal(getDefaultSortDirection('daysStayed'), 'asc');
+  assert.equal(getDefaultSortDirection('daysSinceGraduation'), 'asc');
+  assert.equal(getDefaultSortDirection('code'), 'asc');
+  assert.equal(getDefaultSortDirection('name'), 'asc');
+  assert.equal(getDefaultSortDirection('pbr'), 'asc');
+  assert.equal(getDefaultSortDirection('marketCap'), 'desc');
+  assert.equal(getDefaultSortDirection('postGradReturn'), 'desc');
+  assert.equal(getDefaultSortDirection('dividendYield'), 'desc');
 });
 

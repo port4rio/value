@@ -60,7 +60,7 @@ jobs:
             npm run update-data
           fi
 
-      - name: Run scheduled AI diagnosis update (targeted / new & missing / Saturday >=6d refresh)
+      - name: Run scheduled AI diagnosis & 決算短信 PDF summary update
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_CODES: ${{ inputs.ai_codes }}

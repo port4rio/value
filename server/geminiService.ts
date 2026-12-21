@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import type { StockAiDiagnosis } from '../src/types/stock';
 import {
+  AI_DIAGNOSIS_SCHEMA_VERSION,
   AI_MODEL_POLICIES,
   AI_RETRY_DELAY_MS,
   AI_SAME_MODEL_MAX_ATTEMPTS,
@@ -18,6 +19,12 @@ import {
   type StockDiagnosisInput,
 } from '../src/utils/aiDiagnosis';
 import { getJstDateString } from '../src/utils/screenerLogic';
+import {
+  downloadTanshinPdf,
+  fetchLatestTanshinPdf,
+  type TanshinPdfData,
+  type TanshinPdfLink,
+} from '../scripts/yahooFinancialsScraper';
 
 export const AI_CACHE_FILE_PATH = path.resolve(
   process.cwd(),
@@ -26,36 +33,83 @@ export const AI_CACHE_FILE_PATH = path.resolve(
 
 const MODEL_POLICIES = AI_MODEL_POLICIES;
 
-const DIAGNOSIS_RESPONSE_SCHEMA = {
+const DIAGNOSIS_RESPONSE_SCHEMA_WITH_PDF = {
   type: Type.OBJECT,
   properties: {
     business_summary: {
       type: Type.STRING,
       description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.business_summary,
     },
-    undervalued_reason: {
-      type: Type.STRING,
-      description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.undervalued_reason,
+    earnings_summary: {
+      type: Type.OBJECT,
+      description: '添付された決算短信PDFの4行要約',
+      properties: {
+        actual: {
+          type: Type.STRING,
+          description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.earnings_actual,
+        },
+        factor: {
+          type: Type.STRING,
+          description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.earnings_factor,
+        },
+        outlook: {
+          type: Type.STRING,
+          description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.earnings_outlook,
+        },
+        verdict: {
+          type: Type.STRING,
+          description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.earnings_verdict,
+        },
+      },
+      required: ['actual', 'factor', 'outlook', 'verdict'],
     },
     dividend_sustainability: {
       type: Type.STRING,
       description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.dividend_sustainability,
     },
-    revaluation_scenario: {
+    undervalued_reason: {
       type: Type.STRING,
-      description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.revaluation_scenario,
+      description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.undervalued_reason,
     },
-    max_risk: {
+    watch_points: {
       type: Type.STRING,
-      description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.max_risk,
+      description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.watch_points,
     },
   },
   required: [
     'business_summary',
-    'undervalued_reason',
+    'earnings_summary',
     'dividend_sustainability',
-    'revaluation_scenario',
-    'max_risk',
+    'undervalued_reason',
+    'watch_points',
+  ],
+};
+
+const DIAGNOSIS_RESPONSE_SCHEMA_NO_PDF = {
+  type: Type.OBJECT,
+  properties: {
+    business_summary: {
+      type: Type.STRING,
+      description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.business_summary,
+    },
+    dividend_sustainability: {
+      type: Type.STRING,
+      description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.dividend_sustainability,
+    },
+    undervalued_reason: {
+      type: Type.STRING,
+      description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.undervalued_reason,
+    },
+    watch_points: {
+      type: Type.STRING,
+      description: DIAGNOSIS_SCHEMA_DESCRIPTIONS.watch_points,
+    },
+  },
+  required: [
+    'business_summary',
+    'dividend_sustainability',
+    'undervalued_reason',
+    'watch_points',
   ],
 };
 
@@ -198,19 +252,53 @@ function extractHttpStatus(err: unknown): number | undefined {
   return anyErr.status ?? anyErr.statusCode ?? (typeof anyErr.code === 'number' ? anyErr.code : undefined);
 }
 
+function mapThinkingLevel(
+  level: AiModelPolicy['thinkingLevel'],
+): ThinkingLevel | undefined {
+  switch (level) {
+    case 'minimal':
+      return ThinkingLevel.MINIMAL;
+    case 'low':
+      return ThinkingLevel.LOW;
+    case 'medium':
+      return ThinkingLevel.MEDIUM;
+    case 'high':
+      return ThinkingLevel.HIGH;
+    default:
+      return undefined;
+  }
+}
+
 async function callModelPaced(
   ai: GoogleGenAI,
   policy: AiModelPolicy,
   prompt: string,
+  pdfData: TanshinPdfData | null,
   minDelayMs?: number,
 ): Promise<{ text: string; modelUsed: string }> {
   await waitForModelRateLimit(policy, minDelayMs);
+  const thinkingLevel = mapThinkingLevel(policy.thinkingLevel);
+  const contents = pdfData
+    ? [
+        {
+          inlineData: {
+            mimeType: 'application/pdf',
+            data: pdfData.buffer.toString('base64'),
+          },
+        },
+        prompt,
+      ]
+    : prompt;
+
   const response = await ai.models.generateContent({
     model: policy.model,
-    contents: prompt,
+    contents,
     config: {
       responseMimeType: 'application/json',
-      responseSchema: DIAGNOSIS_RESPONSE_SCHEMA,
+      responseSchema: pdfData
+        ? DIAGNOSIS_RESPONSE_SCHEMA_WITH_PDF
+        : DIAGNOSIS_RESPONSE_SCHEMA_NO_PDF,
+      ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}),
     },
   });
   const text = response.text;
@@ -222,7 +310,10 @@ async function callModelPaced(
 
 export async function generateStockDiagnosis(
   input: StockDiagnosisInput,
-  options: { force?: boolean } = {},
+  options: {
+    force?: boolean;
+    prefetchedLink?: TanshinPdfLink | null | undefined;
+  } = {},
 ): Promise<StockAiDiagnosis> {
   ensureCacheLoaded();
 
@@ -241,9 +332,31 @@ export async function generateStockDiagnosis(
 
   const run = (async () => {
     const ai = getGeminiClient();
-    const prompt = buildDiagnosisPrompt(input);
-    const errors: string[] = [];
 
+    // Fetch raw 決算短信 PDF directly without text extraction (handles scanned/garbled PDFs)
+    let pdfData: TanshinPdfData | null = null;
+    try {
+      if (options.prefetchedLink !== undefined) {
+        pdfData = options.prefetchedLink
+          ? await downloadTanshinPdf(options.prefetchedLink)
+          : null;
+      } else {
+        pdfData = await fetchLatestTanshinPdf(input.code);
+      }
+    } catch (err) {
+      console.warn(
+        `[Tanshin PDF] ${input.code} lookup failed; proceeding without PDF:`,
+        err instanceof Error ? err.message : String(err),
+      );
+      pdfData = null;
+    }
+
+    const prompt = buildDiagnosisPrompt(input, {
+      hasPdf: Boolean(pdfData),
+      pdfTitle: pdfData?.title ?? null,
+      pdfDate: pdfData?.disclosedDate ?? null,
+    });
+    const errors: string[] = [];
     const jstDate = getJstDateString();
 
     for (let i = 0; i < MODEL_POLICIES.length; i++) {
@@ -260,14 +373,25 @@ export async function generateStockDiagnosis(
             ai,
             policy,
             prompt,
+            pdfData,
             delayOverride,
           );
           consecutive429ByDateAndModel.set(`${jstDate}:${policy.model}`, 0);
           recordDailyUsage(policy, jstDate);
-          const fields = parseDiagnosisJson(text);
+          const fields = parseDiagnosisJson(text, {
+            expectEarningsSummary: Boolean(pdfData),
+          });
           const result: StockAiDiagnosis = {
             code: input.code,
-            ...fields,
+            schemaVersion: AI_DIAGNOSIS_SCHEMA_VERSION,
+            business_summary: fields.business_summary,
+            earnings_date: pdfData?.disclosedDate ?? null,
+            earnings_title: pdfData?.title ?? null,
+            earnings_pdf_url: pdfData?.pdfUrl ?? null,
+            earnings_summary: pdfData ? fields.earnings_summary : null,
+            dividend_sustainability: fields.dividend_sustainability,
+            undervalued_reason: fields.undervalued_reason,
+            watch_points: fields.watch_points,
             modelUsed,
             generatedAt: new Date().toISOString(),
           };

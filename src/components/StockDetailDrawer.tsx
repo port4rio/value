@@ -1,20 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  AlertTriangle,
   Building2,
   Clock,
+  Eye,
   ExternalLink,
+  FileText,
   MessageSquare,
   RefreshCw,
   ShieldCheck,
   Sparkles,
-  TrendingUp,
   X,
 } from 'lucide-react';
 import type { ChartPoint, StockAiDiagnosis, StockRecord } from '../types/stock';
 import {
+  AI_DIAGNOSIS_LOCAL_KEY,
   buildChatGptConsultUrl,
   formatDiagnosisUpdatedLabel,
+  formatEarningsDateLabel,
   formatModelBadge,
   isValidCachedDiagnosis,
   pickNewerDiagnosis,
@@ -46,7 +48,7 @@ interface StockDetailDrawerProps {
   onDiagnosisLoaded?: (diag: StockAiDiagnosis) => void;
 }
 
-const LOCAL_STORAGE_KEY = 'value_alumni_ai_diagnoses_v1';
+const LOCAL_STORAGE_KEY = AI_DIAGNOSIS_LOCAL_KEY;
 const memoryDiagnosisCache = new Map<string, StockAiDiagnosis>();
 let staticBundlePromise: Promise<Record<string, StockAiDiagnosis>> | null = null;
 
@@ -800,20 +802,60 @@ export function StockDetailDrawer({
                   </p>
                 </article>
 
-                <article className="bg-[#0c1a13] border border-[#1b3629] rounded-md px-2.5 py-2">
-                  <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#fbbf24] mb-1">
-                    <Clock className="w-3.5 h-3.5 shrink-0" />
-                    <h4>なぜ今安く放置されているのか</h4>
+                <article className="bg-[#0c1a13] border border-[#1f4131] rounded-md px-2.5 py-2">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#a3e635] min-w-0">
+                      <FileText className="w-3.5 h-3.5 shrink-0" />
+                      <h4 className="truncate">直近の決算要約</h4>
+                      {formatEarningsDateLabel(diagnosis.earnings_date) && (
+                        <span className="text-[11px] font-normal text-[#7ea18f] shrink-0">
+                          {formatEarningsDateLabel(diagnosis.earnings_date)}
+                        </span>
+                      )}
+                    </div>
+                    {diagnosis.earnings_pdf_url && (
+                      <a
+                        href={diagnosis.earnings_pdf_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={diagnosis.earnings_title || '引用元の決算短信PDFを開く'}
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#7ea18f] hover:text-[#bef264] whitespace-nowrap shrink-0"
+                      >
+                        <span>PDF</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
                   </div>
-                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0] whitespace-pre-line">
-                    {diagnosis.undervalued_reason}
-                  </p>
+                  {diagnosis.earnings_summary ? (
+                    <dl className="space-y-1.5 text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#dce7e0]">
+                      <div className="whitespace-pre-line">
+                        <dt className="inline font-bold text-[#84cc16]">【実績】</dt>
+                        <dd className="inline">{diagnosis.earnings_summary.actual}</dd>
+                      </div>
+                      <div className="whitespace-pre-line">
+                        <dt className="inline font-bold text-[#84cc16]">【要因】</dt>
+                        <dd className="inline">{diagnosis.earnings_summary.factor}</dd>
+                      </div>
+                      <div className="whitespace-pre-line">
+                        <dt className="inline font-bold text-[#84cc16]">【今後】</dt>
+                        <dd className="inline">{diagnosis.earnings_summary.outlook}</dd>
+                      </div>
+                      <div className="whitespace-pre-line">
+                        <dt className="inline font-bold text-[#84cc16]">【総評】</dt>
+                        <dd className="inline">{diagnosis.earnings_summary.verdict}</dd>
+                      </div>
+                    </dl>
+                  ) : (
+                    <p className="text-[13px] text-[#7ea18f]">
+                      直近の決算短信PDFが未公開のため空欄です。
+                    </p>
+                  )}
                 </article>
 
                 <article className="bg-[#0c1a13] border border-[#1b3629] rounded-md px-2.5 py-2">
                   <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#38bdf8] mb-1">
                     <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                    <h4>配当・利益の継続性チェック</h4>
+                    <h4>利益・配当の継続性チェック</h4>
                   </div>
                   <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0] whitespace-pre-line">
                     {diagnosis.dividend_sustainability}
@@ -821,22 +863,22 @@ export function StockDetailDrawer({
                 </article>
 
                 <article className="bg-[#0c1a13] border border-[#1b3629] rounded-md px-2.5 py-2">
-                  <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#a3e635] mb-1">
-                    <TrendingUp className="w-3.5 h-3.5 shrink-0" />
-                    <h4>再評価シナリオ</h4>
+                  <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#fbbf24] mb-1">
+                    <Clock className="w-3.5 h-3.5 shrink-0" />
+                    <h4>なぜ安く放置されているのか</h4>
                   </div>
                   <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0] whitespace-pre-line">
-                    {diagnosis.revaluation_scenario}
+                    {diagnosis.undervalued_reason}
                   </p>
                 </article>
 
                 <article className="bg-[#0c1a13] border border-[#2d2024] rounded-md px-2.5 py-2">
                   <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#fb7185] mb-1">
-                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    <h4>最大リスク</h4>
+                    <Eye className="w-3.5 h-3.5 shrink-0" />
+                    <h4>今後注目すべき事</h4>
                   </div>
                   <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0] whitespace-pre-line">
-                    {diagnosis.max_risk}
+                    {diagnosis.watch_points}
                   </p>
                 </article>
 

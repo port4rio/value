@@ -1,4 +1,3 @@
-import { TrendingUp } from 'lucide-react';
 import type { ChartPoint, StockRecord } from '../types/stock';
 import {
   ALUMNI_TRACKING_DAYS,
@@ -285,12 +284,11 @@ export function StockCardsView({
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="shrink-0">
                   <RevenueMiniBars
                     points={stock.revenueHistory}
                     companyName={stock.name}
                   />
-                  <TrendingUp className="w-3.5 h-3.5 text-[#7ea18f]" />
                 </div>
               </div>
             </button>

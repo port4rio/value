@@ -130,6 +130,65 @@ export async function runDailyUpdate(options: {
     }
   }
 
+  const backfillTargets = Object.values(prevDb.stocks)
+    .filter((s) => {
+      if (s.status !== 'alumni' || todayCodeSet.has(s.code)) return false;
+      const missingIdentity = !s.ecode || /^[0-9A-Za-z]{4,5}$/.test(s.name);
+      const allSubMetricsNull =
+        s.edinet.equityRatio == null &&
+        s.edinet.payoutRatio == null &&
+        s.edinet.forecastDoe == null &&
+        s.edinet.epsCagr3y == null &&
+        s.edinet.oiCagr3y == null;
+      return missingIdentity || allSubMetricsNull;
+    })
+    .map((s) => ({
+      code: s.code,
+      ecode: s.ecode,
+      rawName: s.rawName,
+      market: s.market,
+      industry: s.industry,
+    }));
+
+  if (backfillTargets.length > 0) {
+    console.log(
+      `      Backfilling EDINET baseline metrics for ${backfillTargets.length} alumni...`,
+    );
+    const backfilled = await fetchEdinetInputsForTargets(backfillTargets);
+    for (const target of backfillTargets) {
+      const input = backfilled[target.code];
+      const existing = prevDb.stocks[target.code];
+      if (!input || !existing) continue;
+      if (input.ecode && !existing.ecode) {
+        existing.ecode = input.ecode;
+      }
+      if (input.rawName && /^[0-9A-Za-z]{4,5}$/.test(existing.name)) {
+        existing.rawName = input.rawName;
+        existing.name = cleanCompanyName(input.rawName);
+      }
+      if (input.market && existing.market === '東証' && input.market !== '東証') {
+        existing.market = input.market;
+      }
+      if (input.industry && existing.industry === '-' && input.industry !== '-') {
+        existing.industry = input.industry;
+      }
+      if (existing.revenueHistory.length === 0 && input.revenueHistory.length > 0) {
+        existing.revenueHistory = input.revenueHistory;
+      }
+      existing.edinet = {
+        marketCapMillions: existing.edinet.marketCapMillions ?? input.edinet.marketCapMillions,
+        dividendYield: existing.edinet.dividendYield ?? input.edinet.dividendYield,
+        payoutRatio: existing.edinet.payoutRatio ?? input.edinet.payoutRatio,
+        forecastDoe: existing.edinet.forecastDoe ?? input.edinet.forecastDoe,
+        pbr: existing.edinet.pbr ?? input.edinet.pbr,
+        roe: existing.edinet.roe ?? input.edinet.roe,
+        equityRatio: existing.edinet.equityRatio ?? input.edinet.equityRatio,
+        epsCagr3y: existing.edinet.epsCagr3y ?? input.edinet.epsCagr3y,
+        oiCagr3y: existing.edinet.oiCagr3y ?? input.edinet.oiCagr3y,
+      };
+    }
+  }
+
   // Collect all active codes + any existing alumni codes still under 1-year tracking
   const allCodesSet = new Set<string>(todayInputs.map((s) => s.code));
   for (const existing of Object.values(prevDb.stocks)) {

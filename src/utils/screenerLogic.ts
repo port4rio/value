@@ -387,7 +387,16 @@ export function filterAndSortStocks(
     if (q) {
       const diag = diagnosesByCode?.[s.code];
       const diagText = diag
-        ? `${diag.business_summary} ${diag.undervalued_reason} ${diag.dividend_sustainability} ${diag.revaluation_scenario} ${diag.max_risk}`
+        ? [
+            diag.business_summary,
+            diag.earnings_summary?.actual ?? '',
+            diag.earnings_summary?.factor ?? '',
+            diag.earnings_summary?.outlook ?? '',
+            diag.earnings_summary?.verdict ?? '',
+            diag.dividend_sustainability,
+            diag.undervalued_reason,
+            diag.watch_points,
+          ].join(' ')
         : '';
       const haystack = `${s.code} ${s.name} ${s.rawName} ${s.industry} ${s.market} ${diagText}`.toLowerCase();
       if (!haystack.includes(q)) return false;
@@ -485,6 +494,19 @@ export function filterAndSortStocks(
     }
     return ((va as number) - (vb as number)) * mult;
   });
+}
+
+export function getDefaultSortDirection(field: SortField): SortDirection {
+  if (
+    field === 'code' ||
+    field === 'name' ||
+    field === 'pbr' ||
+    field === 'daysStayed' ||
+    field === 'daysSinceGraduation'
+  ) {
+    return 'asc';
+  }
+  return 'desc';
 }
 
 export const TOP_HIGHLIGHT_COUNT = 12;

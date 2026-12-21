@@ -119,14 +119,25 @@ export interface FilterState {
   onlyThresholdDeviated: boolean;
 }
 
+export interface EarningsSummary {
+  actual: string;  // 【実績】
+  factor: string;  // 【要因】
+  outlook: string; // 【今後】
+  verdict: string; // 【総評】
+}
+
 export interface StockAiDiagnosis {
   code: string;
   business_summary: string;
-  undervalued_reason: string;
+  earnings_date: string | null; // YYYY-MM-DD
+  earnings_title: string | null;
+  earnings_pdf_url: string | null;
+  earnings_summary: EarningsSummary | null;
   dividend_sustainability: string;
-  revaluation_scenario: string;
-  max_risk: string;
+  undervalued_reason: string;
+  watch_points: string;
   modelUsed: string;
   generatedAt: string;
+  schemaVersion?: number;
 }
 

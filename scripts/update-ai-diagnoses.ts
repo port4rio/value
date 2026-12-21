@@ -6,6 +6,8 @@ import {
 } from '../server/geminiService';
 import {
   AI_FREE_TIER_INTERVAL_MS,
+  AI_HELIUM_DAILY_LIMIT,
+  AI_HELIUM_INTERVAL_MS,
   AI_HYDROGEN_DAILY_LIMIT,
   AI_HYDROGEN_INTERVAL_MS,
   isJstSaturday,
@@ -13,6 +15,10 @@ import {
   stockToDiagnosisInput,
 } from '../src/utils/aiDiagnosis';
 import { DATA_FILE_PATH, readAlumniDatabase } from './update-data';
+import {
+  fetchLatestTanshinLinksBatch,
+  type TanshinPdfLink,
+} from './yahooFinancialsScraper';
 
 async function main() {
   const args = process.argv.slice(2);
@@ -33,6 +39,7 @@ async function main() {
     : [];
 
   let targetCodes: string[];
+  let prefetchedLinks: Record<string, TanshinPdfLink | null> = {};
   const now = new Date();
   const isSaturday =
     modeArg === 'saturday' ? true : modeArg === 'weekday' ? false : isJstSaturday(now);
@@ -42,19 +49,31 @@ async function main() {
       .split(',')
       .map((c) => c.trim().toUpperCase())
       .filter((c) => Boolean(db.stocks[c]));
+    console.log(`[Tanshin Check] Fetching latest PDF links for ${targetCodes.length} specified codes...`);
+    prefetchedLinks = await fetchLatestTanshinLinksBatch(targetCodes, 4);
   } else {
+    const allCodes = Object.keys(db.stocks);
+    console.log(`[Tanshin Check] Scanning Yahoo! Finance /financials for ${allCodes.length} stocks...`);
+    prefetchedLinks = await fetchLatestTanshinLinksBatch(allCodes, 4);
+
+    const latestPdfUrlsByCode: Record<string, string | null> = {};
+    for (const [code, link] of Object.entries(prefetchedLinks)) {
+      latestPdfUrlsByCode[code] = link?.pdfUrl ?? null;
+    }
+
     targetCodes = selectCodesForAiDiagnosis({
       stocks: db.stocks,
       newEntrantCodes,
       existingDiagnoses,
       isSaturday,
+      latestPdfUrlsByCode,
       nowMs: now.getTime(),
       maxAgeDays: 6,
     });
 
     if (includeMissing && !isSaturday) {
       const set = new Set(targetCodes);
-      for (const code of Object.keys(db.stocks)) {
+      for (const code of allCodes) {
         if (!existingDiagnoses[code]) {
           set.add(code);
         }
@@ -64,11 +83,11 @@ async function main() {
   }
 
   console.log(
-    `[AI Schedule] mode=${isSaturday ? 'saturday(>=6d refresh)' : 'weekday(new entrants)'}, targets=${targetCodes.length}, tier1=gemini-4-hydrogen(${(AI_HYDROGEN_INTERVAL_MS / 1000).toFixed(0)}s/${AI_HYDROGEN_DAILY_LIMIT}RPD) -> tier2=3.5-flash-lite(${(AI_FREE_TIER_INTERVAL_MS / 1000).toFixed(1)}s) -> tier3=3.1-flash-lite`,
+    `[AI Schedule] mode=${isSaturday ? 'saturday(>=6d refresh + new PDF)' : 'weekday(new entrants + new PDF)'}, targets=${targetCodes.length}, tier1=gemini-helium(${(AI_HELIUM_INTERVAL_MS / 1000).toFixed(0)}s/${AI_HELIUM_DAILY_LIMIT}RPD) -> tier2=gemini-4-hydrogen(${(AI_HYDROGEN_INTERVAL_MS / 1000).toFixed(0)}s/${AI_HYDROGEN_DAILY_LIMIT}RPD) -> tier3=3.5-flash-lite(${(AI_FREE_TIER_INTERVAL_MS / 1000).toFixed(1)}s,low) -> tier4=3.1-flash-lite(low)`,
   );
 
   if (targetCodes.length === 0) {
-    console.log('No stocks require AI diagnosis updates right now.');
+    console.log('No stocks require AI diagnosis / earnings summary updates right now.');
     return;
   }
 
@@ -79,12 +98,17 @@ async function main() {
     const code = targetCodes[i];
     const stock = db.stocks[code];
     if (!stock) continue;
+    const prefetchedLink = Object.prototype.hasOwnProperty.call(prefetchedLinks, code)
+      ? prefetchedLinks[code]
+      : undefined;
     try {
       const diag = await generateStockDiagnosis(stockToDiagnosisInput(stock), {
         force: true,
+        prefetchedLink,
       });
       successCount += 1;
-      console.log(`  [${i + 1}/${targetCodes.length}] ${code} ${stock.name} -> ${diag.modelUsed}`);
+      const pdfTag = diag.earnings_date ? `pdf:${diag.earnings_date}` : 'no-pdf';
+      console.log(`  [${i + 1}/${targetCodes.length}] ${code} ${stock.name} -> ${diag.modelUsed} (${pdfTag})`);
     } catch (err) {
       failCount += 1;
       console.warn(
