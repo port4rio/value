@@ -16,8 +16,8 @@ import {
 } from '../src/utils/aiDiagnosis';
 import { DATA_FILE_PATH, readAlumniDatabase } from './update-data';
 import {
-  fetchLatestTanshinLinksBatch,
-  type TanshinPdfLink,
+  fetchLatestTanshinLinksWithStatus,
+  type TanshinLookupResult,
 } from './yahooFinancialsScraper';
 
 async function main() {
@@ -39,7 +39,7 @@ async function main() {
     : [];
 
   let targetCodes: string[];
-  let prefetchedLinks: Record<string, TanshinPdfLink | null> = {};
+  let lookupResults: Record<string, TanshinLookupResult> = {};
   const now = new Date();
   const isSaturday =
     modeArg === 'saturday' ? true : modeArg === 'weekday' ? false : isJstSaturday(now);
@@ -50,15 +50,25 @@ async function main() {
       .map((c) => c.trim().toUpperCase())
       .filter((c) => Boolean(db.stocks[c]));
     console.log(`[Tanshin Check] Fetching latest PDF links for ${targetCodes.length} specified codes...`);
-    prefetchedLinks = await fetchLatestTanshinLinksBatch(targetCodes, 4);
+    lookupResults = await fetchLatestTanshinLinksWithStatus(targetCodes, {
+      concurrency: 1,
+      delayMs: 350,
+    });
   } else {
     const allCodes = Object.keys(db.stocks);
-    console.log(`[Tanshin Check] Scanning Yahoo! Finance /financials for ${allCodes.length} stocks...`);
-    prefetchedLinks = await fetchLatestTanshinLinksBatch(allCodes, 4);
+    console.log(`[Tanshin Check] Scanning Yahoo! Finance /financials for ${allCodes.length} stocks (sequential, paced)...`);
+    lookupResults = await fetchLatestTanshinLinksWithStatus(allCodes, {
+      concurrency: 1,
+      delayMs: 350,
+    });
 
     const latestPdfUrlsByCode: Record<string, string | null> = {};
-    for (const [code, link] of Object.entries(prefetchedLinks)) {
-      latestPdfUrlsByCode[code] = link?.pdfUrl ?? null;
+    for (const [code, entry] of Object.entries(lookupResults)) {
+      if (entry.status === 'ok') {
+        latestPdfUrlsByCode[code] = entry.link.pdfUrl;
+      } else if (entry.status === 'none') {
+        latestPdfUrlsByCode[code] = null;
+      }
     }
 
     targetCodes = selectCodesForAiDiagnosis({
@@ -82,6 +92,33 @@ async function main() {
     }
   }
 
+  let pdfCount = 0;
+  let noneCount = 0;
+  let errorCount = 0;
+  for (const entry of Object.values(lookupResults)) {
+    if (entry.status === 'ok') pdfCount += 1;
+    else if (entry.status === 'none') noneCount += 1;
+    else errorCount += 1;
+  }
+  console.log(
+    `[Tanshin Check] Summary: pdf=${pdfCount}, no-pdf=${noneCount}, failed=${errorCount}`,
+  );
+
+  // Never overwrite stocks with no-pdf when Yahoo Financials returned a transient error (e.g., 500 throttle)
+  const skippedErrorCodes: string[] = [];
+  targetCodes = targetCodes.filter((code) => {
+    if (lookupResults[code]?.status === 'error') {
+      skippedErrorCodes.push(code);
+      return false;
+    }
+    return true;
+  });
+  if (skippedErrorCodes.length > 0) {
+    console.warn(
+      `[Tanshin Check] Skipping ${skippedErrorCodes.length} stocks due to transient fetch errors (will retry next run): ${skippedErrorCodes.slice(0, 15).join(',')}${skippedErrorCodes.length > 15 ? '...' : ''}`,
+    );
+  }
+
   console.log(
     `[AI Schedule] mode=${isSaturday ? 'saturday(>=6d refresh + new PDF)' : 'weekday(new entrants + new PDF)'}, targets=${targetCodes.length}, tier1=gemini-helium(${(AI_HELIUM_INTERVAL_MS / 1000).toFixed(0)}s/${AI_HELIUM_DAILY_LIMIT}RPD) -> tier2=gemini-4-hydrogen(${(AI_HYDROGEN_INTERVAL_MS / 1000).toFixed(0)}s/${AI_HYDROGEN_DAILY_LIMIT}RPD) -> tier3=3.5-flash-lite(${(AI_FREE_TIER_INTERVAL_MS / 1000).toFixed(1)}s,low) -> tier4=3.1-flash-lite(low)`,
   );
@@ -98,9 +135,8 @@ async function main() {
     const code = targetCodes[i];
     const stock = db.stocks[code];
     if (!stock) continue;
-    const prefetchedLink = Object.prototype.hasOwnProperty.call(prefetchedLinks, code)
-      ? prefetchedLinks[code]
-      : undefined;
+    const lookup = lookupResults[code];
+    const prefetchedLink = lookup ? lookup.link : undefined;
     try {
       const diag = await generateStockDiagnosis(stockToDiagnosisInput(stock), {
         force: true,
@@ -118,7 +154,7 @@ async function main() {
     }
   }
 
-  console.log(`AI diagnosis batch finished. Success: ${successCount}, Failed: ${failCount}`);
+  console.log(`AI diagnosis batch finished. Success: ${successCount}, Failed: ${failCount}, Skipped(fetch error): ${skippedErrorCodes.length}`);
 }
 
 const isEntry =

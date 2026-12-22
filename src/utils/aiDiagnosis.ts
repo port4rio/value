@@ -103,7 +103,7 @@ export interface ParsedDiagnosisFields {
 }
 
 export const DIAGNOSIS_SCHEMA_DESCRIPTIONS = {
-  business_summary: '何で稼ぐ会社かを端的な1行（30〜50字目安）で記述する。',
+  business_summary: '何で稼ぐ会社かを収益源・商流まで含めて具体的に記述する（80字目安）。',
   earnings_actual:
     '売上高◯億円(±X.X%)、営業益◯億円(±X.X%)、純利益◯億円(±X.X%)、進捗率X.X%(前年X.X%)、修正・配当有無、CF特記事項を体言止め中心で記載（100〜140字目安）。不明項目は単に「要確認」。',
   earnings_factor:
@@ -111,7 +111,7 @@ export const DIAGNOSIS_SCHEMA_DESCRIPTIONS = {
   earnings_outlook:
     '経営陣の表現の変化・強調点・省略点から読み取れるリスクと期待を的確に記載（100〜140字目安）。',
   earnings_verdict:
-    'この決算をひとことで斬る、キャッチーで辛口な総評を1行（30〜50字目安）で記載。',
+    'この決算をひとことで斬る、キャッチーで辛口な総評を記載（80字目安）。',
   dividend_sustainability:
     '一過性利益・特別配当、累進配当やDOE導入、増配姿勢と継続性を記載（100〜140字目安）。PDF外でも近年の事実からの推定可。確認できなければ単に「要確認」。',
   undervalued_reason:
@@ -161,7 +161,7 @@ export function buildDiagnosisPrompt(
    - "actual": 売上・営業益・純利益（億円・前年比±%）、進捗率(前年比)、修正・配当有無、CF特記事項（100〜140字目安）。
    - "factor": 牽引・押し下げた事業と市場背景（100〜140字目安）。
    - "outlook": 経営陣の表現の変化や行間から読めるリスクと期待（100〜140字目安）。
-   - "verdict": 決算をひとことで斬る辛口総評を1行で（30〜50字目安）。`
+   - "verdict": 決算をひとことで斬るキャッチーで辛口な総評（80字目安）。`
     : `2. "earnings_summary": 添付の決算短信PDFが無いため、必ず null を出力すること。`;
 
   const exampleEarnings = hasPdf
@@ -176,7 +176,7 @@ export function buildDiagnosisPrompt(
   return `あなたは逆張り志向のシニア株式アナリストです。添付の決算短信PDF${hasPdf ? '（画像ページ含む全ページ）' : '（なし）'}、スクリーニング指標、および近年の既知の事実から、無駄を削ぎ落とした簡潔・辛口な分析をJSONで出力してください。
 
 【厳守ルール】
-・各項目は指定の文字数目安（100〜140字目安）で要点を過不足なくまとめ、冗長な前置きや重複説明は書かないこと。
+・各項目は指定の文字数目安で要点を過不足なくまとめ、冗長な前置きや重複説明は書かないこと。
 ・情報源はPDF内だけに限定せず、累進配当・DOE方針・事業環境など近年の事実から合理的に推定してよい。ただし数値の捏造は禁止。確認できなければ長々と説明せず単に「要確認」と書くこと。
 ・スクリーニング指標の単純な読み上げは避けること。
 ・純粋なJSONオブジェクトのみ出力（マークダウンのコードブロック不要）。
@@ -196,7 +196,7 @@ export function buildDiagnosisPrompt(
 ・営業利益成長率(3年): ${fmtPct(input.oiCagr3y, true)}
 
 【出力要件】
-1. "business_summary": 何で稼ぐ会社かを端的な1行で（30〜50字目安）。
+1. "business_summary": 何で稼ぐ会社かを収益源・商流まで含めて具体的に記載（80字目安）。
 ${earningsSectionSpec}
 3. "dividend_sustainability": 一過性利益・特別配当、累進配当/DOE、増配姿勢と利益の継続性を${hasPdf ? 'PDF・財務指標・近年の事実から' : '財務指標・近年の事実から'}記載（100〜140字目安）。不明なら単に「要確認」。
 4. "undervalued_reason": 市場の懸念・バリュートラップ有無と、裏にある強み・参入障壁を対比し記載（100〜140字目安）。

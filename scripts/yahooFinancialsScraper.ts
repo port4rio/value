@@ -66,19 +66,71 @@ export function parseTanshinLinkFromHtml(html: string): TanshinPdfLink | null {
   return bestTanshin ?? fallbackPdf;
 }
 
+export const YAHOO_EXCHANGE_SUFFIXES = ['T', 'N', 'S', 'F'] as const;
+
+export type TanshinLookupResult =
+  | { status: 'ok'; link: TanshinPdfLink }
+  | { status: 'none'; link: null }
+  | { status: 'error'; link: null; error: string };
+
+const RETRY_DELAYS_MS = [2000, 5000, 10_000] as const;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export function isRetryableHttpStatus(status: number): boolean {
+  return status === 429 || (status >= 500 && status <= 599);
+}
+
+async function fetchHtmlWithRetry(
+  url: string,
+  code: string,
+): Promise<{ status: number; html: string | null }> {
+  let lastError = '';
+  for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+    try {
+      const res = await fetch(url, { headers: YAHOO_FINANCE_HEADERS });
+      if (res.status === 404) {
+        return { status: 404, html: null };
+      }
+      if (res.ok) {
+        return { status: res.status, html: await res.text() };
+      }
+      lastError = `Yahoo Financials fetch failed (${res.status}) for ${code}`;
+      if (!isRetryableHttpStatus(res.status) || attempt === RETRY_DELAYS_MS.length) {
+        throw new Error(lastError);
+      }
+      await sleep(RETRY_DELAYS_MS[attempt]);
+    } catch (err) {
+      if (err instanceof Error && err.message === lastError && attempt === RETRY_DELAYS_MS.length) {
+        throw err;
+      }
+      lastError = err instanceof Error ? err.message : String(err);
+      if (attempt === RETRY_DELAYS_MS.length) {
+        throw new Error(lastError);
+      }
+      await sleep(RETRY_DELAYS_MS[attempt]);
+    }
+  }
+  throw new Error(lastError || `Yahoo Financials fetch failed for ${code}`);
+}
+
 export async function fetchLatestTanshinLink(
   code: string,
 ): Promise<TanshinPdfLink | null> {
   const safeCode = code.trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
   if (!safeCode) return null;
 
-  const url = `https://finance.yahoo.co.jp/quote/${safeCode}.T/financials`;
-  const res = await fetch(url, { headers: YAHOO_FINANCE_HEADERS });
-  if (!res.ok) {
-    throw new Error(`Yahoo Financials fetch failed (${res.status}) for ${safeCode}`);
+  for (const suffix of YAHOO_EXCHANGE_SUFFIXES) {
+    const url = `https://finance.yahoo.co.jp/quote/${safeCode}.${suffix}/financials`;
+    const { status, html } = await fetchHtmlWithRetry(url, safeCode);
+    if (status === 404 || !html) {
+      continue;
+    }
+    return parseTanshinLinkFromHtml(html);
   }
-  const html = await res.text();
-  return parseTanshinLinkFromHtml(html);
+  return null;
 }
 
 export async function downloadTanshinPdf(
@@ -133,26 +185,46 @@ export async function fetchLatestTanshinPdf(
   return downloadTanshinPdf(link);
 }
 
-export async function fetchLatestTanshinLinksBatch(
+export interface TanshinBatchOptions {
+  concurrency?: number;
+  delayMs?: number;
+  errorCooldownMs?: number;
+}
+
+export async function fetchLatestTanshinLinksWithStatus(
   codes: string[],
-  concurrency = 4,
-): Promise<Record<string, TanshinPdfLink | null>> {
-  const results: Record<string, TanshinPdfLink | null> = {};
+  options: TanshinBatchOptions = {},
+): Promise<Record<string, TanshinLookupResult>> {
+  const { concurrency = 1, delayMs = 350, errorCooldownMs = 8000 } = options;
+  const results: Record<string, TanshinLookupResult> = {};
   let cursor = 0;
+  let consecutiveErrors = 0;
 
   async function worker() {
     while (cursor < codes.length) {
       const idx = cursor;
       cursor += 1;
       const code = codes[idx];
+      if (delayMs > 0 && idx > 0) {
+        await sleep(delayMs);
+      }
       try {
-        results[code] = await fetchLatestTanshinLink(code);
+        const link = await fetchLatestTanshinLink(code);
+        consecutiveErrors = 0;
+        results[code] = link
+          ? { status: 'ok', link }
+          : { status: 'none', link: null };
       } catch (err) {
-        console.warn(
-          `[Tanshin Link] ${code} check failed:`,
-          err instanceof Error ? err.message : String(err),
-        );
-        results[code] = null;
+        const message = err instanceof Error ? err.message : String(err);
+        consecutiveErrors += 1;
+        console.warn(`[Tanshin Link] ${code} check failed: ${message}`);
+        results[code] = { status: 'error', link: null, error: message };
+        if (consecutiveErrors >= 2 && errorCooldownMs > 0) {
+          console.warn(
+            `[Tanshin Link] Cooling down ${(errorCooldownMs / 1000).toFixed(0)}s after ${consecutiveErrors} consecutive errors...`,
+          );
+          await sleep(errorCooldownMs);
+        }
       }
     }
   }
@@ -162,5 +234,17 @@ export async function fetchLatestTanshinLinksBatch(
     () => worker(),
   );
   await Promise.all(workers);
+  return results;
+}
+
+export async function fetchLatestTanshinLinksBatch(
+  codes: string[],
+  concurrency = 1,
+): Promise<Record<string, TanshinPdfLink | null>> {
+  const detailed = await fetchLatestTanshinLinksWithStatus(codes, { concurrency });
+  const results: Record<string, TanshinPdfLink | null> = {};
+  for (const [code, entry] of Object.entries(detailed)) {
+    results[code] = entry.link;
+  }
   return results;
 }

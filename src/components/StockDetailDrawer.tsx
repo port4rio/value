@@ -793,7 +793,7 @@ export function StockDetailDrawer({
             ) : diagnosis ? (
               <div className="space-y-2">
                 <article className="bg-[#0c1a13] border border-[#1b3629] rounded-md px-2.5 py-2">
-                  <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#4ade80] mb-1">
+                  <div className="flex items-center gap-1.5 text-[14px] sm:text-[15px] font-bold text-[#4ade80] mb-1">
                     <Building2 className="w-3.5 h-3.5 shrink-0" />
                     <h4>事業特色</h4>
                   </div>
@@ -804,7 +804,7 @@ export function StockDetailDrawer({
 
                 <article className="bg-[#0c1a13] border border-[#1f4131] rounded-md px-2.5 py-2">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#a3e635] min-w-0">
+                    <div className="flex items-center gap-1.5 text-[14px] sm:text-[15px] font-bold text-[#a3e635] min-w-0">
                       <FileText className="w-3.5 h-3.5 shrink-0" />
                       <h4 className="truncate">直近の決算要約</h4>
                       {formatEarningsDateLabel(diagnosis.earnings_date) && (
@@ -827,21 +827,21 @@ export function StockDetailDrawer({
                     )}
                   </div>
                   {diagnosis.earnings_summary ? (
-                    <dl className="space-y-1.5 text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#dce7e0]">
+                    <dl className="space-y-1.5 text-[14px] sm:text-[15px] leading-relaxed text-[#dce7e0]">
                       <div className="whitespace-pre-line">
-                        <dt className="inline font-bold text-[#84cc16]">【実績】</dt>
+                        <dt className="inline font-bold text-[#a3e635]">【実績】</dt>
                         <dd className="inline">{diagnosis.earnings_summary.actual}</dd>
                       </div>
                       <div className="whitespace-pre-line">
-                        <dt className="inline font-bold text-[#84cc16]">【要因】</dt>
+                        <dt className="inline font-bold text-[#a3e635]">【要因】</dt>
                         <dd className="inline">{diagnosis.earnings_summary.factor}</dd>
                       </div>
                       <div className="whitespace-pre-line">
-                        <dt className="inline font-bold text-[#84cc16]">【今後】</dt>
+                        <dt className="inline font-bold text-[#a3e635]">【今後】</dt>
                         <dd className="inline">{diagnosis.earnings_summary.outlook}</dd>
                       </div>
                       <div className="whitespace-pre-line">
-                        <dt className="inline font-bold text-[#84cc16]">【総評】</dt>
+                        <dt className="inline font-bold text-[#a3e635]">【総評】</dt>
                         <dd className="inline">{diagnosis.earnings_summary.verdict}</dd>
                       </div>
                     </dl>
@@ -853,7 +853,7 @@ export function StockDetailDrawer({
                 </article>
 
                 <article className="bg-[#0c1a13] border border-[#1b3629] rounded-md px-2.5 py-2">
-                  <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#38bdf8] mb-1">
+                  <div className="flex items-center gap-1.5 text-[14px] sm:text-[15px] font-bold text-[#38bdf8] mb-1">
                     <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                     <h4>利益・配当の継続性チェック</h4>
                   </div>
@@ -863,7 +863,7 @@ export function StockDetailDrawer({
                 </article>
 
                 <article className="bg-[#0c1a13] border border-[#1b3629] rounded-md px-2.5 py-2">
-                  <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#fbbf24] mb-1">
+                  <div className="flex items-center gap-1.5 text-[14px] sm:text-[15px] font-bold text-[#fbbf24] mb-1">
                     <Clock className="w-3.5 h-3.5 shrink-0" />
                     <h4>なぜ安く放置されているのか</h4>
                   </div>
@@ -873,7 +873,7 @@ export function StockDetailDrawer({
                 </article>
 
                 <article className="bg-[#0c1a13] border border-[#2d2024] rounded-md px-2.5 py-2">
-                  <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#fb7185] mb-1">
+                  <div className="flex items-center gap-1.5 text-[14px] sm:text-[15px] font-bold text-[#fb7185] mb-1">
                     <Eye className="w-3.5 h-3.5 shrink-0" />
                     <h4>今後注目すべき事</h4>
                   </div>

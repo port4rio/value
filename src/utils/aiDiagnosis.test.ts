@@ -30,6 +30,7 @@ import {
 } from './aiDiagnosis';
 import {
   extractDisclosureDateFromUrl,
+  isRetryableHttpStatus,
   parseTanshinLinkFromHtml,
 } from '../../scripts/yahooFinancialsScraper';
 import type { StockAiDiagnosis, StockRecord } from '../types/stock';
@@ -105,6 +106,11 @@ test('buildDiagnosisPrompt embeds PDF mode, non-fabrication rules, and 4-line ea
   assert.match(withoutPdf, /添付PDF: なし/);
   assert.match(withoutPdf, /必ず null を出力すること/);
   assert.match(DIAGNOSIS_SCHEMA_DESCRIPTIONS.dividend_sustainability, /要確認/);
+  assert.match(DIAGNOSIS_SCHEMA_DESCRIPTIONS.business_summary, /80字目安/);
+  assert.match(DIAGNOSIS_SCHEMA_DESCRIPTIONS.earnings_verdict, /80字目安/);
+  assert.equal(isRetryableHttpStatus(500), true);
+  assert.equal(isRetryableHttpStatus(429), true);
+  assert.equal(isRetryableHttpStatus(404), false);
 });
 
 test('parseDiagnosisJson handles structured PDF summary and null no-PDF summary', () => {
