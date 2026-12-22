@@ -29,9 +29,11 @@ import {
   shouldRetrySameModel,
 } from './aiDiagnosis';
 import {
+  buildPdfUrlsFromTdnet,
   extractDisclosureDateFromUrl,
   isRetryableHttpStatus,
   parseTanshinLinkFromHtml,
+  selectLatestTanshinFromTdnetItems,
 } from '../../scripts/yahooFinancialsScraper';
 import type { StockAiDiagnosis, StockRecord } from '../types/stock';
 
@@ -166,6 +168,49 @@ test('parseTanshinLinkFromHtml extracts latest PDF link and disclosure date clea
   assert.equal(formatEarningsDateLabel('2026-10-29'), '発表日10/29');
   assert.equal(formatEarningsDateLabel(null), '');
   assert.equal(parseTanshinLinkFromHtml('<a href="/quote/641A.T/disclosure">適時開示</a>'), null);
+
+  // Embedded JSON fallback
+  const jsonHtml =
+    '<script>{"title":"2027年3月期 第2四半期決算短信（PDF）","url":"https:\\/\\/finance-frontend-pc-dist.west.edge.storage-yahoo.jp\\/disclosure\\/20261102\\/20261020553581.pdf"}</script>';
+  const jsonLink = parseTanshinLinkFromHtml(jsonHtml);
+  assert.ok(jsonLink);
+  assert.equal(jsonLink.disclosedDate, '2026-11-02');
+  assert.equal(
+    jsonLink.pdfUrl,
+    'https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261102/20261020553581.pdf',
+  );
+
+  // TDnet -> Yahoo CDN URL mapping & filtering out review-completion / corrections
+  const mapped = buildPdfUrlsFromTdnet(
+    '2026-10-29 11:10:00',
+    'https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261027556975.pdf',
+  );
+  assert.deepEqual(mapped, {
+    disclosedDate: '2026-10-29',
+    yahooCdnUrl:
+      'https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261029/20261027556975.pdf',
+    tdnetPdfUrl: 'https://www.release.tdnet.info/inbs/140120261027556975.pdf',
+  });
+
+  const picked = selectLatestTanshinFromTdnetItems([
+    {
+      Tdnet: {
+        pubdate: '2026-10-30 15:30:00',
+        title: '2026年12月期第3四半期決算短信（監査法人による期中レビューの完了）',
+        document_url: 'https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261030561244.pdf',
+      },
+    },
+    {
+      Tdnet: {
+        pubdate: '2026-10-27 15:30:00',
+        title: '2026年12月期 第3四半期決算短信〔米国基準〕(連結)',
+        document_url: 'https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261027556569.pdf',
+      },
+    },
+  ]);
+  assert.ok(picked);
+  assert.equal(picked.disclosedDate, '2026-10-27');
+  assert.match(picked.pdfUrl, /20261027\/20261027556569\.pdf$/);
 });
 
 test('formatModelBadge formats primary and fallback Gemini model names cleanly', () => {

@@ -49,17 +49,17 @@ async function main() {
       .split(',')
       .map((c) => c.trim().toUpperCase())
       .filter((c) => Boolean(db.stocks[c]));
-    console.log(`[Tanshin Check] Fetching latest PDF links for ${targetCodes.length} specified codes...`);
+    console.log(`[Tanshin Check] Fetching latest PDF links (TDnet API -> Yahoo CDN) for ${targetCodes.length} specified codes...`);
     lookupResults = await fetchLatestTanshinLinksWithStatus(targetCodes, {
-      concurrency: 1,
-      delayMs: 350,
+      concurrency: 2,
+      delayMs: 200,
     });
   } else {
     const allCodes = Object.keys(db.stocks);
-    console.log(`[Tanshin Check] Scanning Yahoo! Finance /financials for ${allCodes.length} stocks (sequential, paced)...`);
+    console.log(`[Tanshin Check] Scanning TDnet API -> Yahoo CDN for ${allCodes.length} stocks...`);
     lookupResults = await fetchLatestTanshinLinksWithStatus(allCodes, {
-      concurrency: 1,
-      delayMs: 350,
+      concurrency: 2,
+      delayMs: 200,
     });
 
     const latestPdfUrlsByCode: Record<string, string | null> = {};
