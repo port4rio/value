@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { ALUMNI_TRACKING_DAYS, EDINET_SCREENER_URL } from '../utils/screenerLogic';
+import { EDINET_SCREENER_URL } from '../utils/screenerLogic';
 
 export function CriteriaView() {
   const rules = [
@@ -7,7 +7,7 @@ export function CriteriaView() {
     { metric: 'PBR', condition: '1.2倍 以下', source: 'EDINET DB抽出 / Yahoo Finance更新' },
     { metric: 'ROE', condition: '8.0% 以上', source: 'EDINET DB抽出 / Yahoo Finance更新' },
     { metric: '自己資本比率', condition: '48.0% 以上', source: 'EDINET DB' },
-    { metric: '並び順・取得上限', condition: '時価総額 降順 / 500件', source: 'EDINET DB' },
+    { metric: '並び・取得上限', condition: '時価総額 降順 / 500件', source: 'EDINET DB' },
   ];
 
   return (
@@ -53,28 +53,63 @@ export function CriteriaView() {
         </table>
       </div>
 
-      <div className="bg-[#0e1e16] border border-[#1d392c] rounded-lg p-5 space-y-3 text-xs text-[#b4c8bd] leading-relaxed">
-        <h2 className="text-sm font-bold text-[#f8fafc]">
-          滞在日数・卒業生（{ALUMNI_TRACKING_DAYS}日追跡）・AI診断・自動更新スケジュール
-        </h2>
-        <ul className="list-disc pl-5 space-y-2">
-          <li>
-            <strong className="text-[#f1f5f9]">滞在日数</strong>: スクリーニングに初めて登場した日からの連続在籍日数を記録・表示します（条件を満たして再登場した場合は <code className="font-mono bg-[#142a1f] text-[#a3e635] px-1 rounded">1日</code> から再カウント）。
-          </li>
-          <li>
-            <strong className="text-[#f1f5f9]">卒業生の1年追跡と取得データ</strong>: 翌日以降にスクリーニング条件から外れた銘柄は「卒業生」へ移行し、卒業日から<strong className="text-[#bef264]">{ALUMNI_TRACKING_DAYS}日間</strong>追跡します。卒業後も <code className="font-mono bg-[#142a1f] text-[#a3e635] px-1 rounded">yahoo-finance2</code> により<strong className="text-[#f1f5f9]">現在株価・前日比%・時価総額・配当利回り・PBR・ROE・6か月日足チャート</strong>を毎回更新し、卒業時株価との比較で<strong className="text-[#f1f5f9]">卒業後騰落率</strong>を算出します（自己資本比率・配当性向・予想DOE・EPS成長率・営利成長率・売上推移などの EDINET DB 財務指標は卒業時の値を保持します）。
-          </li>
-          <li>
-            <strong className="text-[#f1f5f9]">AIバリュースコープ（AI診断＋決算短信PDF丸ごと要約）と ChatGPT セカンドオピニオン</strong>: 詳細パネルでは、Yahoo!ファイナンスの直近決算短信PDFをテキスト抽出せずそのまま <strong className="text-[#bef264]">Gemini Helium</strong> → <strong className="text-[#bef264]">Gemini 4 Hydrogen</strong> → <strong className="text-[#bef264]">Gemini 3.5 Flash Lite（思考: low）</strong> → <strong className="text-[#bef264]">Gemini 3.1 Flash Lite（思考: low）</strong> へ渡し、事業特色・直近決算要約（実績/要因/今後/総評）・利益と配当の継続性・割安の理由・今後注目すべき事を自動作成します（未開示・新規上場直後の銘柄は決算要約が空欄になります）。さらに下部の「ChatGPTに相談」ボタンからセカンドオピニオンも得られます。
-          </li>
-          <li>
-            <strong className="text-[#f1f5f9]">自動更新スケジュール（Cloudflare × GitHub Pages）</strong>: Cloudflare Workers の Cron トリガーから GitHub Actions（<code className="font-mono bg-[#142a1f] text-[#a3e635] px-1 rounded">.github/workflows/daily-update.yml</code>）を起動し、JSON保存と GitHub Pages 公開を自動実行しています。
-            <ul className="list-disc pl-5 mt-1 space-y-0.5 text-[#9ab7a8]">
-              <li><strong className="text-[#e6efe9]">平日 16:20 JST</strong>: EDINET DB スクリーニング、現役・卒業生の Yahoo Finance 更新、新規・再入生銘柄および新しい決算短信が出た銘柄の AI 診断・決算要約更新</li>
-              <li><strong className="text-[#e6efe9]">土曜 09:20 JST</strong>: Yahoo Finance 最新データ更新、および新着決算短信・生成から6日以上経過した銘柄の AI 診断・決算要約を再作成</li>
-            </ul>
-          </li>
-        </ul>
+      <div className="bg-[#0e1e16] border border-[#1d392c] rounded-lg p-5 space-y-5 text-xs text-[#b4c8bd] leading-relaxed">
+        <div className="space-y-2.5">
+          <h2 className="text-sm font-bold text-[#f8fafc]">
+            各機能と情報の扱い方
+          </h2>
+          <ol className="space-y-1.5 text-[13px] text-[#cfe0d7]">
+            <li>
+              <span className="text-[#a3e635] font-semibold mr-1.5">①</span>
+              <strong className="text-[#f1f5f9]">EDINET DB</strong>：割安高配当株をスクリーニング（年1回の有価証券報告書ベース）
+            </li>
+            <li>
+              <span className="text-[#a3e635] font-semibold mr-1.5">②</span>
+              <strong className="text-[#f1f5f9]">yahoo-finance2</strong>：最新の指標に更新（直近4四半期ベース。※日米の計算式の違いや遅延あり）
+            </li>
+            <li>
+              <span className="text-[#a3e635] font-semibold mr-1.5">③</span>
+              <strong className="text-[#f1f5f9]">直近の決算短信</strong>：最新の数値と定性情報を取得
+            </li>
+            <li>
+              <span className="text-[#a3e635] font-semibold mr-1.5">④</span>
+              <strong className="text-[#f1f5f9]">Gemini最新AIモデル</strong>：豊富な知識と決算内容から診断書を作成。ChatGPTに相談も可能
+            </li>
+            <li>
+              <span className="text-[#a3e635] font-semibold mr-1.5">⑤</span>
+              <strong className="text-[#f1f5f9]">滞在日数を記録</strong>：ずっと割安なままのバリュートラップでないか見守る
+            </li>
+            <li>
+              <span className="text-[#a3e635] font-semibold mr-1.5">⑥</span>
+              <strong className="text-[#f1f5f9]">卒業後も1年追跡</strong>：スクリーニング条件から外れた好調銘柄も見逃さない
+            </li>
+          </ol>
+        </div>
+
+        <div className="pt-4 border-t border-[#1d392c] space-y-2.5 text-[13px] text-[#cfe0d7]">
+          <p className="font-semibold text-[#f8fafc]">
+            EDINET値とY!finance値が乖離している時は、決算短信の営業利益などに注意。
+          </p>
+          <p className="text-[#b4c8bd]">
+            年1回の有価証券報告書発行時から直近4四半期までの間に、業績が好転・悪化している可能性がある。
+          </p>
+          <ul className="list-disc pl-5 space-y-1.5">
+            <li>
+              <strong className="text-[#f1f5f9]">本業の稼ぐ力</strong>: 営業利益は前年同期比でプラスかマイナスか？減収減益・減益なら ⇒ <strong className="text-[#fb7185] whitespace-nowrap">真の悪化</strong>
+            </li>
+            <li>
+              <strong className="text-[#f1f5f9]">一過性要因の有無</strong>: 営業利益は堅調なのに純利益だけが落ちている場合、減損損失や投資有価証券売却損などの特別損失が原因 ⇒ <strong className="text-[#fbbf24] whitespace-nowrap">一時的なノイズ</strong>
+            </li>
+            <li>
+              <strong className="text-[#f1f5f9]">通期見通しの変化</strong>: 通期の純利益予想が下方修正されているか？修正がなければ ⇒ <strong className="text-[#a3e635] whitespace-nowrap">季節性や下期偏重の可能性</strong>
+            </li>
+          </ul>
+        </div>
+
+        <div className="pt-4 border-t border-[#1d392c] text-xs text-[#8fb09f] leading-relaxed">
+          <p>※当サイトの情報は参考であり投資の最終判断は自己責任でお願いします。</p>
+          <p className="pl-3">取得している指標・AI要約等の正確性は保証されません。</p>
+        </div>
       </div>
     </div>
   );
