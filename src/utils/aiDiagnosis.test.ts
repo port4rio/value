@@ -195,6 +195,27 @@ test('parseTanshinLinkFromHtml extracts latest PDF link and disclosure date clea
   const picked = selectLatestTanshinFromTdnetItems([
     {
       Tdnet: {
+        pubdate: '2026-12-18 15:30:00',
+        title: '2027年3月期第3四半期決算短信の開示延期に関するお知らせ',
+        document_url: 'https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261218599999.pdf',
+      },
+    },
+    {
+      Tdnet: {
+        pubdate: '2026-11-12 15:30:00',
+        title: '2026年12月期第3四半期決算短信の補足資料',
+        document_url: 'https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261112599998.pdf',
+      },
+    },
+    {
+      Tdnet: {
+        pubdate: '2026-11-11 15:30:00',
+        title: '（訂正）2026年12月期第3四半期決算短信',
+        document_url: 'https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261111599997.pdf',
+      },
+    },
+    {
+      Tdnet: {
         pubdate: '2026-10-30 15:30:00',
         title: '2026年12月期第3四半期決算短信（監査法人による期中レビューの完了）',
         document_url: 'https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261030561244.pdf',
@@ -211,6 +232,15 @@ test('parseTanshinLinkFromHtml extracts latest PDF link and disclosure date clea
   assert.ok(picked);
   assert.equal(picked.disclosedDate, '2026-10-27');
   assert.match(picked.pdfUrl, /20261027\/20261027556569\.pdf$/);
+
+  // Also ensure HTML parser skips お知らせ and returns the real 決算短信 PDF below it
+  const htmlWithNotice = `
+    <a href="https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261218/20261218599999.pdf">2027年3月期第3四半期決算短信の開示延期に関するお知らせ</a>
+    <a href="https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261110/20261110571234.pdf">2027年3月期 第2四半期決算短信（PDF）</a>
+  `;
+  const htmlPicked = parseTanshinLinkFromHtml(htmlWithNotice);
+  assert.ok(htmlPicked);
+  assert.equal(htmlPicked.disclosedDate, '2026-11-10');
 });
 
 test('formatModelBadge formats primary and fallback Gemini model names cleanly', () => {

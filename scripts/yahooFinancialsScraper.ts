@@ -72,9 +72,11 @@ export function buildPdfUrlsFromTdnet(
   };
 }
 
+export const EXCLUDED_TANSHIN_TITLE_REGEX = /訂正|レビュー|補足|お知らせ/;
+
 /**
  * Picks the best latest 決算短信 PDF candidate from Yanoshin TDnet JSON items.
- * Prefers primary earnings releases over corrections/supplements/review-completion notices.
+ * Strictly excludes notices matching 訂正, レビュー, 補足, or お知らせ.
  */
 export function selectLatestTanshinFromTdnetItems(
   items: TdnetRawItem[],
@@ -89,7 +91,7 @@ export function selectLatestTanshinFromTdnetItems(
     const t = entry?.Tdnet;
     if (!t?.title || !t.pubdate || !t.document_url) continue;
     if (!/決算短信/.test(t.title)) continue;
-    if (/訂正/.test(t.title)) continue;
+    if (EXCLUDED_TANSHIN_TITLE_REGEX.test(t.title)) continue;
     candidates.push({
       title: t.title.replace(/\s+/g, ' ').trim(),
       pubdate: t.pubdate,
@@ -99,7 +101,7 @@ export function selectLatestTanshinFromTdnetItems(
 
   const preferred =
     candidates.find(
-      (c) => !/補足|説明|監査|サマリー|英文|English/i.test(c.title),
+      (c) => !/説明|監査|サマリー|英文|English/i.test(c.title),
     ) ?? candidates[0];
 
   if (!preferred) return null;
@@ -138,6 +140,7 @@ export function parseTanshinLinkFromHtml(html: string): TanshinPdfLink | null {
     }
 
     const title = text || '決算短信（PDF）';
+    if (EXCLUDED_TANSHIN_TITLE_REGEX.test(title)) return;
     const disclosedDate = extractDisclosureDateFromUrl(pdfUrl);
     const candidate: TanshinPdfLink = { title, pdfUrl, disclosedDate };
 
@@ -153,8 +156,8 @@ export function parseTanshinLinkFromHtml(html: string): TanshinPdfLink | null {
   // Embedded JSON fallback matching {"title":"...決算短信...","url":"..."}
   const jsonRegex =
     /\{[^}]*"title"\s*:\s*"([^"]*決算短信[^"]*)"\s*,\s*"url"\s*:\s*"([^"]+)"[^}]*\}/g;
-  const match = jsonRegex.exec(html);
-  if (match) {
+  let match: RegExpExecArray | null;
+  while ((match = jsonRegex.exec(html)) !== null) {
     let title = match[1];
     let href = match[2].replace(/\\\//g, '/');
     try {
@@ -167,12 +170,14 @@ export function parseTanshinLinkFromHtml(html: string): TanshinPdfLink | null {
     } catch {
       // Keep unescaped fallback strings
     }
+    const cleanTitle = title.replace(/\s+/g, ' ').trim() || '決算短信（PDF）';
+    if (EXCLUDED_TANSHIN_TITLE_REGEX.test(cleanTitle)) continue;
     if (href.startsWith('/')) {
       href = `https://finance.yahoo.co.jp${href}`;
     }
     if (/^https?:\/\//i.test(href) && /\.pdf(\?|$)/i.test(href)) {
       return {
-        title: title.replace(/\s+/g, ' ').trim() || '決算短信（PDF）',
+        title: cleanTitle,
         pdfUrl: href,
         disclosedDate: extractDisclosureDateFromUrl(href),
       };
