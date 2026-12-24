@@ -3,11 +3,11 @@ import { EDINET_SCREENER_URL } from '../utils/screenerLogic';
 
 export function CriteriaView() {
   const rules = [
-    { metric: '配当利回り', condition: '3.0% 以上', source: 'EDINET DB抽出 / Yahoo Finance更新' },
-    { metric: 'PBR', condition: '1.2倍 以下', source: 'EDINET DB抽出 / Yahoo Finance更新' },
-    { metric: 'ROE', condition: '8.0% 以上', source: 'EDINET DB抽出 / Yahoo Finance更新' },
+    { metric: '配当利回り', condition: '3.0% 以上', source: 'EDINET DB / Yahoo Finance' },
+    { metric: 'PBR', condition: '1.2倍 以下', source: 'EDINET DB / Yahoo Finance' },
+    { metric: 'ROE', condition: '8.0% 以上', source: 'EDINET DB / Yahoo Finance' },
     { metric: '自己資本比率', condition: '48.0% 以上', source: 'EDINET DB' },
-    { metric: '並び・取得上限', condition: '時価総額 降順 / 500件', source: 'EDINET DB' },
+    { metric: '順序・取得上限', condition: '時価総額 降順 / 500件', source: 'EDINET DB' },
   ];
 
   return (
@@ -107,8 +107,7 @@ export function CriteriaView() {
         </div>
 
         <div className="pt-4 border-t border-[#1d392c] text-xs text-[#8fb09f] leading-relaxed">
-          <p>※当サイトの情報は参考であり投資の最終判断は自己責任でお願いします。</p>
-          <p className="pl-3">取得している指標・AI要約等の正確性は保証されません。</p>
+          <p>※当サイトの情報は参考であり投資の最終判断は自己責任でお願いします。取得している指標・AI要約等の正確性は保証されません。</p>
         </div>
       </div>
     </div>
