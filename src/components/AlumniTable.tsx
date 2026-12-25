@@ -247,26 +247,26 @@ export function AlumniTable({
                   key={stock.code}
                   className="h-[42px] hover:bg-[#142a1f] transition-colors group"
                 >
-                  <td className="sticky left-0 z-10 bg-[#0c1913] group-hover:bg-[#142a1f] w-[52px] min-w-[52px] max-w-[52px] px-1.5 font-mono text-[13px] font-medium whitespace-nowrap transition-colors">
+                  <td className="sticky left-0 z-10 align-middle bg-[#0c1913] group-hover:bg-[#142a1f] w-[52px] min-w-[52px] max-w-[52px] px-1.5 font-mono text-[13px] font-medium whitespace-nowrap transition-colors">
                     <button
                       type="button"
                       onClick={() => onSelectStock(stock)}
-                      className="text-[#4ade80] hover:text-[#bef264] hover:underline cursor-pointer"
+                      className="inline-flex items-center h-full text-[#4ade80] hover:text-[#bef264] hover:underline cursor-pointer leading-none"
                     >
                       {stock.code}
                     </button>
                   </td>
-                  <td className="sticky left-[52px] z-10 bg-[#0c1913] group-hover:bg-[#142a1f] border-r border-[#1a3427] px-1.5 whitespace-nowrap w-[110px] min-w-[110px] max-w-[110px] md:w-[140px] md:min-w-[140px] md:max-w-[140px] transition-colors">
+                  <td className="sticky left-[52px] z-10 align-middle bg-[#0c1913] group-hover:bg-[#142a1f] border-r border-[#1a3427] px-1.5 whitespace-nowrap w-[110px] min-w-[110px] max-w-[110px] md:w-[140px] md:min-w-[140px] md:max-w-[140px] transition-colors">
                     <button
                       type="button"
                       onClick={() => onSelectStock(stock)}
                       title={`${stock.rawName} (${stock.market} · ${stock.industry})${earningsUpdatedCodes.has(stock.code) ? ' / 決算要約更新' : ''}`}
-                      className="flex items-center gap-1 w-full text-sm font-medium text-[#f1f5f9] hover:text-[#bef264] text-left cursor-pointer"
+                      className="flex items-center gap-1 w-full h-[41px] text-sm font-medium text-[#f1f5f9] hover:text-[#bef264] text-left cursor-pointer leading-normal"
                     >
-                      <span className="truncate">{stock.name}</span>
+                      <span className="truncate py-px leading-snug">{stock.name}</span>
                       {earningsUpdatedCodes.has(stock.code) && (
                         <Bell
-                          className="w-3 h-3 text-[#bef264] shrink-0"
+                          className="w-3 h-3 text-[#bef264] fill-[#bef264] shrink-0"
                           aria-label="決算要約更新"
                         />
                       )}

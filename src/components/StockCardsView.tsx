@@ -191,7 +191,7 @@ export function StockCardsView({
                     </h3>
                     {earningsUpdatedCodes.has(stock.code) && (
                       <Bell
-                        className="w-3.5 h-3.5 text-[#bef264] shrink-0"
+                        className="w-3.5 h-3.5 text-[#bef264] fill-[#bef264] shrink-0"
                         aria-label="決算要約更新"
                       />
                     )}
