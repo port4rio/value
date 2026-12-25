@@ -16,7 +16,7 @@ export function CriteriaView() {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <h1 className="text-base font-bold text-[#f8fafc]">
-              スクリーニング抽出条件と追跡ルール
+              スクリーニング選考基準と追跡ルール
             </h1>
             <p className="text-xs text-[#8fb09f] mt-1">
               EDINET DBのスクリーニング結果を毎日記録し、Yahoo Finance APIで最新株価・指標を更新します。

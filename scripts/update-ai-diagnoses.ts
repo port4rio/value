@@ -120,7 +120,7 @@ async function main() {
   }
 
   console.log(
-    `[AI Schedule] mode=${isSaturday ? 'saturday(>=6d refresh + new PDF)' : 'weekday(new entrants + new PDF)'}, targets=${targetCodes.length}, tier1=gemini-helium(${(AI_HELIUM_INTERVAL_MS / 1000).toFixed(0)}s/${AI_HELIUM_DAILY_LIMIT}RPD) -> tier2=gemini-4-hydrogen(${(AI_HYDROGEN_INTERVAL_MS / 1000).toFixed(0)}s/${AI_HYDROGEN_DAILY_LIMIT}RPD) -> tier3=3.5-flash-lite(${(AI_FREE_TIER_INTERVAL_MS / 1000).toFixed(1)}s,low) -> tier4=3.1-flash-lite(low)`,
+    `[AI Schedule] mode=${isSaturday ? 'saturday(>=6d refresh + new PDF)' : 'weekday(new entrants + new PDF)'}, targets=${targetCodes.length}, tier1=gemini-helium(${(AI_HELIUM_INTERVAL_MS / 1000).toFixed(0)}s/${AI_HELIUM_DAILY_LIMIT}RPD) -> tier2=gemini-4-hydrogen(${(AI_HYDROGEN_INTERVAL_MS / 1000).toFixed(0)}s/${AI_HYDROGEN_DAILY_LIMIT}RPD) -> tier3=3.5-flash-lite(${(AI_FREE_TIER_INTERVAL_MS / 1000).toFixed(1)}s,medium) -> tier4=3.1-flash-lite(medium)`,
   );
 
   if (targetCodes.length === 0) {

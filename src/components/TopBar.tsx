@@ -25,8 +25,8 @@ export function TopBar({
   const navItems: { id: ViewTab; label: string }[] = [
     { id: 'active', label: `現役銘柄 (${activeCount})` },
     { id: 'alumni', label: `卒業生 (${alumniCount})` },
-    { id: 'history', label: `日次記録 (${historyCount})` },
-    { id: 'criteria', label: '抽出条件' },
+    { id: 'history', label: `出席簿 (${historyCount})` },
+    { id: 'criteria', label: '選考基準' },
   ];
 
   return (

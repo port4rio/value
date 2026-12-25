@@ -385,9 +385,9 @@ test('tiered free-tier pacing prioritizes Gemini Helium (12s, 20 RPD), Hydrogen,
   assert.equal(AI_MODEL_POLICIES[0].dailyLimit, 20);
   assert.equal(AI_MODEL_POLICIES[1].dailyLimit, 20);
   assert.equal(AI_MODEL_POLICIES[2].dailyLimit, null);
-  assert.equal(AI_MODEL_POLICIES[2].thinkingLevel, 'low');
-  assert.equal(AI_MODEL_POLICIES[3].thinkingLevel, 'low');
-  assert.equal(AI_MODEL_POLICIES[4].thinkingLevel, 'low');
+  assert.equal(AI_MODEL_POLICIES[2].thinkingLevel, 'medium');
+  assert.equal(AI_MODEL_POLICIES[3].thinkingLevel, 'medium');
+  assert.equal(AI_MODEL_POLICIES[4].thinkingLevel, 'medium');
 
   const sampleDiagnoses: Record<string, StockAiDiagnosis> = {
     '1001': makeDiag({

@@ -56,19 +56,19 @@ export const AI_MODEL_POLICIES: readonly AiModelPolicy[] = [
     model: 'gemini-3.5-flash-lite',
     intervalMs: AI_FREE_TIER_INTERVAL_MS,
     dailyLimit: null,
-    thinkingLevel: 'low',
+    thinkingLevel: 'medium',
   },
   {
     model: 'gemini-3.1-flash-lite',
     intervalMs: AI_FREE_TIER_INTERVAL_MS,
     dailyLimit: null,
-    thinkingLevel: 'low',
+    thinkingLevel: 'medium',
   },
   {
     model: 'gemini-3.1-flash-lite-preview',
     intervalMs: AI_FREE_TIER_INTERVAL_MS,
     dailyLimit: null,
-    thinkingLevel: 'low',
+    thinkingLevel: 'medium',
   },
 ];
 
