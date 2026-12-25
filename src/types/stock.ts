@@ -77,6 +77,7 @@ export interface DailySnapshot {
   graduated: string[];
   alumniCount: number;
   expiredCount: number;
+  earningsUpdated?: string[];
 }
 
 export interface AlumniDatabase {

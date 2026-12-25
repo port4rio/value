@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import fs from 'node:fs';
 import path from 'node:path';
 import {
   generateStockDiagnosis,
@@ -14,6 +15,7 @@ import {
   selectCodesForAiDiagnosis,
   stockToDiagnosisInput,
 } from '../src/utils/aiDiagnosis';
+import { getJstDateString } from '../src/utils/screenerLogic';
 import { DATA_FILE_PATH, readAlumniDatabase } from './update-data';
 import {
   fetchLatestTanshinLinksWithStatus,
@@ -130,6 +132,7 @@ async function main() {
 
   let successCount = 0;
   let failCount = 0;
+  const newlyUpdatedEarningsCodes: string[] = [];
 
   for (let i = 0; i < targetCodes.length; i++) {
     const code = targetCodes[i];
@@ -137,12 +140,21 @@ async function main() {
     if (!stock) continue;
     const lookup = lookupResults[code];
     const prefetchedLink = lookup ? lookup.link : undefined;
+    const prevDiag = existingDiagnoses[code];
     try {
       const diag = await generateStockDiagnosis(stockToDiagnosisInput(stock), {
         force: true,
         prefetchedLink,
       });
       successCount += 1;
+      const isNewEarningsSummary =
+        Boolean(diag.earnings_summary) &&
+        (!prevDiag ||
+          !prevDiag.earnings_summary ||
+          prevDiag.earnings_pdf_url !== diag.earnings_pdf_url);
+      if (isNewEarningsSummary) {
+        newlyUpdatedEarningsCodes.push(code);
+      }
       const pdfTag = diag.earnings_date ? `pdf:${diag.earnings_date}` : 'no-pdf';
       console.log(`  [${i + 1}/${targetCodes.length}] ${code} ${stock.name} -> ${diag.modelUsed} (${pdfTag})`);
     } catch (err) {
@@ -152,6 +164,24 @@ async function main() {
         err instanceof Error ? err.message : String(err),
       );
     }
+  }
+
+  if (newlyUpdatedEarningsCodes.length > 0 && db.dailyHistory.length > 0) {
+    const targetDate = db.lastTradingDate || getJstDateString(now);
+    const snapIdx = db.dailyHistory.findIndex((h) => h.date === targetDate);
+    const targetIdx = snapIdx >= 0 ? snapIdx : 0;
+    const targetSnap = db.dailyHistory[targetIdx];
+    const mergedCodes = Array.from(
+      new Set([...(targetSnap.earningsUpdated ?? []), ...newlyUpdatedEarningsCodes]),
+    );
+    db.dailyHistory[targetIdx] = {
+      ...targetSnap,
+      earningsUpdated: mergedCodes,
+    };
+    fs.writeFileSync(DATA_FILE_PATH, JSON.stringify(db), 'utf8');
+    console.log(
+      `Recorded ${newlyUpdatedEarningsCodes.length} newly updated earnings summaries in ${targetSnap.date}.`,
+    );
   }
 
   console.log(`AI diagnosis batch finished. Success: ${successCount}, Failed: ${failCount}, Skipped(fetch error): ${skippedErrorCodes.length}`);

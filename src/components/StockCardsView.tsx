@@ -1,3 +1,4 @@
+import { Bell } from 'lucide-react';
 import type { ChartPoint, StockRecord } from '../types/stock';
 import {
   ALUMNI_TRACKING_DAYS,
@@ -18,6 +19,7 @@ import { RevenueMiniBars } from './RevenueMiniBars';
 interface StockCardsViewProps {
   stocks: StockRecord[];
   ranks: StockMetricRanks;
+  earningsUpdatedCodes: Set<string>;
   mode: 'active' | 'alumni';
   referenceDate: string;
   onSelectStock: (stock: StockRecord) => void;
@@ -117,6 +119,7 @@ function CardMiniSparkline({
 export function StockCardsView({
   stocks,
   ranks,
+  earningsUpdatedCodes,
   mode,
   referenceDate,
   onSelectStock,
@@ -182,9 +185,17 @@ export function StockCardsView({
                       {stock.market} · {stock.industry}
                     </span>
                   </div>
-                  <h3 className="text-sm font-semibold text-[#f1f5f9] truncate mt-0.5">
-                    {stock.name}
-                  </h3>
+                  <div className="flex items-center gap-1 mt-0.5 min-w-0">
+                    <h3 className="text-sm font-semibold text-[#f1f5f9] truncate">
+                      {stock.name}
+                    </h3>
+                    {earningsUpdatedCodes.has(stock.code) && (
+                      <Bell
+                        className="w-3.5 h-3.5 text-[#bef264] shrink-0"
+                        aria-label="決算要約更新"
+                      />
+                    )}
+                  </div>
                 </div>
                 <div className="text-right shrink-0">
                   <div className="text-sm font-bold font-mono text-[#f8fafc]">

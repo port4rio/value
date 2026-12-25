@@ -340,6 +340,9 @@ export function reconcileDailySnapshot(
         ),
         alumniCount,
         expiredCount: (existingToday.expiredCount ?? 0) + expiredCount,
+        ...(existingToday.earningsUpdated?.length
+          ? { earningsUpdated: Array.from(new Set(existingToday.earningsUpdated)) }
+          : {}),
       }
     : {
         date: todayDate,

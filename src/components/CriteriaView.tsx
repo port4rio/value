@@ -91,7 +91,7 @@ export function CriteriaView() {
             EDINET値とY!finance値が乖離している時は、決算短信の営業利益などに注意。
           </p>
           <p className="text-[#b4c8bd]">
-            年1回の有価証券報告書発行時から直近4四半期までの間に、業績が好転・悪化している可能性がある。
+            年1回の有価証券報告書から直近四半期までの間に、業績が好転・悪化している可能性がある。
           </p>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Bell } from 'lucide-react';
 import type { SortDirection, SortField, StockRecord } from '../types/stock';
 import {
   detectThresholdDeviation,
@@ -15,6 +15,7 @@ import { RevenueMiniBars } from './RevenueMiniBars';
 interface StockTableProps {
   stocks: StockRecord[];
   ranks: StockMetricRanks;
+  earningsUpdatedCodes: Set<string>;
   sortField: SortField;
   sortDirection: SortDirection;
   onSort: (field: SortField) => void;
@@ -96,6 +97,7 @@ function fmtNum(val: number | null | undefined, digits = 1, suffix = ''): string
 export function StockTable({
   stocks,
   ranks,
+  earningsUpdatedCodes,
   sortField,
   sortDirection,
   onSort,
@@ -139,7 +141,7 @@ export function StockTable({
                   onSort={onSort}
                 />
               </th>
-              <th className="sticky top-0 left-[52px] z-30 bg-[#12261c] border-b border-[#214233] border-r border-[#1f3d2f] w-[110px] min-w-[110px] max-w-[110px] px-1.5 text-left whitespace-nowrap">
+              <th className="sticky top-0 left-[52px] z-30 bg-[#12261c] border-b border-[#214233] border-r border-[#1f3d2f] w-[110px] min-w-[110px] max-w-[110px] md:w-[140px] md:min-w-[140px] md:max-w-[140px] px-1.5 text-left whitespace-nowrap">
                 <SortButton
                   field="name"
                   label="企業名"
@@ -223,18 +225,21 @@ export function StockTable({
                       {stock.code}
                     </button>
                   </td>
-                  <td className="sticky left-[52px] z-10 bg-[#0c1913] group-hover:bg-[#142a1f] border-r border-[#1a3427] px-1.5 whitespace-nowrap w-[110px] min-w-[110px] max-w-[110px] transition-colors">
+                  <td className="sticky left-[52px] z-10 bg-[#0c1913] group-hover:bg-[#142a1f] border-r border-[#1a3427] px-1.5 whitespace-nowrap w-[110px] min-w-[110px] max-w-[110px] md:w-[140px] md:min-w-[140px] md:max-w-[140px] transition-colors">
                     <button
                       type="button"
                       onClick={() => onSelectStock(stock)}
-                      title={`${stock.rawName} (${stock.market} · ${stock.industry})`}
-                      className="block w-full max-w-[96px] text-xs font-medium text-[#f1f5f9] hover:text-[#bef264] truncate text-left cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#84cc16] rounded"
+                      title={`${stock.rawName} (${stock.market} · ${stock.industry})${earningsUpdatedCodes.has(stock.code) ? ' / 決算要約更新' : ''}`}
+                      className="flex items-center gap-1 w-full text-sm font-medium text-[#f1f5f9] hover:text-[#bef264] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#84cc16] rounded"
                     >
-                      {stock.name}
+                      <span className="truncate">{stock.name}</span>
+                      {earningsUpdatedCodes.has(stock.code) && (
+                        <Bell
+                          className="w-3 h-3 text-[#bef264] shrink-0"
+                          aria-label="決算要約更新"
+                        />
+                      )}
                     </button>
-                    <div className="text-[10px] text-[#739484] max-w-[96px] truncate leading-tight">
-                      {stock.market} · {stock.industry}
-                    </div>
                   </td>
                   <td
                     className="px-2.5 text-right font-mono whitespace-nowrap text-[#4ade80] font-medium"

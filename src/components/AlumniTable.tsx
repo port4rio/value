@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Bell } from 'lucide-react';
 import type { SortDirection, SortField, StockRecord } from '../types/stock';
 import {
   ALUMNI_TRACKING_DAYS,
@@ -17,6 +17,7 @@ import { RevenueMiniBars } from './RevenueMiniBars';
 interface AlumniTableProps {
   stocks: StockRecord[];
   ranks: StockMetricRanks;
+  earningsUpdatedCodes: Set<string>;
   referenceDate: string;
   sortField: SortField;
   sortDirection: SortDirection;
@@ -93,6 +94,7 @@ function SortHeader({
 export function AlumniTable({
   stocks,
   ranks,
+  earningsUpdatedCodes,
   referenceDate,
   sortField,
   sortDirection,
@@ -141,7 +143,7 @@ export function AlumniTable({
                   onSort={onSort}
                 />
               </th>
-              <th className="sticky top-0 left-[52px] z-30 bg-[#12261c] border-b border-[#214233] border-r border-[#1f3d2f] w-[110px] min-w-[110px] max-w-[110px] px-1.5 text-left whitespace-nowrap">
+              <th className="sticky top-0 left-[52px] z-30 bg-[#12261c] border-b border-[#214233] border-r border-[#1f3d2f] w-[110px] min-w-[110px] max-w-[110px] md:w-[140px] md:min-w-[140px] md:max-w-[140px] px-1.5 text-left whitespace-nowrap">
                 <SortHeader
                   field="name"
                   label="企業名"
@@ -254,18 +256,21 @@ export function AlumniTable({
                       {stock.code}
                     </button>
                   </td>
-                  <td className="sticky left-[52px] z-10 bg-[#0c1913] group-hover:bg-[#142a1f] border-r border-[#1a3427] px-1.5 whitespace-nowrap w-[110px] min-w-[110px] max-w-[110px] transition-colors">
+                  <td className="sticky left-[52px] z-10 bg-[#0c1913] group-hover:bg-[#142a1f] border-r border-[#1a3427] px-1.5 whitespace-nowrap w-[110px] min-w-[110px] max-w-[110px] md:w-[140px] md:min-w-[140px] md:max-w-[140px] transition-colors">
                     <button
                       type="button"
                       onClick={() => onSelectStock(stock)}
-                      title={`${stock.rawName} (${stock.market} · ${stock.industry})`}
-                      className="block w-full max-w-[96px] text-xs font-medium text-[#f1f5f9] hover:text-[#bef264] truncate text-left cursor-pointer"
+                      title={`${stock.rawName} (${stock.market} · ${stock.industry})${earningsUpdatedCodes.has(stock.code) ? ' / 決算要約更新' : ''}`}
+                      className="flex items-center gap-1 w-full text-sm font-medium text-[#f1f5f9] hover:text-[#bef264] text-left cursor-pointer"
                     >
-                      {stock.name}
+                      <span className="truncate">{stock.name}</span>
+                      {earningsUpdatedCodes.has(stock.code) && (
+                        <Bell
+                          className="w-3 h-3 text-[#bef264] shrink-0"
+                          aria-label="決算要約更新"
+                        />
+                      )}
                     </button>
-                    <div className="text-[10px] text-[#739484] max-w-[96px] truncate leading-tight">
-                      {stock.market} · {stock.industry}
-                    </div>
                   </td>
                   <td
                     className="px-2.5 text-right font-mono text-[#f472b6] font-medium whitespace-nowrap"
@@ -277,12 +282,11 @@ export function AlumniTable({
                     className={`px-2.5 text-right font-mono font-semibold whitespace-nowrap ${
                       postReturn == null
                         ? 'text-[#5d7e6e]'
-                        : postReturn < 0
-                          ? 'text-[#fb7185]'
-                          : getMetricRankClass(
-                              ranks.postGradReturn[stock.code],
-                              postReturn > 0 ? 'text-[#4ade80]' : 'text-[#9ab7a8]',
-                            )
+                        : postReturn > 0
+                          ? 'text-[#4ade80]'
+                          : postReturn < 0
+                            ? 'text-[#fb7185]'
+                            : 'text-[#9ab7a8]'
                     }`}
                     title={
                       stock.graduationPrice != null

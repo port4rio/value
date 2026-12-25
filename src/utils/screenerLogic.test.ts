@@ -130,13 +130,20 @@ test('reconcileDailySnapshot tracks daysStayed, graduation, 1-year expiry, and r
   assert.equal(db.dailyHistory[0].alumniCount, 1);
   assert.deepEqual(db.dailyHistory[0].graduated, ['7751']);
 
-  // Same-day second run on 2026-01-11 preserves existing dailyHistory graduated/newEntrants
+  // Same-day second run on 2026-01-11 preserves existing dailyHistory graduated/newEntrants/earningsUpdated
+  db = {
+    ...db,
+    dailyHistory: db.dailyHistory.map((h, i) =>
+      i === 0 ? { ...h, earningsUpdated: ['6902'] } : h,
+    ),
+  };
   db = reconcileDailySnapshot(
     db,
     [makeInput('6902', '株式会社デンソー', 2110)],
     '2026-01-11',
   );
   assert.deepEqual(db.dailyHistory[0].graduated, ['7751']);
+  assert.deepEqual(db.dailyHistory[0].earningsUpdated, ['6902']);
 
   // Day 111 (100 days after graduation): still tracked, remaining = 265, price grew +10%
   db = reconcileDailySnapshot(

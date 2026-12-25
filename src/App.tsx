@@ -10,7 +10,11 @@ import {
 } from './components/StockDetailDrawer';
 import { StockTable } from './components/StockTable';
 import { TopBar } from './components/TopBar';
-import { AI_DIAGNOSIS_LOCAL_KEY, mergeDiagnosisRecords } from './utils/aiDiagnosis';
+import {
+  AI_DIAGNOSIS_LOCAL_KEY,
+  getEarningsUpdatedCodesForDate,
+  mergeDiagnosisRecords,
+} from './utils/aiDiagnosis';
 import type {
   AlumniDatabase,
   ChartPoint,
@@ -236,6 +240,17 @@ export default function App() {
 
   const referenceDate = db?.lastTradingDate || getJstDateString();
 
+  const latestEarningsUpdatedCodes = useMemo(() => {
+    const latestSnap = db?.dailyHistory[0];
+    return new Set(
+      getEarningsUpdatedCodesForDate(
+        referenceDate,
+        diagnosesByCode,
+        latestSnap?.date === referenceDate ? latestSnap.earningsUpdated : undefined,
+      ),
+    );
+  }, [db, referenceDate, diagnosesByCode]);
+
   const displayedStocks = useMemo(() => {
     const targetStatus = activeTab === 'alumni' ? 'alumni' : 'active';
     return filterAndSortStocks(
@@ -437,6 +452,7 @@ export default function App() {
               <StockTable
                 stocks={displayedStocks}
                 ranks={activeRanks}
+                earningsUpdatedCodes={latestEarningsUpdatedCodes}
                 sortField={sortField}
                 sortDirection={sortDirection}
                 onSort={handleSort}
@@ -447,6 +463,7 @@ export default function App() {
               <StockCardsView
                 stocks={displayedStocks}
                 ranks={activeRanks}
+                earningsUpdatedCodes={latestEarningsUpdatedCodes}
                 mode="active"
                 referenceDate={referenceDate}
                 onSelectStock={(st) => setSelectedCode(st.code)}
@@ -458,6 +475,7 @@ export default function App() {
               <AlumniTable
                 stocks={displayedStocks}
                 ranks={alumniRanks}
+                earningsUpdatedCodes={latestEarningsUpdatedCodes}
                 referenceDate={referenceDate}
                 sortField={sortField}
                 sortDirection={sortDirection}
@@ -469,6 +487,7 @@ export default function App() {
               <StockCardsView
                 stocks={displayedStocks}
                 ranks={alumniRanks}
+                earningsUpdatedCodes={latestEarningsUpdatedCodes}
                 mode="alumni"
                 referenceDate={referenceDate}
                 onSelectStock={(st) => setSelectedCode(st.code)}
@@ -481,6 +500,7 @@ export default function App() {
               <DailyHistoryView
                 history={db?.dailyHistory ?? []}
                 stocksByCode={db?.stocks ?? {}}
+                diagnosesByCode={diagnosesByCode}
                 onSelectStock={(st) => setSelectedCode(st.code)}
               />
             </div>

@@ -1,26 +1,56 @@
-import type { DailySnapshot, StockRecord } from '../types/stock';
+import type { DailySnapshot, StockAiDiagnosis, StockRecord } from '../types/stock';
+import { getEarningsUpdatedCodesForDate } from '../utils/aiDiagnosis';
 
 interface DailyHistoryViewProps {
   history: DailySnapshot[];
   stocksByCode: Record<string, StockRecord>;
+  diagnosesByCode: Record<string, StockAiDiagnosis>;
   onSelectStock: (stock: StockRecord) => void;
 }
 
 function ChangedStocksList({
   snap,
+  earningsCodes,
   stocksByCode,
   onSelectStock,
 }: {
   snap: DailySnapshot;
+  earningsCodes: string[];
   stocksByCode: Record<string, StockRecord>;
   onSelectStock: (stock: StockRecord) => void;
 }) {
-  if (snap.graduated.length === 0 && snap.newEntrants.length === 0) {
+  if (
+    earningsCodes.length === 0 &&
+    snap.graduated.length === 0 &&
+    snap.newEntrants.length === 0
+  ) {
     return null;
   }
 
   return (
     <div className="flex flex-wrap gap-x-2.5 gap-y-1">
+      {earningsCodes.slice(0, 5).map((code) => {
+        const st = stocksByCode[code];
+        return st ? (
+          <button
+            key={`earn-${code}`}
+            type="button"
+            onClick={() => onSelectStock(st)}
+            className="text-[#bef264] hover:underline font-mono whitespace-nowrap cursor-pointer text-left"
+          >
+            決算:{code} {st.name}
+          </button>
+        ) : (
+          <span key={`earn-${code}`} className="font-mono text-[#bef264] whitespace-nowrap">
+            決算:{code}
+          </span>
+        );
+      })}
+      {earningsCodes.length > 5 && (
+        <span className="text-[#739484] font-mono whitespace-nowrap">
+          ほか決算{earningsCodes.length - 5}社
+        </span>
+      )}
       {snap.graduated.slice(0, 5).map((code) => {
         const st = stocksByCode[code];
         return st ? (
@@ -67,18 +97,28 @@ function ChangedStocksList({
 export function DailyHistoryView({
   history,
   stocksByCode,
+  diagnosesByCode,
   onSelectStock,
 }: DailyHistoryViewProps) {
+  const rows = history.map((snap) => ({
+    snap,
+    earningsCodes: getEarningsUpdatedCodesForDate(
+      snap.date,
+      diagnosesByCode,
+      snap.earningsUpdated,
+    ),
+  }));
+
   return (
     <div className="max-w-5xl mx-auto p-3 sm:p-4 lg:p-6">
       <div className="mb-4">
         <h1 className="text-base font-bold text-[#f8fafc]">出席簿</h1>
         <p className="text-xs text-[#8fb09f] mt-1">
-          毎日記録されたスクリーニング結果の増減（新規入学・再入学・卒業・1年追跡満了）の履歴です。
+          毎日記録されたスクリーニング結果の増減（決算更新・新規入学・再入学・卒業・1年追跡満了）の履歴です。
         </p>
       </div>
 
-      {history.length === 0 ? (
+      {rows.length === 0 ? (
         <div className="bg-[#102219] border border-[#1f3d2f] rounded-lg p-8 text-center text-xs text-[#8fb09f]">
           出席簿の記録がまだありません。
         </div>
@@ -86,8 +126,11 @@ export function DailyHistoryView({
         <>
           {/* Mobile card layout: all counts and changed stocks fit without horizontal clipping */}
           <div className="md:hidden space-y-2">
-            {history.map((snap) => {
-              const hasChanges = snap.graduated.length > 0 || snap.newEntrants.length > 0;
+            {rows.map(({ snap, earningsCodes }) => {
+              const hasChanges =
+                earningsCodes.length > 0 ||
+                snap.graduated.length > 0 ||
+                snap.newEntrants.length > 0;
               return (
                 <article
                   key={`m-${snap.date}`}
@@ -97,9 +140,21 @@ export function DailyHistoryView({
                     <span className="font-mono text-[13px] font-semibold text-[#f1f5f9]">
                       {snap.date}
                     </span>
-                    <span className="font-mono text-[13px] font-semibold text-[#bef264]">
-                      現役 {snap.activeCount}
-                    </span>
+                    <div className="flex items-center gap-1.5 font-mono text-[13px] whitespace-nowrap">
+                      <span
+                        className={
+                          earningsCodes.length > 0
+                            ? 'font-semibold text-[#bef264]'
+                            : 'text-[#7ea18f]'
+                        }
+                      >
+                        決算 {earningsCodes.length}
+                      </span>
+                      <span className="text-[#456656]">/</span>
+                      <span className="font-medium text-[#e6efe9]">
+                        現役 {snap.activeCount}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-5 gap-1 pt-1.5 border-t border-[#173024] text-center font-mono text-[12px]">
@@ -129,6 +184,7 @@ export function DailyHistoryView({
                     <div className="pt-1.5 border-t border-[#173024] text-xs">
                       <ChangedStocksList
                         snap={snap}
+                        earningsCodes={earningsCodes}
                         stocksByCode={stocksByCode}
                         onSelectStock={onSelectStock}
                       />
@@ -147,6 +203,7 @@ export function DailyHistoryView({
                   <tr className="h-9">
                     <th className="px-3 text-left font-semibold whitespace-nowrap">記録日 (JST)</th>
                     <th className="px-3 text-right font-semibold whitespace-nowrap">現役数</th>
+                    <th className="px-3 text-right font-semibold whitespace-nowrap">決算</th>
                     <th className="px-3 text-right font-semibold whitespace-nowrap">新規</th>
                     <th className="px-3 text-right font-semibold whitespace-nowrap">再入学</th>
                     <th className="px-3 text-right font-semibold whitespace-nowrap">卒業</th>
@@ -156,13 +213,22 @@ export function DailyHistoryView({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#173024]">
-                  {history.map((snap) => (
+                  {rows.map(({ snap, earningsCodes }) => (
                     <tr key={snap.date} className="hover:bg-[#142a1f] align-top">
                       <td className="px-3 py-2.5 font-mono font-medium text-[#f1f5f9] whitespace-nowrap">
                         {snap.date}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono font-semibold text-[#bef264] whitespace-nowrap">
+                      <td className="px-3 py-2.5 text-right font-mono text-[#e6efe9] whitespace-nowrap">
                         {snap.activeCount}
+                      </td>
+                      <td
+                        className={`px-3 py-2.5 text-right font-mono whitespace-nowrap ${
+                          earningsCodes.length > 0
+                            ? 'font-semibold text-[#bef264]'
+                            : 'text-[#7ea18f]'
+                        }`}
+                      >
+                        {earningsCodes.length}
                       </td>
                       <td className="px-3 py-2.5 text-right font-mono text-[#4ade80] whitespace-nowrap">
                         +{snap.newEntrants.length}
@@ -182,6 +248,7 @@ export function DailyHistoryView({
                       <td className="px-3 py-2.5 text-xs text-[#9ab7a8] min-w-[200px] max-w-[360px]">
                         <ChangedStocksList
                           snap={snap}
+                          earningsCodes={earningsCodes}
                           stocksByCode={stocksByCode}
                           onSelectStock={onSelectStock}
                         />

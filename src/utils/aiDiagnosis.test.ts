@@ -18,6 +18,7 @@ import {
   formatDiagnosisUpdatedLabel,
   formatEarningsDateLabel,
   formatModelBadge,
+  getEarningsUpdatedCodesForDate,
   hasNewerEarningsPdf,
   isDiagnosisStale,
   isJstSaturday,
@@ -436,4 +437,44 @@ test('5s transient retry policy retries 503 on same model before falling back', 
   assert.equal(shouldRetrySameModel(503, 'UNAVAILABLE high demand', false), true);
   assert.equal(shouldRetrySameModel(429, 'Requests per day quota exceeded', true), false);
   assert.equal(shouldRetrySameModel(403, 'PERMISSION_DENIED', false), false);
+});
+
+test('getEarningsUpdatedCodesForDate deduplicates explicit snapshot codes and matching earnings_date diagnoses', () => {
+  const diagnoses: Record<string, StockAiDiagnosis> = {
+    '4465': makeDiag({
+      code: '4465',
+      earnings_date: '2026-12-24',
+      earnings_summary: {
+        actual: '増収増益',
+        factor: '主力が好調',
+        outlook: '通期据え置き',
+        verdict: '堅調な中間決算',
+      },
+    }),
+    '9999': makeDiag({
+      code: '9999',
+      earnings_date: '2026-12-24',
+      earnings_summary: null,
+    }),
+    '3320': makeDiag({
+      code: '3320',
+      earnings_date: '2026-12-11',
+      earnings_summary: {
+        actual: '増収',
+        factor: '秋冬物好調',
+        outlook: '計画通り',
+        verdict: '安定',
+      },
+    }),
+  };
+
+  assert.deepEqual(
+    getEarningsUpdatedCodesForDate('2026-12-24', diagnoses, ['4465', '1234']).sort(),
+    ['1234', '4465'],
+  );
+  assert.deepEqual(
+    getEarningsUpdatedCodesForDate('2026-12-11', diagnoses),
+    ['3320'],
+  );
+  assert.deepEqual(getEarningsUpdatedCodesForDate('2026-12-23', diagnoses), []);
 });

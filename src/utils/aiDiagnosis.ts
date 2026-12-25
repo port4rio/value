@@ -504,3 +504,28 @@ export function selectCodesForAiDiagnosis(params: {
   }
   return Array.from(selected);
 }
+
+/**
+ * Returns deduplicated stock codes whose earnings summary was updated for a given YYYY-MM-DD date,
+ * combining explicitly recorded snapshot codes with AI diagnoses whose earnings_date matches.
+ */
+export function getEarningsUpdatedCodesForDate(
+  date: string,
+  diagnosesByCode: Record<string, StockAiDiagnosis>,
+  explicitCodes?: readonly string[],
+): string[] {
+  const result = new Set<string>();
+  if (explicitCodes) {
+    for (const code of explicitCodes) {
+      if (code) result.add(code);
+    }
+  }
+  if (date) {
+    for (const [code, diag] of Object.entries(diagnosesByCode)) {
+      if (diag?.earnings_summary && diag.earnings_date === date) {
+        result.add(code);
+      }
+    }
+  }
+  return Array.from(result);
+}
