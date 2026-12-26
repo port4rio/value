@@ -29,6 +29,7 @@ import {
   computePostGraduationReturn,
   computeStockMetricRanks,
   filterAndSortStocks,
+  getAdjacentStockCode,
   getDefaultSortDirection,
   getEffectiveDividendYield,
   getEffectiveMarketCap,
@@ -280,6 +281,29 @@ export default function App() {
   const selectedStock: StockRecord | null =
     selectedCode && db?.stocks[selectedCode] ? db.stocks[selectedCode] : null;
 
+  const displayedCodes = useMemo(
+    () => displayedStocks.map((s) => s.code),
+    [displayedStocks],
+  );
+
+  const prevStockCode = useMemo(
+    () => getAdjacentStockCode(displayedCodes, selectedCode, 'prev'),
+    [displayedCodes, selectedCode],
+  );
+
+  const nextStockCode = useMemo(
+    () => getAdjacentStockCode(displayedCodes, selectedCode, 'next'),
+    [displayedCodes, selectedCode],
+  );
+
+  const handleNavigatePrev = useCallback(() => {
+    if (prevStockCode) setSelectedCode(prevStockCode);
+  }, [prevStockCode]);
+
+  const handleNavigateNext = useCallback(() => {
+    if (nextStockCode) setSelectedCode(nextStockCode);
+  }, [nextStockCode]);
+
   function handleExportCsv() {
     const headers =
       activeTab === 'alumni'
@@ -521,6 +545,8 @@ export default function App() {
         referenceDate={referenceDate}
         serverAvailable={serverAvailable}
         onClose={() => setSelectedCode(null)}
+        onNavigatePrev={prevStockCode ? handleNavigatePrev : undefined}
+        onNavigateNext={nextStockCode ? handleNavigateNext : undefined}
         onUpdateStockChart={handleUpdateStockChart}
         onDiagnosisLoaded={handleDiagnosisLoaded}
       />

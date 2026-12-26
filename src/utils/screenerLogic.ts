@@ -674,3 +674,73 @@ export function computeStockMetricRanks(stocks: StockRecord[]): StockMetricRanks
   };
 }
 
+export type NavigationDirection = 'prev' | 'next';
+
+/**
+ * Returns the previous or next stock code in the currently displayed list.
+ * Stops cleanly at list boundaries (no unexpected wrap-around).
+ */
+export function getAdjacentStockCode(
+  codes: readonly string[],
+  currentCode: string | null | undefined,
+  direction: NavigationDirection,
+): string | null {
+  if (!currentCode || codes.length < 2) return null;
+  const idx = codes.indexOf(currentCode);
+  if (idx === -1) return null;
+  const nextIdx = direction === 'next' ? idx + 1 : idx - 1;
+  if (nextIdx < 0 || nextIdx >= codes.length) return null;
+  return codes[nextIdx];
+}
+
+/**
+ * Early gesture cancellation check during touchmove.
+ * Once the finger moves beyond ~10px, any vertical or slightly diagonal motion
+ * locks the gesture as vertical scroll so it can never flip into a horizontal swipe.
+ */
+export function shouldCancelSwipeGesture(
+  dx: number,
+  dy: number,
+  lockDistancePx = 10,
+  cancelVerticalRatio = 0.55,
+): boolean {
+  const absX = Math.abs(dx);
+  const absY = Math.abs(dy);
+  if (Math.hypot(absX, absY) < lockDistancePx) return false;
+  return absY > absX * cancelVerticalRatio;
+}
+
+export interface HorizontalSwipeInput {
+  startX: number;
+  startY: number;
+  endX: number;
+  endY: number;
+  elapsedMs: number;
+  minDistancePx?: number;
+  maxDurationMs?: number;
+  maxVerticalRatio?: number;
+}
+
+/**
+ * Classifies a completed touch gesture as a horizontal swipe ('next' = swipe left,
+ * 'prev' = swipe right), strictly rejecting vertical and slightly diagonal scrolls.
+ */
+export function detectHorizontalSwipeDirection({
+  startX,
+  startY,
+  endX,
+  endY,
+  elapsedMs,
+  minDistancePx = 56,
+  maxDurationMs = 700,
+  maxVerticalRatio = 0.5,
+}: HorizontalSwipeInput): NavigationDirection | null {
+  if (elapsedMs < 0 || elapsedMs > maxDurationMs) return null;
+  const dx = endX - startX;
+  const dy = endY - startY;
+  const absX = Math.abs(dx);
+  const absY = Math.abs(dy);
+  if (absX < minDistancePx) return null;
+  if (absY > absX * maxVerticalRatio) return null;
+  return dx < 0 ? 'next' : 'prev';
+}

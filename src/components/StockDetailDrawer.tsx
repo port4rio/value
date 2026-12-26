@@ -26,6 +26,7 @@ import {
   compute6mReturnPct,
   computeDaysSinceGraduation,
   computePostGraduationReturn,
+  detectHorizontalSwipeDirection,
   detectThresholdDeviation,
   formatMarketCapOku,
   getEffectiveDividendYield,
@@ -33,6 +34,7 @@ import {
   getEffectivePbr,
   getEffectiveRoe,
   getMetricRankClass,
+  shouldCancelSwipeGesture,
   type StockMetricRanks,
 } from '../utils/screenerLogic';
 import { RevenueMiniBars } from './RevenueMiniBars';
@@ -44,6 +46,8 @@ interface StockDetailDrawerProps {
   referenceDate: string;
   serverAvailable: boolean;
   onClose: () => void;
+  onNavigatePrev?: () => void;
+  onNavigateNext?: () => void;
   onUpdateStockChart: (code: string, chart6m: ChartPoint[], roe: number | null) => void;
   onDiagnosisLoaded?: (diag: StockAiDiagnosis) => void;
 }
@@ -204,6 +208,7 @@ function InteractivePriceChart({
 
       <svg
         viewBox={`0 0 ${width} ${height}`}
+        data-no-swipe="true"
         className="w-full h-24 sm:h-28 select-none touch-none"
         onPointerMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
@@ -285,6 +290,8 @@ export function StockDetailDrawer({
   referenceDate,
   serverAvailable,
   onClose,
+  onNavigatePrev,
+  onNavigateNext,
   onUpdateStockChart,
   onDiagnosisLoaded,
 }: StockDetailDrawerProps) {
@@ -293,6 +300,13 @@ export function StockDetailDrawer({
   const [diagnosisLoading, setDiagnosisLoading] = useState(false);
   const [diagnosisError, setDiagnosisError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const scrollBodyRef = useRef<HTMLDivElement | null>(null);
+  const swipeRef = useRef<{
+    startX: number;
+    startY: number;
+    startTime: number;
+    cancelled: boolean;
+  } | null>(null);
 
   const loadOrGenerateDiagnosis = useCallback(
     async (targetStock: StockRecord) => {
@@ -398,13 +412,41 @@ export function StockDetailDrawer({
   }, [stock, loadOrGenerateDiagnosis]);
 
   useEffect(() => {
+    if (!stock?.code) return;
+    if (scrollBodyRef.current) {
+      scrollBodyRef.current.scrollTop = 0;
+    }
+  }, [stock?.code]);
+
+  useEffect(() => {
     if (!stock) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key === 'ArrowRight' && onNavigateNext) {
+        e.preventDefault();
+        onNavigateNext();
+      } else if (e.key === 'ArrowLeft' && onNavigatePrev) {
+        e.preventDefault();
+        onNavigatePrev();
+      }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [stock, onClose]);
+  }, [stock, onClose, onNavigatePrev, onNavigateNext]);
 
   if (!stock) return null;
 
@@ -456,6 +498,62 @@ export function StockDetailDrawer({
         aria-label={`${stock.name} 詳細パネル`}
         className="w-full max-w-2xl max-h-full bg-[#0c1a13] rounded-lg shadow-2xl border border-[#214233] flex flex-col overflow-hidden text-[#e6efe9]"
         onClick={(e) => e.stopPropagation()}
+        onTouchStart={(e) => {
+          if (e.touches.length !== 1) {
+            swipeRef.current = null;
+            return;
+          }
+          const target = e.target as HTMLElement | null;
+          if (target?.closest('[data-no-swipe="true"]')) {
+            swipeRef.current = null;
+            return;
+          }
+          const touch = e.touches[0];
+          swipeRef.current = {
+            startX: touch.clientX,
+            startY: touch.clientY,
+            startTime: Date.now(),
+            cancelled: false,
+          };
+        }}
+        onTouchMove={(e) => {
+          const state = swipeRef.current;
+          if (!state || state.cancelled) return;
+          if (e.touches.length !== 1) {
+            state.cancelled = true;
+            return;
+          }
+          const touch = e.touches[0];
+          if (
+            shouldCancelSwipeGesture(
+              touch.clientX - state.startX,
+              touch.clientY - state.startY,
+            )
+          ) {
+            state.cancelled = true;
+          }
+        }}
+        onTouchEnd={(e) => {
+          const state = swipeRef.current;
+          swipeRef.current = null;
+          if (!state || state.cancelled || e.changedTouches.length !== 1) return;
+          const touch = e.changedTouches[0];
+          const direction = detectHorizontalSwipeDirection({
+            startX: state.startX,
+            startY: state.startY,
+            endX: touch.clientX,
+            endY: touch.clientY,
+            elapsedMs: Date.now() - state.startTime,
+          });
+          if (direction === 'next') {
+            onNavigateNext?.();
+          } else if (direction === 'prev') {
+            onNavigatePrev?.();
+          }
+        }}
+        onTouchCancel={() => {
+          swipeRef.current = null;
+        }}
       >
         {/* Top compact header */}
         <div className="px-3 sm:px-4 pt-3 pb-2.5 border-b border-[#1b3629] shrink-0">
@@ -711,7 +809,10 @@ export function StockDetailDrawer({
         </div>
 
         {/* Scrollable body: tight horizontal padding for wide AI reading area */}
-        <div className="flex-1 min-h-0 overflow-y-auto px-2 py-2.5 sm:px-3 sm:py-3 space-y-2.5 table-scroll">
+        <div
+          ref={scrollBodyRef}
+          className="flex-1 min-h-0 overflow-y-auto touch-pan-y px-2 py-2.5 sm:px-3 sm:py-3 space-y-2.5 table-scroll"
+        >
           {/* Compact 6M Chart */}
           <section className="bg-[#09140f] border border-[#1d392c] rounded-lg px-2.5 py-2 sm:p-2.5">
             <div className="flex items-center justify-between mb-0.5">

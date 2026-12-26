@@ -8,15 +8,18 @@ import {
   computeRemainingTrackingDays,
   computeStockMetricRanks,
   computeTopMetricRanks,
+  detectHorizontalSwipeDirection,
   detectThresholdDeviation,
   EDINET_SCREENER_URL,
   filterAndSortStocks,
+  getAdjacentStockCode,
   getDefaultSortDirection,
   getLimeRankColor,
   getMetricRankClass,
   LIME_GRADIENT_COLORS,
   parseRevenueHistory,
   reconcileDailySnapshot,
+  shouldCancelSwipeGesture,
 } from './screenerLogic';
 import type { AlumniDatabase, ScreenerInput } from '../types/stock';
 
@@ -282,5 +285,54 @@ test('getDefaultSortDirection starts ascending for 滞在, 卒業後, コード,
   assert.equal(getDefaultSortDirection('marketCap'), 'desc');
   assert.equal(getDefaultSortDirection('postGradReturn'), 'desc');
   assert.equal(getDefaultSortDirection('dividendYield'), 'desc');
+});
+
+test('getAdjacentStockCode navigates prev/next and stops cleanly at list boundaries', () => {
+  const codes = ['6902', '7751', '1605'];
+  assert.equal(getAdjacentStockCode(codes, '6902', 'prev'), null);
+  assert.equal(getAdjacentStockCode(codes, '6902', 'next'), '7751');
+  assert.equal(getAdjacentStockCode(codes, '7751', 'prev'), '6902');
+  assert.equal(getAdjacentStockCode(codes, '7751', 'next'), '1605');
+  assert.equal(getAdjacentStockCode(codes, '1605', 'next'), null);
+  assert.equal(getAdjacentStockCode(codes, '9999', 'next'), null);
+  assert.equal(getAdjacentStockCode(['6902'], '6902', 'next'), null);
+});
+
+test('horizontal swipe helpers detect crisp swipes and reject vertical/diagonal scrolling', () => {
+  // True horizontal left -> next, right -> prev
+  assert.equal(
+    detectHorizontalSwipeDirection({ startX: 280, startY: 400, endX: 180, endY: 412, elapsedMs: 220 }),
+    'next',
+  );
+  assert.equal(
+    detectHorizontalSwipeDirection({ startX: 100, startY: 400, endX: 200, endY: 375, elapsedMs: 250 }),
+    'prev',
+  );
+
+  // Too short or too slow
+  assert.equal(
+    detectHorizontalSwipeDirection({ startX: 200, startY: 400, endX: 155, endY: 400, elapsedMs: 200 }),
+    null,
+  );
+  assert.equal(
+    detectHorizontalSwipeDirection({ startX: 280, startY: 400, endX: 160, endY: 400, elapsedMs: 900 }),
+    null,
+  );
+
+  // Vertical and slightly diagonal scrolls MUST be rejected
+  assert.equal(
+    detectHorizontalSwipeDirection({ startX: 200, startY: 400, endX: 220, endY: 280, elapsedMs: 220 }),
+    null,
+  );
+  assert.equal(
+    detectHorizontalSwipeDirection({ startX: 200, startY: 400, endX: 120, endY: 450, elapsedMs: 220 }),
+    null,
+  );
+
+  // Early cancellation during touchmove locks out diagonal scrolls
+  assert.equal(shouldCancelSwipeGesture(3, 5), false); // below 10px lock threshold
+  assert.equal(shouldCancelSwipeGesture(14, 4), false); // clearly horizontal
+  assert.equal(shouldCancelSwipeGesture(12, 10), true); // diagonal downward
+  assert.equal(shouldCancelSwipeGesture(4, 15), true); // vertical
 });
 
