@@ -313,6 +313,23 @@ test('buildChatGptConsultUrl embeds structured earnings summary when present', (
   assert.match(decoded, /【実績】/);
   assert.match(decoded, /【総評】/);
   assert.match(decoded, /今後注目すべき事/);
+  assert.match(decoded, /図・グラフ・表は作らず/);
+  assert.match(decoded, /全体1,000字以内/);
+  assert.match(decoded, /最新情報と照合/);
+  assert.match(decoded, /チェックボックス形式/);
+  assert.match(decoded, /選択した項目を詳しく解説/);
+  assert.match(decoded, /未選択時は無効/);
+  assert.doesNotMatch(decoded, /番号付きで3〜5個/);
+  assert.match(decoded, /●直近の決算要約/);
+
+  const noEarningsUrl = buildChatGptConsultUrl(
+    stock,
+    makeDiag({ earnings_summary: null, earnings_date: null }),
+  );
+  const noEarningsDecoded = decodeURIComponent(noEarningsUrl.split('?q=')[1]);
+  assert.doesNotMatch(noEarningsDecoded, /●直近の決算要約/);
+  assert.match(noEarningsDecoded, /チェックボックス形式/);
+  assert.match(noEarningsDecoded, /選択した項目を詳しく解説/);
 });
 
 test('selectCodesForAiDiagnosis detects new 決算短信 PDFs, weekday new entrants, and Saturday refresh', () => {

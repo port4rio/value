@@ -419,12 +419,20 @@ export function buildChatGptConsultUrl(
     lines.push(`【総評】${diagnosis.earnings_summary.verdict}`);
   }
 
+  const hasEarnings = Boolean(diagnosis.earnings_summary);
+  const sectionList = hasEarnings
+    ? '●事業特色／●直近の決算要約／●利益・配当の継続性チェック／●なぜ安く放置されているのか／●今後注目すべき事'
+    : '●事業特色／●利益・配当の継続性チェック／●なぜ安く放置されているのか／●今後注目すべき事';
+
   lines.push(
     `●利益・配当の継続性チェック: ${diagnosis.dividend_sustainability}`,
     `●なぜ安く放置されているのか: ${diagnosis.undervalued_reason}`,
     `●今後注目すべき事: ${diagnosis.watch_points}`,
     '',
-    'この定性分析と決算の読み解きの妥当性、投資判断上で追加チェックすべきポイントを深掘りして教えてください。',
+    '【回答ルール】',
+    '・図・グラフ・表は作らず、元の診断と同じ項目・同じ文字数感（各80〜140字目安、全体1,000字以内）で簡潔に回答すること。',
+    `・${sectionList}の順で、最新情報と照合して誤り・変更点・見落としがないか検証し、修正・補足が必要な点だけ記載する（問題ない項目は「妥当」の一言で可）。`,
+    '・最後に「さらに深掘りしたい論点」を3〜5個、複数選択可能なチェックボックス形式で提示すること。各論点の横にチェックボックスを置き、最後に「選択した項目を詳しく解説」ボタン（未選択時は無効）を設置し、押されたら選択した項目だけを次の回答で詳しく解説すること（非対応な環境では、箇条書きで提示すること）。',
   );
 
   return `https://chatgpt.com/?q=${encodeURIComponent(lines.join('\n'))}`;
